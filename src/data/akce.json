@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-29T15:32",
+ "aktualizovano": "2026-11-29T16:13",
  "zdroje": [
   {
    "id": "subspace",
@@ -37,7 +37,8 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "fetch failed",
    "pocet": 21
   },
   {
@@ -60,7 +61,8 @@
    "id": "pisklata",
    "nazev": "BDSM Písklata",
    "web": "https://pisklata.cz/udalosti/",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "HTTP 403 (https://pisklata.cz/udalosti/)",
    "pocet": 2
   }
  ],
