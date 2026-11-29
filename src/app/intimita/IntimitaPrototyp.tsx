@@ -41,7 +41,7 @@ const oznaceni = (e: Ep) => {
   return e.f.startsWith("bonus") ? "bonus" : "speciál";
 };
 
-export function IntimitaPrototyp() {
+export function IntimitaPrototyp({ pocetAkci }: { pocetAkci: number }) {
   const [sel, setSel] = useState<string | null>(null);
   const [rok, setRok] = useState<string>("");
   const [format, setFormat] = useState<string>("");
@@ -111,6 +111,16 @@ export function IntimitaPrototyp() {
             className="shrink-0 flex items-baseline justify-between gap-3 text-left px-3.5 md:px-3 py-1.5 md:py-2 md:-mt-5 rounded-full md:rounded-[4px] text-[14px] md:text-[15px] whitespace-nowrap border border-[var(--gold-10)] md:border-0 text-[var(--cream-60)] hover:text-[var(--cream)] hover:bg-[var(--gold-06)] transition-colors"
           >
             Hosté <span className="text-[12px] opacity-70 tabular-nums">{HOSTE_LITE.length}</span>
+          </Link>
+          {/* Akce stejně jako v panelu na stránkách pojmů a hostů (Jakub 29. 11. 2026) */}
+          <Link
+            href="/akce"
+            className="shrink-0 flex items-baseline justify-between gap-3 text-left px-3.5 md:px-3 py-1.5 md:py-2 md:-mt-5 rounded-full md:rounded-[4px] text-[14px] md:text-[15px] whitespace-nowrap border border-[var(--gold-10)] md:border-0 text-[var(--cream-60)] hover:text-[var(--cream)] hover:bg-[var(--gold-06)] transition-colors"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              Akce <span className="text-[9px] tracking-[1px] text-[#E8B4D8]">NOVÉ</span>
+            </span>
+            <span className="text-[12px] opacity-70 tabular-nums">{pocetAkci}</span>
           </Link>
           {OBLASTI.map((o) => (
             <div key={o.nazev} className="flex md:flex-col items-center md:items-stretch gap-2 md:gap-0.5 shrink-0">

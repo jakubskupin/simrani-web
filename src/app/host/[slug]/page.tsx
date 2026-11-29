@@ -6,6 +6,11 @@ import { ForendorsBox } from "../../intimita/ArchivChrome";
 import { HOSTE, HostBar, Foto, POJMY_LABEL, STRANKY_POJMU } from "../hoste";
 import { prolinkuj, hrefPojmu } from "@/lib/prolinkovani";
 import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
+import { NejblizsiAkce } from "@/components/NejblizsiAkce";
+import { akceHosta } from "@/lib/akce";
+
+/* Kvůli bloku Nejbližší akce: stránka se přegeneruje každou hodinu, ať proběhlé akce nevisí do dalšího nasazení. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return HOSTE.map((h) => ({ slug: h.slug }));
@@ -31,6 +36,7 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
   const h = HOSTE.find((x) => x.slug === slug);
   if (!h) notFound();
   const roky = Array.from(new Set(h.epizody.map((e) => e.r))).sort((a, b) => b - a);
+  const tipy = akceHosta(h.slug, h.jmeno);
 
   return (
     <>
@@ -99,6 +105,8 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
         </section>
 
         {h.slug === "pavline-kan" && <SchoolPassBanner varianta="pavline" />}
+
+        <NejblizsiAkce akce={tipy.akce} kalendar={tipy.zdroj ? `/akce?kdo=${tipy.zdroj.id}` : "/akce"} />
 
         {h.citace.length > 0 && (
           <section className="flex flex-col gap-5">

@@ -377,7 +377,7 @@ export const ZDROJE = [
   { id: "hellevents", nazev: "Hell Events", web: "https://hellevents.cz/", mesto: "Praha", host: "mila-bugtcher", typ: "party", temata: ["bdsm"], jineTema: /rope spirit/i, nacti: hellevents },
   { id: "spiritualkink", nazev: "Spiritual Kink", web: "https://www.spiritualkink.com/events", mesto: "Praha", host: "eva", typ: "party", temata: ["bdsm"], nacti: spiritualkink },
   { id: "kpsycho", nazev: "K.PSYCHO", web: "https://www.kpsycho.cz/kalendar-akci/", mesto: "online", host: "zdenka-pospisilova", typ: "scena", temata: ["bdsm", "terapie"], nacti: kpsycho },
-  { id: "pisklata", nazev: "BDSM Písklata", web: "https://pisklata.cz/udalosti/", mesto: "Praha", typ: "sraz", temata: ["bdsm"], pozastaveno: "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem", nacti: pisklata },
+  { id: "pisklata", nazev: "Písklata", web: "https://pisklata.cz/udalosti/", mesto: "Praha", misto: "pisklata", typ: "sraz", temata: ["bdsm"], pozastaveno: "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem", nacti: pisklata },
 ];
 
 /* Témata podle slov v názvu (pojmy Abecedy intimity). Přidávají se k výchozímu tématu zdroje. */

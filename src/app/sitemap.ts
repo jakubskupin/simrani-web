@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import data from "@/data/archiv.json";
+import akce from "@/data/akce.json";
 
 const BASE = "https://simrani.cz";
 
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/pro-firmy`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/intimita`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...pojmy.map((p) => ({ url: BASE + p, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
+    { url: `${BASE}/akce`, lastModified: new Date(akce.aktualizovano), changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/host`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     ...hoste.map((p) => ({ url: BASE + p, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];

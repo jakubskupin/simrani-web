@@ -2,36 +2,28 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type Akce, DRUH, akci, denTydne, dnesPraha, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
+import { type Akce, DNY, DRUH, akci, datumKratce as datum, denTydne, dnesPraha, hodina, kdy, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
 
 /* Kalendář akcí: měsíc s vyznačeným běžícím týdnem, listování po měsících, pod ním seznam.
    Jediný filtr jsou témata, tedy pojmy Abecedy intimity (#shibari sejde Subspace, Alive i Dianu Veru).
-   Téma a měsíc žijí v adrese (?mesic=&tema=) jen pro sdílení, kanonická adresa je /akce. */
+   Téma a měsíc žijí v adrese (?mesic=&tema=) jen pro sdílení, kanonická adresa je /akce.
+   Z medailonku hosta a z průvodce místy vede odkaz s ?kdo=<zdroj>: ukáže akce jednoho pořadatele. */
 export type Poradatel = { id: string; nazev: string; web: string; pocet: number; odkaz?: string; foto?: string | null };
 export type Tema = { slug: string; label: string };
 
 const MESICE = ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"];
-const DNY = ["po", "út", "st", "čt", "pá", "so", "ne"];
 const DNY_CELE = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"];
 
-const hodina = (w: string) => w.slice(11).replace(/^0/, "");
-const datum = (iso: string) => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}.`;
 const posunMesice = (m: string, o: number) => {
   const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + o, 1));
   return d.toISOString().slice(0, 7);
 };
 
-function kdy(a: Akce) {
-  if (a.cely) return a.do && posledniDen(a) > prvniDen(a) ? `do ${DNY[denTydne(posledniDen(a))]} ${datum(posledniDen(a))}` : "";
-  if (!a.do) return hodina(a.od);
-  if (posledniDen(a) > prvniDen(a)) return `${hodina(a.od)} až ${DNY[denTydne(posledniDen(a))]} ${hodina(a.do)}`;
-  return `${hodina(a.od)}–${hodina(a.do)}`;
-}
-
 export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer }: { akce: Akce[]; poradatele: Poradatel[]; temata: Tema[]; veFiltru: string[]; dnes: string }) {
   const [dnes, setDnes] = useState(dnesServer);
   const [mesic, setMesic] = useState(dnesServer.slice(0, 7));
   const [tema, setTema] = useState<string | null>(null);
+  const [kdo, setKdo] = useState<string | null>(null);
   const [den, setDen] = useState<string | null>(null);
   const [probehle, setProbehle] = useState(false);
   const nacteno = useRef(false);
@@ -51,8 +43,10 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer 
     setMesic(m && /^\d{4}-\d{2}$/.test(m) && m >= meze[0] && m <= meze[1] ? m : d.slice(0, 7));
     const t = q.get("tema");
     if (t && temata.some((x) => x.slug === t)) setTema(t);
+    const k = q.get("kdo");
+    if (k && poradatele.some((x) => x.id === k)) setKdo(k);
     nacteno.current = true;
-  }, [meze, temata]);
+  }, [meze, temata, poradatele]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -61,10 +55,11 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer 
     const nastav = (k: string, v: string | null) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
     nastav("mesic", mesic === dnes.slice(0, 7) ? null : mesic);
     nastav("tema", tema);
+    nastav("kdo", kdo);
     window.history.replaceState(null, "", u.pathname + u.search);
-  }, [mesic, tema, dnes]);
+  }, [mesic, tema, kdo, dnes]);
 
-  const vyber = useMemo(() => (tema ? akce.filter((a) => a.temata?.includes(tema)) : akce), [akce, tema]);
+  const vyber = useMemo(() => akce.filter((a) => (!tema || a.temata?.includes(tema)) && (!kdo || a.zdroj === kdo)), [akce, tema, kdo]);
 
   /* den → akce, které v něm běží (vícedenní akce jsou v každém svém dni) */
   const podleDne = useMemo(() => {
@@ -129,8 +124,11 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer 
       <div className="flex flex-col gap-2.5">
         <div className="text-[10px] tracking-[3px] uppercase text-[var(--cream-35)]">Téma</div>
         <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
-          {chip("vse", "Vše", budouci.length, !tema, () => setTema(null))}
-          {temata.filter((t) => veFiltru.includes(t.slug) || t.slug === tema).map((t) => chip(t.slug, `#${t.label}`, budouci.filter((a) => a.temata?.includes(t.slug)).length, tema === t.slug, () => setTema(tema === t.slug ? null : t.slug)))}
+          {kdo && chip("kdo", `${poradatele.find((x) => x.id === kdo)?.nazev} ×`, budouci.filter((a) => a.zdroj === kdo).length, true, () => setKdo(null))}
+          {chip("vse", "Vše", budouci.filter((a) => !kdo || a.zdroj === kdo).length, !tema, () => setTema(null))}
+          {temata
+            .filter((t) => (veFiltru.includes(t.slug) || t.slug === tema) && (!kdo || t.slug === tema || budouci.some((a) => a.zdroj === kdo && a.temata?.includes(t.slug))))
+            .map((t) => chip(t.slug, `#${t.label}`, budouci.filter((a) => a.temata?.includes(t.slug) && (!kdo || a.zdroj === kdo)).length, tema === t.slug, () => setTema(tema === t.slug ? null : t.slug)))}
         </div>
       </div>
 

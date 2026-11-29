@@ -10,8 +10,12 @@ import { prolinkuj } from "@/lib/prolinkovani";
 import { WEB, ldJson, epizodaLd, seznamLd, drobeckyLd, pocetDilu } from "@/lib/strukturovana";
 import { ClanekHlavicka, ClanekTelo, ClanekLideASouvisi, ClanekDily, ClanekKam, mluvci, kratkyNazev } from "./Clanek";
 import { MistaPruvodce, type MistoView } from "./MistaPruvodce";
+import { akceMista, datumKratce, prvniDen } from "@/lib/akce";
 
 const dilu = (n: number) => (n === 1 ? "díl" : n >= 2 && n <= 4 ? "díly" : "dílů");
+
+/* Kvůli nejbližším akcím v průvodci místy: přegenerovat každou hodinu, ať proběhlé akce nevisí. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return HACKY.map((h) => ({ slug: h.slug }));
@@ -41,7 +45,14 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
   const dily = dilyHacku(slug);
   const pr = d?.pruvodce;
   const mistaView = (lst: NonNullable<typeof pr>["mista"]): MistoView[] =>
-    lst.map((m) => ({ ...m, lide: (m.lide || []).flatMap((s) => { const x = HOSTE_LITE.find((y) => y.slug === s); return x ? [{ slug: x.slug, jmeno: x.jmeno, foto: x.foto }] : []; }) }));
+    lst.map((m) => {
+      const t = akceMista(m.id, m.nazev);
+      return {
+        ...m,
+        lide: (m.lide || []).flatMap((s) => { const x = HOSTE_LITE.find((y) => y.slug === s); return x ? [{ slug: x.slug, jmeno: x.jmeno, foto: x.foto }] : []; }),
+        akce: { pocet: t.akce.length, kalendar: t.zdroj ? `/akce?kdo=${t.zdroj.id}` : "/akce", nejblizsi: t.akce.slice(0, 3).map((a) => ({ id: a.id, kdy: datumKratce(prvniDen(a)), nazev: a.nazev, url: a.url })) },
+      };
+    });
   const max = Math.max(1, ...Object.values(h.roky));
   const prvni = ROKY.find((y) => h.roky[String(y)] > 0);
   const cesta = `/intimita/${slug}`;

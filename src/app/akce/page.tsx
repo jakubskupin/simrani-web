@@ -7,7 +7,7 @@ import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, posledniDen } from "@/lib
 import archiv from "@/data/archiv.json";
 import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
 
-/* Kalendář akcí (prototyp 29. 11. 2026). Data přepisuje jednou denně sběrač scripts/akce/sber.mjs
+/* Kalendář akcí (živě a v indexu od 29. 11. 2026). Data přepisuje jednou denně sběrač scripts/akce/sber.mjs
    (GitHub Actions). Stránka se přegeneruje každou hodinu, aby „dnes“ a běžící týden seděly i bez nasazení. */
 export const revalidate = 3600;
 
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   title: "Akce: kalendář workshopů, srazů a párty | Šimrání",
   description: "Workshopy, srazy, párty a vystoupení od lidí a míst, o kterých se mluví v podcastu Šimrání. Termíny se každý den načítají z webů pořadatelů.",
   alternates: { canonical: "/akce" },
-  robots: { index: false, follow: true }, // prototyp: do vyhledávačů až po schválení
 };
 
 const HOSTE = (archiv as unknown as { hoste: { slug: string; foto: string | null }[] }).hoste;

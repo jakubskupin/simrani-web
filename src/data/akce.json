@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-29T16:22",
+ "aktualizovano": "2026-11-29T16:35",
  "zdroje": [
   {
    "id": "subspace",
@@ -82,8 +82,9 @@
   },
   {
    "id": "pisklata",
-   "nazev": "BDSM Písklata",
+   "nazev": "Písklata",
    "web": "https://pisklata.cz/udalosti/",
+   "misto": "pisklata",
    "stav": "pozastaveno",
    "chyba": "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem",
    "pocet": 2

@@ -47,3 +47,39 @@ export const posledniDen = (a: Akce) => {
 };
 
 export const akci = (n: number) => (n === 1 ? "akce" : n >= 2 && n <= 4 ? "akce" : "akcí");
+
+/* ── Formátování pro kalendář, medailonky i průvodce místy ── */
+export const DNY = ["po", "út", "st", "čt", "pá", "so", "ne"];
+export const hodina = (w: string) => w.slice(11).replace(/^0/, "");
+export const datumKratce = (iso: string) => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}.`;
+/** Kdy akce běží: „18:30–22:00“, „11:00 až ne 18:30“, u akce bez času „do ne 6. 12.“ nebo nic. */
+export function kdy(a: Akce) {
+  if (a.cely) return a.do && posledniDen(a) > prvniDen(a) ? `do ${DNY[denTydne(posledniDen(a))]} ${datumKratce(posledniDen(a))}` : "";
+  if (!a.do) return hodina(a.od);
+  if (posledniDen(a) > prvniDen(a)) return `${hodina(a.od)} až ${DNY[denTydne(posledniDen(a))]} ${hodina(a.do)}`;
+  return `${hodina(a.od)}–${hodina(a.do)}`;
+}
+
+/* ── Akce k hostovi a k místu ── */
+const hole = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** Jméno jako vzor, který snese skloňování: „Diana Vera“ chytí i „s Dianou Verou“, „Nëya“ i „s Nëyou“. */
+const vzorJmena = (jmeno: string) =>
+  new RegExp(`(?<![a-z])${hole(jmeno).split(/\s+/).map((w) => `${w.replace(/[aeiouy]$/, "").replace(/[^a-z0-9]/g, "")}[a-z]{0,3}`).join("\\s+")}(?![a-z])`);
+/* Jednoslovná jména jen z výběru, ať „Eva“ nebo „Monika“ nechytne cizí jmenovkyni v názvu akce. */
+const JEDNOSLOVNA = new Set(["ardent", "neya", "noirot", "nestr", "sikra", "samurai"]);
+
+/** Nadcházející akce hosta: pořádá je (zdroj kalendáře vede na jeho medailonek), nebo je jmenovaný v názvu. */
+export function akceHosta(slug: string, jmeno: string, dnes = dnesPraha()) {
+  const zdroje = ZDROJE.filter((z) => z.host === slug);
+  const j = hole(jmeno);
+  const vzor = j.includes(" ") || JEDNOSLOVNA.has(j) ? vzorJmena(jmeno) : null;
+  const akce = AKCE.filter((a) => posledniDen(a) >= dnes && (zdroje.some((z) => z.id === a.zdroj) || (vzor?.test(hole(`${a.nazev} ${a.podtitul ?? ""}`)) ?? false)));
+  return { akce, zdroj: zdroje[0] };
+}
+/** Nadcházející akce místa z průvodce: zdroj kalendáře na místo vede, nebo je místo jmenované v názvu akce. */
+export function akceMista(id: string, nazev: string, dnes = dnesPraha()) {
+  const zdroje = ZDROJE.filter((z) => z.misto === id);
+  const vzor = nazev.length >= 6 ? hole(nazev.replace(/\s+(studio|festival)$/i, "")) : null;
+  const akce = AKCE.filter((a) => posledniDen(a) >= dnes && (zdroje.some((z) => z.id === a.zdroj) || (vzor ? hole(a.nazev).includes(vzor) : false)));
+  return { akce, zdroj: zdroje[0] };
+}

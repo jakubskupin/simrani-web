@@ -7,10 +7,11 @@ import { useState } from "react";
    na kterou se prolinkují názvy míst v celém webu. Díly vedou vždy na Forendors. */
 type Clovek = { slug: string; jmeno: string; foto: string | null };
 type Dil = { n: number | null; t: string; fo: string | null };
-export type MistoView = { id: string; nazev: string; typ?: string; mesto?: string; co?: string; web?: string; lide: Clovek[]; dily: Dil[] };
+type AkceMista = { id: string; kdy: string; nazev: string; url: string };
+export type MistoView = { id: string; nazev: string; typ?: string; mesto?: string; co?: string; web?: string; lide: Clovek[]; dily: Dil[]; akce?: { nejblizsi: AkceMista[]; pocet: number; kalendar: string } };
 
-const TYPY: [string, string][] = [["", "Všechno"], ["festival", "Festivaly"], ["party", "Párty"], ["klub", "Kluby"], ["studio", "Studia a workshopy"]];
-const NAZEV_TYPU: Record<string, string> = { festival: "Festival", party: "Párty", klub: "Klub", studio: "Studio" };
+const TYPY: [string, string][] = [["", "Všechno"], ["festival", "Festivaly"], ["party", "Párty"], ["klub", "Kluby"], ["studio", "Studia a workshopy"], ["komunita", "Komunity"]];
+const NAZEV_TYPU: Record<string, string> = { festival: "Festival", party: "Párty", klub: "Klub", studio: "Studio", komunita: "Komunita" };
 const domena = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const dilKratce = (d: Dil) => (d.n ? `${d.n}. díl` : /^bonus/i.test(d.t) ? "bonus" : "speciál");
 const odkaz = "text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)]";
@@ -60,6 +61,20 @@ export function MistaPruvodce({ mista, dalsi }: { mista: MistoView[]; dalsi: Mis
               <span className="text-[var(--cream-35)]">Na Forendors:</span>
               {m.dily.map((d) => (d.fo ? (<a key={d.t} href={d.fo} target="_blank" rel="noopener noreferrer" title={d.t} className={odkaz}>{dilKratce(d)} ▸</a>) : null))}
             </div>
+            {m.akce && m.akce.pocet > 0 && (
+              <div className="flex flex-col gap-1.5 pt-2 mt-1 border-t border-[var(--gold-10)] text-[13px]">
+                <span className="text-[var(--cream-35)]">Nejbližší akce:</span>
+                {m.akce.nejblizsi.map((a) => (
+                  <a key={a.id} href={a.url} target="_blank" rel="noopener noreferrer" className="flex gap-2.5 text-[var(--cream)] hover:text-[var(--gold)]">
+                    <span className="shrink-0 w-[52px] tabular-nums text-[var(--gold)]">{a.kdy}</span>
+                    <span className="min-w-0">{a.nazev} ↗</span>
+                  </a>
+                ))}
+                <Link href={m.akce.kalendar} className={`${odkaz} self-start`}>
+                  {m.akce.pocet > m.akce.nejblizsi.length ? "Další akce v kalendáři →" : "Kalendář akcí →"}
+                </Link>
+              </div>
+            )}
             {m.web && (<a href={m.web} target="_blank" rel="noopener noreferrer" className={`${odkaz} text-[13px] self-start`}>{domena(m.web)} ↗</a>)}
           </li>
         ))}

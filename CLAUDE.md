@@ -26,6 +26,7 @@ Next.js (App Router, Tailwind, TypeScript) web pro podcast Šimrání — https:
 - Jediný filtr na stránce jsou témata = pojmy Abecedy intimity (`temata` u akce, slugy jako v `archiv.json`). Výchozí téma má každý zdroj v `ZDROJE`, další se přidávají podle slov v názvu (`TEMATA` v `zdroje.mjs`). Štítek u akce vede na `/intimita/<pojem>`.
 - Web, který roboty odmítá (Cloudflare výzva, 403), se neobchází: zdroj dostane `pozastaveno: "důvod"` a jeho známé akce doběhnou. Tak jsou vedená BDSM Písklata; Kinky Fridays (Shotgun, RA) ze stejného důvodu ve zdrojích nejsou.
 - Odkaz na akci vede vždy ven na stránku pořadatele, pořadatel dovnitř na medailonek (`/host/…`) nebo místo (`/intimita/mista#…`).
+- Kalendář se propisuje zpět: medailonek hosta má blok Nejbližší akce (`src/components/NejblizsiAkce.tsx`, `akceHosta` v `src/lib/akce.ts`: akce z jeho zdroje + akce, kde je jmenovaný v názvu), karta místa v průvodci taky (`akceMista`). Odkaz `/akce?kdo=<zdroj>` ukáže akce jednoho pořadatele. Stránky hostů a pojmů se kvůli tomu přegenerovávají každou hodinu.
 
 ## Stránka /sol
 
