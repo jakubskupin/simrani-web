@@ -5,12 +5,22 @@
 export const UA = "Mozilla/5.0 (compatible; kalendar-akci/1.0)";
 
 export async function stahni(url, { json = false, timeout = 30000 } = {}) {
-  const r = await fetch(url, {
-    headers: { "user-agent": UA, "accept-language": "cs,en;q=0.8", accept: json ? "application/json" : "text/html,text/calendar,*/*" },
-    signal: AbortSignal.timeout(timeout),
-    redirect: "follow",
-  });
-  if (!r.ok) throw new Error(`HTTP ${r.status} (${url})`);
+  let r;
+  try {
+    r = await fetch(url, {
+      headers: { "user-agent": UA, "accept-language": "cs,en;q=0.8", accept: json ? "application/json" : "text/html,text/calendar,*/*" },
+      signal: AbortSignal.timeout(timeout),
+      redirect: "follow",
+    });
+  } catch (e) {
+    // Node hlásí jen „fetch failed“, příčina (DNS, TLS, odmítnuté spojení, čas) je schovaná v cause.
+    const pricina = e.name === "TimeoutError" ? "vypršel čas" : (e.cause?.code ?? e.cause?.message ?? e.message);
+    throw new Error(`spojení selhalo: ${pricina} (${url})`);
+  }
+  if (!r.ok) {
+    const telo = (await r.text().catch(() => "")).replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
+    throw new Error(`HTTP ${r.status}, server ${r.headers.get("server") ?? "?"} (${url}) ${telo}`);
+  }
   return json ? r.json() : r.text();
 }
 
