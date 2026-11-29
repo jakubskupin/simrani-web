@@ -1,27 +1,48 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import data from "@/data/archiv.json";
-import { HOSTE_LITE } from "@/lib/archiv";
+import { DETAIL, HOSTE_LITE } from "@/lib/archiv";
+import { AKCE, DNY, datumKratce, denTydne, dnesPraha, prvniDen } from "@/lib/akce";
 
-/* Sekce na homepage pod „Nejnovější epizody“: Druhá kapitola intimity, varianta D2 (Jakub 23. 11. 2026).
-   Dvě karty: Chci něco zkusit (pojmy) a Kdo vám poradí (medailonky hostů). */
-const EPS = data.epizody as { n: number | null; p: string[] }[];
-const DILU = EPS.filter((e) => e.n).length;
-const ZKUSIT = [
-  { slug: "shibari", href: "/intimita?pojem=shibari" },
-  { slug: "bdsm", href: "/intimita/bdsm" },
-  { slug: "tantra", href: "/intimita?pojem=tantra" },
-  { slug: "enm", href: "/intimita/enm", label: "ENM" },
-];
-const ZKUSIT_DILU = EPS.filter((e) => e.p.some((p) => ZKUSIT.some((z) => z.slug === p))).length;
+/* Sekce na homepage pod „Nejnovější epizody“: Od poslechu k doteku, návrh 20A (Jakub 29. 11. 2026).
+   Tři celé klikací karty: Abeceda intimity, Hosté, Kalendář akcí. Bez počtů dílů a pojmů (čísla nemusí sedět).
+   Štítky v Abecedě = pojmy, ke kterým už je Markétin popisek (DETAIL.pohled.text), ENM vždy první, BDSM poslední. */
+const POJMY = Object.fromEntries((data.oblasti as { pojmy: { slug: string; label: string }[] }[]).flatMap((o) => o.pojmy.map((p) => [p.slug, p.label])));
+/* Pořadí zlehka → naplno jako na křivce „Přirozená cesta“ (případovka, rešerše); nový pojem bez místa jde před BDSM. */
+const ZLEHKA = ["enm", "komunikace", "masaz", "tantra", "nahota", "shibari", "spanking", "waxplay", "latex", "dominance", "bdsm"];
+const poradi = (s: string) => (ZLEHKA.includes(s) ? ZLEHKA.indexOf(s) : ZLEHKA.length - 1.5);
+const S_POPISKEM = Object.keys(DETAIL)
+  .filter((s) => DETAIL[s]?.pohled?.text && POJMY[s])
+  .sort((a, b) => poradi(a) - poradi(b));
+const PISMENA = [...new Set(Object.values(POJMY).map((l) => l[0].toUpperCase()))].sort((a, b) => a.localeCompare(b, "cs"));
 const TVARE = ["diana-vera", "jan-komeda", "joan", "josef", "ardent", "kristyna-pracharova"]
   .map((s) => HOSTE_LITE.find((h) => h.slug === s && h.foto))
   .filter((h) => h !== undefined);
 
-const KARTA = "relative flex flex-col gap-4 p-7 md:p-10 rounded-[4px] bg-[var(--wine-bg)] border border-[var(--gold-10)] min-w-0";
 const KICKER = "text-[10px] md:text-[11px] tracking-[3px] uppercase text-[var(--gold)]";
-const H3 = "font-headline font-normal text-[30px] md:text-[38px] leading-[1.1] text-[var(--cream)]";
+const H3 = "m-0 font-headline font-normal text-[30px] md:text-[34px] leading-[1.1] text-[var(--cream)] group-hover:text-[var(--gold)] transition-colors";
+const TEXT = "m-0 text-[15px] md:text-[16px] leading-[1.55] text-[var(--cream-60)]";
+
+/* Celá karta je odkaz: průhledný odkaz přes celou plochu, obsah nad ním propouští kliky (pointer-events-none),
+   vlastní odkazy uvnitř karty (štítky pojmů) si kliky berou zpět. */
+function Karta({ href, nazev, kicker, odkaz, children }: { href: string; nazev: string; kicker: string; odkaz: string; children: ReactNode }) {
+  return (
+    <div className="group relative flex flex-col p-7 md:p-9 rounded-[4px] bg-[var(--wine-bg)] border border-[var(--gold-10)] min-w-0 hover:border-[var(--gold-25)] hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(74,25,66,0.55)] transition-all">
+      <Link href={href} aria-label={nazev} className="absolute inset-0 z-0 rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]" />
+      <div className="relative z-10 flex flex-col gap-4 h-full pointer-events-none">
+        <div className={KICKER}>{kicker}</div>
+        <h3 className={H3}>{nazev}</h3>
+        {children}
+        <span className="mt-auto pt-4 text-[14px] font-medium text-[var(--gold)]">{odkaz} →</span>
+      </div>
+    </div>
+  );
+}
 
 export function ArchivTeaser() {
+  const dnes = dnesPraha();
+  /* Jen akce, které teprve začnou: vícedenní akce rozběhnutá od minulého týdne by na homepage svítila starým datem. */
+  const akce = AKCE.filter((a) => prvniDen(a) >= dnes).slice(0, 3);
   return (
     <section id="intimita" className="relative pt-4 pb-16 md:pt-6 md:pb-[110px] px-5 md:px-12 overflow-hidden">
       <div
@@ -30,52 +51,35 @@ export function ArchivTeaser() {
         style={{ background: "radial-gradient(circle, rgba(74,25,66,0.55) 0%, rgba(26,10,20,0) 70%)" }}
       />
       <div className="relative max-w-[1180px] mx-auto flex flex-col gap-10 md:gap-12">
-        <div className="flex flex-col md:flex-row md:items-end gap-5 md:gap-10">
-          <div className="flex flex-col gap-4 min-w-0">
-            <div className={KICKER}>Abeceda intimity</div>
-            <h2 className="font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]">Druhá kapitola intimity</h2>
-            <p className="m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]">
-              Svět se mezitím změnil. <strong className="font-semibold text-[var(--gold)] whitespace-nowrap">Dá se to naučit.</strong>
-            </p>
-          </div>
-          <Link href="/intimita" className="md:ml-auto shrink-0 text-[14px] font-medium text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
-            Celá Abeceda intimity · {DILU} dílů →
-          </Link>
+        <div className="flex flex-col gap-4 min-w-0">
+          <h2 className="m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]">Od poslechu k&nbsp;doteku</h2>
+          <p className="m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]">
+            Pojmenovat, poznat, <strong className="font-semibold text-[var(--gold)]">zažít.</strong>
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-          <div className={KARTA}>
-            <div className={KICKER}>Když vás něco láká</div>
-            <h3 className={H3}>Chci něco zkusit</h3>
-            <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-              Shibari, BDSM, tantra nebo otevřenej vztah. Je to v&nbsp;pořádku.
-            </p>
+        <div className="grid lg:grid-cols-3 gap-4 lg:gap-6">
+          <Karta href="/intimita" kicker="Abeceda intimity" nazev="Najděte slovo pro to, co cítíte" odkaz="Abeceda">
+            <p className={TEXT}>Od masáže po BDSM. U každého pojmu to, co v&nbsp;podcastu zaznělo.</p>
             <ul className="flex flex-wrap gap-2 list-none p-0 m-0 pt-1">
-              {ZKUSIT.map((z) => (
-                <li key={z.slug}>
+              {S_POPISKEM.map((s) => (
+                <li key={s}>
                   <Link
-                    href={z.href}
-                    className="inline-block px-3.5 py-1.5 rounded-full border border-[var(--gold-25)] text-[14px] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)] hover:border-[var(--gold)] transition-colors"
+                    href={`/intimita/${s}`}
+                    className="pointer-events-auto inline-block px-3 py-1 rounded-full border border-[var(--gold-25)] text-[13px] md:text-[14px] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)] hover:border-[var(--gold)] transition-colors"
                   >
-                    #{z.label ?? z.slug}
+                    #{POJMY[s]}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/intimita" className="mt-auto pt-4 text-[14px] font-medium text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
-              {ZKUSIT_DILU} dílů →
-            </Link>
-          </div>
-
-          <Link
-            href="/host"
-            className={`${KARTA} group hover:border-[var(--gold-25)] hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(74,25,66,0.55)] transition-all`}
-          >
-            <div className={KICKER}>Hosté</div>
-            <h3 className={`${H3} group-hover:text-[var(--gold)] transition-colors`}>Kdo vám poradí</h3>
-            <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-              Odbornice, performeři i lidé s vlastním příběhem.
+            <p aria-hidden className="m-0 font-headline text-[13px] md:text-[15px] tracking-[0.5px] md:tracking-[1px] text-[var(--cream-35)] whitespace-nowrap overflow-hidden">
+              {PISMENA.join(" ")}
             </p>
+          </Karta>
+
+          <Karta href="/host" kicker="Hosté" nazev="Kdo vám poradí" odkaz="Medailonky">
+            <p className={TEXT}>Odbornice, performeři i lidé s vlastním příběhem.</p>
             <span className="flex items-center pt-1" aria-hidden>
               {TVARE.map((h, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -96,8 +100,30 @@ export function ArchivTeaser() {
                 +{HOSTE_LITE.length - TVARE.length}
               </span>
             </span>
-            <span className="mt-auto pt-4 text-[14px] font-medium text-[var(--gold)]">{HOSTE_LITE.length} medailonků →</span>
-          </Link>
+          </Karta>
+
+          <Karta href="/akce" kicker="Kalendář akcí" nazev="Kam se vydat naživo" odkaz="Akce">
+            <ul className="list-none p-0 m-0">
+              {akce.map((a) => {
+                const tema = a.temata?.find((t) => POJMY[t]);
+                return (
+                  <li key={a.id} className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-3.5 py-3 border-t border-[var(--gold-10)] items-baseline">
+                    <span className="flex flex-col">
+                      <span className="text-[10px] tracking-[2px] uppercase text-[var(--cream-35)]">{DNY[denTydne(prvniDen(a))]}</span>
+                      <span className="font-headline text-[17px] text-[var(--gold)] tabular-nums">{datumKratce(prvniDen(a))}</span>
+                    </span>
+                    <span className="flex flex-col gap-0.5 min-w-0">
+                      <span className="text-[15px] leading-[1.3] text-[var(--cream)]">
+                        {a.nazev}
+                        {a.podtitul ? `: ${a.podtitul}` : ""}
+                      </span>
+                      <span className="text-[13px] text-[var(--cream-35)]">{[a.misto ?? a.mesto, tema ? `#${POJMY[tema]}` : null].filter(Boolean).join(" · ")}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </Karta>
         </div>
       </div>
     </section>
