@@ -198,14 +198,14 @@ export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[];
                       onClick={() => vyberDen(d)}
                       aria-pressed={on}
                       aria-label={`${DNY_CELE[denTydne(d)]} ${datum(d)}, ${a.length} ${akci(a.length)}${jeDnes ? ", dnes" : ""}`}
-                      className={`group relative flex flex-col items-center md:items-stretch gap-1 min-h-[58px] md:min-h-[112px] px-1 md:px-2 pt-2 pb-1.5 md:pb-2 text-left border-l first:border-l-0 border-[var(--gold-06)] transition-colors ${
+                      className={`group relative flex flex-col items-center md:items-stretch gap-1 min-h-[62px] md:min-h-[116px] px-1 md:px-2 pt-3 pb-1.5 md:pb-2 text-left border-l first:border-l-0 border-[var(--gold-06)] transition-colors ${
                         on ? "bg-[var(--gold-10)] shadow-[inset_0_0_0_1px_var(--gold)]" : "hover:bg-[var(--gold-06)]"
                       } ${minule ? (mimo ? "opacity-30" : "opacity-55") : ""}`}
                     >
                       <span className="relative inline-flex self-center md:self-start">
                         {/* Dnešek nosí háček jako Š */}
                         {jeDnes && (
-                          <span aria-hidden className="absolute -top-[9px] left-1/2 -translate-x-1/2 text-[13px] leading-none text-[#E8B4D8]">
+                          <span aria-hidden className="absolute -top-[7px] left-1/2 -translate-x-1/2 font-headline text-[17px] leading-none text-[#E8B4D8]">
                             ˇ
                           </span>
                         )}
