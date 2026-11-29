@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ForendorsBox } from "../../intimita/ArchivChrome";
 import { HOSTE, HostBar, Foto, POJMY_LABEL, STRANKY_POJMU } from "../hoste";
 import { prolinkuj, hrefPojmu } from "@/lib/prolinkovani";
+import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
 
 export function generateStaticParams() {
   return HOSTE.map((h) => ({ slug: h.slug }));
@@ -96,6 +97,8 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
         </section>
+
+        {h.slug === "pavline-kan" && <SchoolPassBanner varianta="pavline" />}
 
         {h.citace.length > 0 && (
           <section className="flex flex-col gap-5">

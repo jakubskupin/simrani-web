@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
+import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
 import { ArchivBar, AbecedaPanel, ForendorsBox } from "../ArchivChrome";
 import { HACKY, DETAIL, ROKY, HOSTE_LITE, NAHLED, hacek, dilyHacku, stitekDilu, vazby, hostPodleJmena } from "@/lib/archiv";
 import { HostOdkaz } from "@/components/HostAvatar";
@@ -303,6 +304,12 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
                     ))}
                   </ul>
                 </section>
+              </AnimatedSection>
+            )}
+
+            {slug === "masaz" && (
+              <AnimatedSection>
+                <SchoolPassBanner varianta="vysimrany" />
               </AnimatedSection>
             )}
 
