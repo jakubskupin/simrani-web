@@ -1,0 +1,47 @@
+# Kalendář akcí: jednou denně načte akce z webů pořadatelů (scripts/akce/zdroje.mjs)
+# a při změně zapíše src/data/akce.json do main. Push do main = nasazení na Vercelu.
+# Ručně: záložka Actions → Kalendář akcí → Run workflow.
+name: Kalendář akcí
+
+on:
+  schedule:
+    - cron: "23 3 * * *" # denně 4:23 (zimní čas) nebo 5:23 (letní čas) pražského času
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: akce
+  cancel-in-progress: false
+
+jobs:
+  sber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Načíst akce
+        run: node scripts/akce/sber.mjs
+
+      - name: Zapsat změny
+        run: |
+          if git diff --quiet -- src/data/akce.json; then
+            echo "Beze změny."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/akce.json
+          git commit -m "Kalendář akcí: denní aktualizace (automat)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      # Až po zápisu: když některý zdroj spadl, běh skončí chybou a GitHub pošle e-mail.
+      # Kalendář mezitím ukazuje poslední známé termíny toho zdroje.
+      - name: Zkontrolovat zdroje
+        run: node scripts/akce/sber.mjs --kontrola

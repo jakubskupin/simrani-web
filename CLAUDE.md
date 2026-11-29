@@ -4,7 +4,8 @@ Next.js (App Router, Tailwind, TypeScript) web pro podcast Šimrání — https:
 
 ## Deploy a workflow
 
-- **Produkce jede z `main`** přes Vercel — merge do `main` + push = nasazení na ostro. V repu není žádná CI workflow.
+- **Produkce jede z `main`** přes Vercel — merge do `main` + push = nasazení na ostro. Jediná workflow je denní sběr akcí (`.github/workflows/akce.yml`), build nekontroluje.
+- **`main` dostává každé ráno commit od automatu** („Kalendář akcí: denní aktualizace“, jen `src/data/akce.json`). Před pushem proto vždy `git pull --rebase origin main`.
 - **Pro drobné obsahové změny nezakládej PR.** Commitni, mergni do `main` (fast-forward) a pushni — Jakub chce, aby se to propsalo rovnou do ostré verze.
 - Feature branch po mergnutí smaž (lokálně i na GitHubu).
 - Před pushem vždy `npm run build` — je to jediná kontrola, kterou tu máme.
@@ -15,6 +16,14 @@ Next.js (App Router, Tailwind, TypeScript) web pro podcast Šimrání — https:
 - Eventy: `src/components/Events.tsx` — sekce `#eventy`, nadpis „Kde to šimrá“. Každá akce je jeden `<EventCard>`.
 - **Proběhlé akce se z Events.tsx mažou** (nearchivují se). Grid je na desktopu tříslupcový (`w-[calc((100%-48px)/3)]`), na mobilu horizontální scroll — počet karet neřeš, layout sedí sám.
 - Další sekce: `Hero`, `About`, `Stats`, `Festival`, `Testimonials`, `B2BStrip`/`B2BGateway`, `Footer`. Podstránky: `/konzultace`, `/pro-firmy`, `/sol`.
+
+## Kalendář akcí /akce
+
+- Stránka `src/app/akce/` (měsíc s vyznačeným týdnem, listování, filtry, seznam) čte `src/data/akce.json`. Ten soubor ručně neupravuj, přepisuje ho sběrač.
+- Sběrač: `node scripts/akce/sber.mjs` (bez závislostí, Node 20+). `--nanecisto` jen vypíše změny, `--kontrola` skončí chybou, když má některý zdroj stav „chyba“. Běží denně v GitHub Actions (`.github/workflows/akce.yml`), ručně přes Actions → Kalendář akcí → Run workflow.
+- Zdroje jsou v `scripts/akce/zdroje.mjs`: jedna položka v `ZDROJE` + funkce `nacti()`. Bereme jen veřejně vypsaný název, termín, místo a odkaz; popisy ne. Když web pořadatele změní stavbu, `nacti()` má vyhodit chybu, ne vrátit prázdné pole: sběrač pak nechá poslední známé termíny a běh v Actions skončí červeně.
+- BDSM klub adresu nezveřejňuje a prosí, aby ji nikdo neuváděl. Do dat ani na web ji nepsat.
+- Odkaz na akci vede vždy ven na stránku pořadatele, pořadatel dovnitř na medailonek (`/host/…`) nebo místo (`/intimita/mista#…`).
 
 ## Stránka /sol
 
