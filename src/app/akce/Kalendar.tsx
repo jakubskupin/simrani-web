@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type Akce, DRUHY, akci, denTydne, dnesPraha, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
+import { type Akce, DRUH, akci, denTydne, dnesPraha, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
 
 /* Kalendář akcí: měsíc s vyznačeným běžícím týdnem, listování po měsících, pod ním seznam.
-   Filtr a měsíc žijí v adrese (?mesic=&druh=&kdo=) jen pro sdílení, kanonická adresa je /akce. */
+   Jediný filtr jsou témata, tedy pojmy Abecedy intimity (#shibari sejde Subspace, Alive i Dianu Veru).
+   Téma a měsíc žijí v adrese (?mesic=&tema=) jen pro sdílení, kanonická adresa je /akce. */
 export type Poradatel = { id: string; nazev: string; web: string; pocet: number; odkaz?: string; foto?: string | null };
+export type Tema = { slug: string; label: string };
 
 const MESICE = ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"];
 const DNY = ["po", "út", "st", "čt", "pá", "so", "ne"];
 const DNY_CELE = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"];
-const NAZEV_DRUHU = Object.fromEntries(DRUHY.map(([k, v]) => [k, v.split(" ")[0].toLowerCase()]));
-const JEDEN_DRUH: Record<string, string> = { workshop: "workshop", sraz: "sraz", party: "párty", scena: "vystoupení", festival: "festival" };
 
 const hodina = (w: string) => w.slice(11).replace(/^0/, "");
 const datum = (iso: string) => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}.`;
@@ -28,11 +28,10 @@ function kdy(a: Akce) {
   return `${hodina(a.od)}–${hodina(a.do)}`;
 }
 
-export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[]; poradatele: Poradatel[]; dnes: string }) {
+export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer }: { akce: Akce[]; poradatele: Poradatel[]; temata: Tema[]; veFiltru: string[]; dnes: string }) {
   const [dnes, setDnes] = useState(dnesServer);
   const [mesic, setMesic] = useState(dnesServer.slice(0, 7));
-  const [druh, setDruh] = useState<string | null>(null);
-  const [kdo, setKdo] = useState<string | null>(null);
+  const [tema, setTema] = useState<string | null>(null);
   const [den, setDen] = useState<string | null>(null);
   const [probehle, setProbehle] = useState(false);
   const nacteno = useRef(false);
@@ -50,12 +49,10 @@ export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[];
     setDnes(d);
     const m = q.get("mesic");
     setMesic(m && /^\d{4}-\d{2}$/.test(m) && m >= meze[0] && m <= meze[1] ? m : d.slice(0, 7));
-    const dr = q.get("druh");
-    if (dr && DRUHY.some(([k]) => k === dr)) setDruh(dr);
-    const k = q.get("kdo");
-    if (k && poradatele.some((p) => p.id === k)) setKdo(k);
+    const t = q.get("tema");
+    if (t && temata.some((x) => x.slug === t)) setTema(t);
     nacteno.current = true;
-  }, [meze, poradatele]);
+  }, [meze, temata]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -63,12 +60,11 @@ export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[];
     const u = new URL(window.location.href);
     const nastav = (k: string, v: string | null) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
     nastav("mesic", mesic === dnes.slice(0, 7) ? null : mesic);
-    nastav("druh", druh);
-    nastav("kdo", kdo);
+    nastav("tema", tema);
     window.history.replaceState(null, "", u.pathname + u.search);
-  }, [mesic, druh, kdo, dnes]);
+  }, [mesic, tema, dnes]);
 
-  const vyber = useMemo(() => akce.filter((a) => (!druh || a.typ === druh) && (!kdo || a.zdroj === kdo)), [akce, druh, kdo]);
+  const vyber = useMemo(() => (tema ? akce.filter((a) => a.temata?.includes(tema)) : akce), [akce, tema]);
 
   /* den → akce, které v něm běží (vícedenní akce jsou v každém svém dni) */
   const podleDne = useMemo(() => {
@@ -124,25 +120,17 @@ export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[];
     </button>
   );
   const budouci = akce.filter((a) => posledniDen(a) >= dnes);
+  const nazevTematu = Object.fromEntries(temata.map((t) => [t.slug, t.label]));
   const sipka = "w-10 h-10 inline-flex items-center justify-center rounded-full border border-[var(--gold-25)] text-[var(--gold)] text-[18px] hover:bg-[var(--gold)] hover:text-[var(--deep)] hover:border-[var(--gold)] transition-colors disabled:opacity-25 disabled:pointer-events-none";
 
   return (
     <div className="flex flex-col gap-8">
-      {/* Filtry */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2.5">
-          <div className="text-[10px] tracking-[3px] uppercase text-[var(--cream-35)]">Na co</div>
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
-            {chip("vse", "Vše", budouci.filter((a) => !kdo || a.zdroj === kdo).length, !druh, () => setDruh(null))}
-            {DRUHY.map(([k, nazev]) => chip(k, nazev, budouci.filter((a) => a.typ === k && (!kdo || a.zdroj === kdo)).length, druh === k, () => setDruh(druh === k ? null : k)))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-2.5">
-          <div className="text-[10px] tracking-[3px] uppercase text-[var(--cream-35)]">Kdo pořádá</div>
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
-            {chip("vsichni", "Všichni", null, !kdo, () => setKdo(null))}
-            {poradatele.map((p) => chip(p.id, p.nazev, budouci.filter((a) => a.zdroj === p.id && (!druh || a.typ === druh)).length, kdo === p.id, () => setKdo(kdo === p.id ? null : p.id)))}
-          </div>
+      {/* Témata */}
+      <div className="flex flex-col gap-2.5">
+        <div className="text-[10px] tracking-[3px] uppercase text-[var(--cream-35)]">Téma</div>
+        <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
+          {chip("vse", "Vše", budouci.length, !tema, () => setTema(null))}
+          {temata.filter((t) => veFiltru.includes(t.slug) || t.slug === tema).map((t) => chip(t.slug, `#${t.label}`, budouci.filter((a) => a.temata?.includes(t.slug)).length, tema === t.slug, () => setTema(tema === t.slug ? null : t.slug)))}
         </div>
       </div>
 
@@ -313,7 +301,12 @@ export function Kalendar({ akce, poradatele, dnes: dnesServer }: { akce: Akce[];
                               {a.misto && a.misto !== p?.nazev && !a.misto.startsWith(p?.nazev ?? "~") && <span>{a.misto}</span>}
                               {a.mesto && <span>{a.mesto}</span>}
                               {a.cena && <span className="tabular-nums">{a.cena}</span>}
-                              <span className="px-2 py-px rounded-full border border-[var(--gold-25)] text-[11px] text-[var(--gold)]">{JEDEN_DRUH[a.typ] ?? NAZEV_DRUHU[a.typ] ?? a.typ}</span>
+                              <span className="px-2 py-px rounded-full border border-[var(--gold-25)] text-[11px] text-[var(--gold)]">{DRUH[a.typ] ?? a.typ}</span>
+                              {a.temata?.map((t) => (
+                                <Link key={t} href={`/intimita/${t}`} className="text-[12px] text-[var(--gold)] hover:underline underline-offset-4" title="Co k tomu zaznělo v Šimrání">
+                                  #{nazevTematu[t] ?? t}
+                                </Link>
+                              ))}
                               {a.stitky?.map((s) => (
                                 <span key={s} className="px-2 py-px rounded-full border border-[var(--gold-10)] text-[11px]">
                                   {s.toLowerCase()}

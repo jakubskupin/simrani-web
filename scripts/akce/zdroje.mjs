@@ -284,17 +284,121 @@ async function pisklata() {
   return ven;
 }
 
-/* host = medailonek na /host/<slug>, misto = kotva na /intimita/mista#<id>; obojí jen když na webu existuje. */
+/* ── Škola Umění milování (Jan Komeda): výpis kurzů na stránce Kalendář akcí.
+      Každý kurz má název s odkazem a řádky Kdy, Kde, Typ. Časy web neuvádí. ── */
+async function umenimilovani() {
+  const html = await stahni("https://www.umenimilovani.cz/kalendar-akci/");
+  if (!html.includes("vypis-data")) throw new Error("výpis kurzů nenalezen");
+  const ven = [];
+  let minuly; // kurz s dlouhým popisem má termín až pod odkazem „Více“, název je o blok výš
+  for (const kus of html.split(/<h2[^>]*>\s*<a\s/).slice(1)) {
+    let a = kus.match(/^[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    if (a && /^v[ií]ce$/i.test(text(a[2])) && minuly) a = minuly;
+    else minuly = a;
+    const pole = (jmeno) => text(kus.match(new RegExp(`<b>${jmeno}:</b>([\\s\\S]*?)</p>`))?.[1]);
+    const kdy = pole("Kdy").match(/(\d{1,2})\.\s*(\d{1,2})\.(?:\s*(\d{4}))?\s*[-–]\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+    const nazev = text(a?.[2]);
+    if (!a || !kdy || /poukaz/i.test(nazev)) continue;
+    const p2 = (n) => String(n).padStart(2, "0");
+    const konec = `${kdy[6]}-${p2(kdy[5])}-${p2(kdy[4])}`;
+    const rokOd = kdy[3] ?? (+kdy[2] > +kdy[5] ? +kdy[6] - 1 : kdy[6]);
+    const od = `${rokOd}-${p2(kdy[2])}-${p2(kdy[1])}`;
+    const kde = pole("Kde").split(",").map((x) => x.trim()).filter(Boolean);
+    const mesto = kde.find((x) => /^praha/i.test(x)) ? "Praha" : kde.at(-1)?.replace(/^česká republika\s*-\s*/i, "");
+    ven.push({
+      klic: `${od}-${a[1]}`,
+      nazev: nazev.replace(/\s*\([^()]*\)\s*$/, ""), // kód kurzu na konci: (M2), (TS1, Play Party a TS2)
+      od: `${od}T00:00`,
+      do: konec > od ? `${konec}T23:59` : undefined,
+      cely: true,
+      misto: kde.length > 1 ? kde.filter((x) => !/^praha(\s*\d+)?$/i.test(x))[0] : undefined,
+      mesto,
+      url: a[1],
+      pozn: pole("Typ") || undefined,
+    });
+  }
+  return ven;
+}
+
+/* ── K.PSYCHO (Zdeňka Pospíšilová): doplněk Eventin, výpis na stránce Kalendář akcí.
+      Bereme jen akce pro veřejnost, intervize pro odborníky ne. ── */
+async function kpsycho() {
+  const html = await stahni("https://www.kpsycho.cz/kalendar-akci/");
+  if (!html.includes("etn-event-item")) throw new Error("výpis akcí nenalezen");
+  const ven = [];
+  for (const k of html.split(/class="etn-event-item"/).slice(1)) {
+    const a = k.match(/etn-event-title[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    const d = k.match(/etn-event-date[\s\S]*?(\d{2})\.(\d{2})\.(\d{4})/);
+    const druhAkce = text(k.match(/etn-event-category[^>]*>([\s\S]*?)<\/div>/)?.[1]);
+    const kde = text(k.match(/etn-event-location[^>]*>([\s\S]*?)<\/div>/)?.[1]);
+    if (!a || !d || !/veřejnost/i.test(druhAkce)) continue;
+    const nazev = text(a[2]).replace(/\s*[–-]\s*online setkání pro veřejnost\s*$/i, "");
+    ven.push({ klic: a[1], nazev, od: `${d[3]}-${d[2]}-${d[1]}T00:00`, cely: true, mesto: /online/i.test(kde) ? "online" : kde || undefined, url: a[1], pozn: druhAkce.toLowerCase() });
+  }
+  return ven;
+}
+
+/* ── Spiritual Kink (Eva): ručně psané bloky s řadou termínů bez roku
+      („Upcoming dates: 30.01. / 27.02.“, pod tím čas). Rok dopočítáme jako nejbližší budoucí. ── */
+async function spiritualkink({ dnes }) {
+  const html = await stahni("https://www.spiritualkink.com/events");
+  if (!/View Event/i.test(html)) throw new Error("bloky s akcemi nenalezeny");
+  const ven = [];
+  const kusy = html.split(/<h4[^>]*>/).slice(1);
+  for (const k of kusy) {
+    const nazev = text(k.split("</h4>")[0]);
+    const terminy = text(k.match(/Upcoming dates:([\s\S]*?)<br/i)?.[1]);
+    const c = text(k).match(/(\d{1,2}[:.]\d{2})\s*[–-]\s*(\d{1,2}[:.]\d{2})/);
+    const odkaz = k.match(/href="([^"]+)"[^>]*>\s*View Event/i)?.[1];
+    if (!nazev || !terminy) continue;
+    for (const [, den, mesic] of terminy.matchAll(/(\d{1,2})\.\s*(\d{1,2})\./g)) {
+      const md = `${mesic.padStart(2, "0")}-${den.padStart(2, "0")}`;
+      // termín bez roku: letos, pokud ještě nebyl (s měsíční rezervou), jinak příští rok
+      const d = `${dnes.slice(0, 4)}-${md}` >= posunDne(dnes, -31) ? `${dnes.slice(0, 4)}-${md}` : `${+dnes.slice(0, 4) + 1}-${md}`;
+      const [c1, c2] = c ? [cas(c[1]), cas(c[2])] : [];
+      ven.push({ klic: `${d}-${nazev}`, nazev, od: `${d}T${c1 ?? "00:00"}`, do: c2 ? `${c2 < c1 ? posunDne(d, 1) : d}T${c2}` : undefined, cely: !c1 || undefined, url: odkaz ? new URL(odkaz, "https://www.spiritualkink.com/").href : "https://www.spiritualkink.com/events" });
+    }
+  }
+  return ven;
+}
+
+/* host = medailonek na /host/<slug>, misto = kotva na /intimita/mista#<id>; obojí jen když na webu existuje.
+   temata = pojmy Abecedy intimity, pod které akce zdroje patří (štítky filtru); jineTema = názvy akcí, které
+   pod výchozí téma zdroje nepatří (waxplay ve studiu provazů). pozastaveno = zdroj se nečte, důvod v textu;
+   jeho už známé budoucí akce v kalendáři doběhnou. */
 export const ZDROJE = [
-  { id: "subspace", nazev: "Subspace studio", web: "https://subspacestudio.cz/", mesto: "Praha", misto: "subspace", host: "joan-von-brook", typ: "workshop", nacti: subspace },
-  { id: "akd", nazev: "Alive Kinbaku Dojo", web: "https://alivedojo.cz/akce", mesto: "Praha", typ: "workshop", nacti: akd },
-  { id: "dianavera", nazev: "Diana Vera", web: "https://dianavera.com/workshopy/", mesto: "Praha", host: "diana-vera", typ: "workshop", nacti: dianavera },
-  { id: "ardent", nazev: "Ardent", web: "https://www.ardentshibari.com/kalendar-akci/", mesto: "Praha", host: "ardent", typ: "scena", nacti: ardent },
-  { id: "bdsmklub", nazev: "BDSM klub", web: "https://www.bdsmklub.cz/", mesto: "Praha", typ: "sraz", nacti: bdsmklub },
-  { id: "tartaros", nazev: "Tartaros", web: "https://tartarosclub.cz/akce/", mesto: "Praha", misto: "tartaros", typ: "sraz", nacti: tartaros },
-  { id: "hellevents", nazev: "Hell Events", web: "https://hellevents.cz/", mesto: "Praha", host: "mila-bugtcher", typ: "party", nacti: hellevents },
-  { id: "pisklata", nazev: "BDSM Písklata", web: "https://pisklata.cz/udalosti/", mesto: "Praha", typ: "sraz", nacti: pisklata },
+  { id: "subspace", nazev: "Subspace studio", web: "https://subspacestudio.cz/", mesto: "Praha", misto: "subspace", host: "joan-von-brook", typ: "workshop", temata: ["shibari"], jineTema: /waxplay|hypn[oó]z|waterboarding|rough body|d\/s dynamik|konsent/i, nacti: subspace },
+  { id: "akd", nazev: "Alive Kinbaku Dojo", web: "https://alivedojo.cz/akce", mesto: "Praha", typ: "workshop", temata: ["shibari"], nacti: akd },
+  { id: "dianavera", nazev: "Diana Vera", web: "https://dianavera.com/workshopy/", mesto: "Praha", host: "diana-vera", typ: "workshop", temata: ["shibari"], nacti: dianavera },
+  { id: "ardent", nazev: "Ardent", web: "https://www.ardentshibari.com/kalendar-akci/", mesto: "Praha", host: "ardent", typ: "scena", temata: ["shibari"], jineTema: /bdsm/i, nacti: ardent },
+  { id: "umenimilovani", nazev: "Umění milování", web: "https://www.umenimilovani.cz/kalendar-akci/", mesto: "Praha", host: "jan-komeda", typ: "workshop", temata: ["tantra"], jineTema: /st[ií]nu|play party|seznamka|silvestr/i, nacti: umenimilovani },
+  { id: "bdsmklub", nazev: "BDSM klub", web: "https://www.bdsmklub.cz/", mesto: "Praha", typ: "sraz", temata: ["bdsm"], nacti: bdsmklub },
+  { id: "tartaros", nazev: "Tartaros", web: "https://tartarosclub.cz/akce/", mesto: "Praha", misto: "tartaros", typ: "sraz", temata: ["bdsm"], nacti: tartaros },
+  { id: "hellevents", nazev: "Hell Events", web: "https://hellevents.cz/", mesto: "Praha", host: "mila-bugtcher", typ: "party", temata: ["bdsm"], jineTema: /rope spirit/i, nacti: hellevents },
+  { id: "spiritualkink", nazev: "Spiritual Kink", web: "https://www.spiritualkink.com/events", mesto: "Praha", host: "eva", typ: "party", temata: ["bdsm"], nacti: spiritualkink },
+  { id: "kpsycho", nazev: "K.PSYCHO", web: "https://www.kpsycho.cz/kalendar-akci/", mesto: "online", host: "zdenka-pospisilova", typ: "scena", temata: ["bdsm", "terapie"], nacti: kpsycho },
+  { id: "pisklata", nazev: "BDSM Písklata", web: "https://pisklata.cz/udalosti/", mesto: "Praha", typ: "sraz", temata: ["bdsm"], pozastaveno: "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem", nacti: pisklata },
 ];
+
+/* Témata podle slov v názvu (pojmy Abecedy intimity). Přidávají se k výchozímu tématu zdroje. */
+const TEMATA = [
+  ["shibari", /shibari|kinbaku|\brope|provaz|v[aá]z[aá]n[ií]/i],
+  ["bdsm", /bdsm|\bkink|temn[ýé]\w* eros|st[ií]nu|waterboarding|rough body|d\/s|dominan|(?<!\p{L})bi[čc](?!\p{L})|fetish|munch/iu],
+  ["tantra", /tantr/i],
+  ["masaz", /mas[aá][zž]|vědom\w+ doteku/i],
+  ["spanking", /spank|(?<!\p{L})bi[čc](?!\p{L})|v[ýy]prask/iu],
+  ["waxplay", /wax\s?play|vosk/i],
+  ["hypnoza", /hypn[oó]z/i],
+  ["konsent", /konsent|consent|hranice/i],
+  ["playparty", /play\s?party|play (?:&|and) pleasure|alterno/i],
+  ["randeni", /seznamk|speed dating/i],
+  ["orgasmus", /orgasm/i],
+];
+export function temata(zdroj, nazev) {
+  const zNazvu = TEMATA.filter(([, re]) => re.test(nazev)).map(([t]) => t);
+  const vychozi = zdroj.jineTema?.test(nazev) && zNazvu.length ? [] : (zdroj.temata ?? []);
+  return [...new Set([...vychozi, ...zNazvu])];
+}
 
 /* Druh akce podle slov v názvu; když nic nesedí, platí výchozí druh zdroje. Pořadí rozhoduje. */
 const DRUHY = [

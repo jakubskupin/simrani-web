@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { AbecedaPanel } from "../intimita/ArchivChrome";
-import { Kalendar, type Poradatel } from "./Kalendar";
+import { Kalendar, type Poradatel, type Tema } from "./Kalendar";
 import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, posledniDen } from "@/lib/akce";
 import archiv from "@/data/archiv.json";
 import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
@@ -27,6 +27,9 @@ const PORADATELE: Poradatel[] = ZDROJE.map((z) => {
   const misto = z.misto && MISTA.includes(z.misto) ? `/intimita/mista#${z.misto}` : undefined;
   return { id: z.id, nazev: z.nazev, web: z.web, pocet: z.pocet, odkaz: misto ?? (host ? `/host/${host.slug}` : undefined), foto: misto ? null : (host?.foto ?? null) };
 });
+
+/* Témata = pojmy Abecedy intimity. Názvy bere z Abecedy, takže štítek tady i v levém panelu zní stejně. */
+const POJMY = Object.fromEntries((archiv.oblasti as { pojmy: { slug: string; label: string }[] }[]).flatMap((o) => o.pojmy.map((x) => [x.slug, x.label])));
 
 const ZEME: Record<string, string> = { Vídeň: "AT", Berlín: "DE" };
 const datumCz = (w: string) => `${+w.slice(8, 10)}. ${+w.slice(5, 7)}. ${w.slice(0, 4)}`;
@@ -61,6 +64,11 @@ export default function AkcePage() {
     drobeckyLd([["Šimrání", "/"], ["Akce", "/akce"]]),
   ]);
   const vypadky = ZDROJE.filter((z) => z.stav === "chyba");
+  // Ve filtru jen témata s aspoň dvěma nadcházejícími akcemi, od nejčastějšího; u akce se ukážou všechna.
+  const pocty = new Map<string, number>();
+  for (const a of budouci) for (const t of a.temata ?? []) if (POJMY[t]) pocty.set(t, (pocty.get(t) ?? 0) + 1);
+  const temata: Tema[] = [...pocty].sort((a, b) => b[1] - a[1]).map(([slug]) => ({ slug, label: POJMY[slug] }));
+  const veFiltru = new Set([...pocty].filter(([, n]) => n >= 2).map(([t]) => t));
 
   return (
     <>
@@ -89,7 +97,7 @@ export default function AkcePage() {
         <div className="flex flex-col gap-10 min-w-0">
           <header className="flex flex-col gap-4 max-w-[760px]">
             <div className="text-[10px] md:text-[11px] tracking-[3px] uppercase text-[var(--gold)]">
-              Kde to šimrá · {budouci.length} {akci(budouci.length)} od {ZDROJE.length} pořadatelů
+              Kde to šimrá · {budouci.length} {akci(budouci.length)} od {ZDROJE.filter((z) => z.pocet > 0).length} pořadatelů
             </div>
             <h1 className="font-headline font-normal text-[44px] md:text-[80px] leading-[1] text-[var(--cream)] m-0" style={{ fontVariationSettings: "'WONK' 1, 'SOFT' 50, 'opsz' 144" }}>
               Akce
@@ -98,7 +106,7 @@ export default function AkcePage() {
               Od sluchátek k setkání. <strong className="font-medium text-[var(--cream)]">Tady je kam jít.</strong>
             </p>
           </header>
-          <Kalendar akce={AKCE} poradatele={PORADATELE} dnes={dnes} />
+          <Kalendar akce={AKCE} poradatele={PORADATELE} temata={temata} veFiltru={[...veFiltru]} dnes={dnes} />
           <footer className="flex flex-col gap-2 pt-6 border-t border-[var(--gold-10)] text-[13px] leading-[1.6] text-[var(--cream-35)] max-w-[760px]">
             <p className="m-0">
               Termíny se jednou denně načítají z webů pořadatelů:{" "}

@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-29T16:15",
+ "aktualizovano": "2026-11-29T16:22",
  "zdroje": [
   {
    "id": "subspace",
@@ -34,6 +34,14 @@
    "pocet": 2
   },
   {
+   "id": "umenimilovani",
+   "nazev": "Umění milování",
+   "web": "https://www.umenimilovani.cz/kalendar-akci/",
+   "host": "jan-komeda",
+   "stav": "ok",
+   "pocet": 29
+  },
+  {
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
@@ -57,11 +65,27 @@
    "pocet": 3
   },
   {
+   "id": "spiritualkink",
+   "nazev": "Spiritual Kink",
+   "web": "https://www.spiritualkink.com/events",
+   "host": "eva",
+   "stav": "ok",
+   "pocet": 8
+  },
+  {
+   "id": "kpsycho",
+   "nazev": "K.PSYCHO",
+   "web": "https://www.kpsycho.cz/kalendar-akci/",
+   "host": "zdenka-pospisilova",
+   "stav": "ok",
+   "pocet": 1
+  },
+  {
    "id": "pisklata",
    "nazev": "BDSM Písklata",
    "web": "https://pisklata.cz/udalosti/",
-   "stav": "chyba",
-   "chyba": "HTTP 403, server cloudflare (https://pisklata.cz/udalosti/) Just a moment... Enable JavaScript and cookies to continue",
+   "stav": "pozastaveno",
+   "chyba": "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem",
    "pocet": 2
   }
  ],
@@ -75,7 +99,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "pisklata:https://pisklata.cz/kecy-praha-2026-11/",
@@ -85,7 +112,10 @@
    "cely": true,
    "mesto": "Praha",
    "url": "https://pisklata.cz/kecy-praha-2026-11/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89018-1825",
@@ -96,7 +126,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-03-workshop-uzly/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88367-1777",
@@ -108,7 +141,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-09-24-nicolas-ryu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89095-1838",
@@ -119,7 +155,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-06-mini-festival/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-06",
@@ -130,7 +169,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:ckqjio9jc8r6ab9kchi62b9kcgo64bb1corjeb9o74ojccpj6lgj0dj46k@google.com-2026-11-07",
@@ -141,7 +183,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88234-1771",
@@ -152,7 +197,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-07-workshop-predikamenty/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88187-1767",
@@ -163,7 +211,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-07-provazove-poprve/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:309-39",
@@ -174,7 +225,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-09",
@@ -185,7 +239,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89019-1826",
@@ -196,7 +253,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-10-workshop-ichinawa/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:29588-629",
@@ -207,7 +267,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89023-1830",
@@ -218,7 +281,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-12-workshop-monoblok/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:4afqhmjhu6iippmsifo31s2ueq@google.com-2026-11-12",
@@ -229,7 +295,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-13",
@@ -240,7 +309,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "dianavera:3581",
@@ -251,6 +323,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/pevne-zaklady-shibari-kurz-pro-zacinajici-13/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč",
    "stitky": [
     "Začátečníci"
@@ -266,7 +341,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-14-workshop-pohodlne-zavesy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:60pjaeb270s66bb274q32b9kcph6abb2c9gjib9i6dh3gohic8rmapb5cc@google.com-2026-11-14",
@@ -277,7 +355,11 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
   },
   {
    "id": "dianavera:3583",
@@ -288,6 +370,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/tantric-ropes-dialog-a-gote/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč",
    "misto": "Alive Kinbaku Dojo"
   },
@@ -300,7 +385,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-16",
@@ -311,7 +399,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89080-1836",
@@ -322,7 +413,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-17-workshop-futomomo/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:29588-630",
@@ -333,7 +427,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "pisklata:https://pisklata.cz/kecy-brno-2026-11/",
@@ -343,7 +440,10 @@
    "cely": true,
    "mesto": "Brno",
    "url": "https://pisklata.cz/kecy-brno-2026-11/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89024-1831",
@@ -354,7 +454,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-19-workshop-gunslinger/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-20",
@@ -365,7 +468,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "pisklata:https://pisklata.cz/pribehy-neresti-2026-post/",
@@ -375,7 +481,10 @@
    "cely": true,
    "mesto": "Praha",
    "url": "https://pisklata.cz/pribehy-neresti-2026-post/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:87118-1674",
@@ -387,6 +496,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-21-workshop-spicy/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -398,7 +510,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-21-shibari-night/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88513",
@@ -410,6 +525,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-23-zaklady-kinbaku/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "pozn": "série, 8 setkání"
   },
   {
@@ -421,7 +539,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-23",
@@ -432,7 +553,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89078-1834",
@@ -443,7 +567,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-24-workshop-postelove-vazani/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87452",
@@ -455,6 +582,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-25-zaklady-kinbaku/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "pozn": "série, 8 setkání"
   },
   {
@@ -466,7 +596,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88367-1778",
@@ -478,7 +611,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-09-24-nicolas-ryu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:69i3ecj2c8o68b9p6gom2b9k61gjgbb16co3ab9oc8pjep336sq38c9l6s@google.com-2026-11-26",
@@ -489,7 +625,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2026-11-27-https://www.umenimilovani.cz/transformace-2/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace stínu do životní síly a osobní svobody",
+   "od": "2026-11-27T00:00",
+   "do": "2026-11-30T23:59",
+   "cely": true,
+   "misto": "Petřiny",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace-2/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-27",
@@ -500,7 +655,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88119-1749",
@@ -512,7 +670,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-10-23-prednaska-konsent/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "konsent"
+   ]
   },
   {
    "id": "ardent:2026-11-28-OnTheEdge Vídeň",
@@ -524,7 +685,10 @@
    "misto": "Palais Auersperg",
    "mesto": "Vídeň",
    "url": "https://www.ontheedge.club/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:bound-bodies-architect-c3-listopad-2026",
@@ -536,6 +700,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-c3-listopad-2026",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1600 Kč"
   },
   {
@@ -548,6 +715,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-11-28-workshop-kinbaku/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -559,7 +729,11 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2345",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm",
+    "konsent"
+   ]
   },
   {
    "id": "akd:bound-bodies-architect-c4-listopad-2026",
@@ -571,6 +745,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-c4-listopad-2026",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1600 Kč"
   },
   {
@@ -582,7 +759,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-30",
@@ -593,7 +773,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "pisklata:https://pisklata.cz/kecy-praha-2026-12/",
@@ -603,7 +786,10 @@
    "cely": true,
    "mesto": "Praha",
    "url": "https://pisklata.cz/kecy-praha-2026-12/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89020-1827",
@@ -614,7 +800,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-01-workshop-uplne-zaklady/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:29588-617",
@@ -625,7 +814,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-02/",
@@ -637,6 +829,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-02/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -648,7 +843,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2459",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "bdsmklub:2531",
@@ -659,7 +857,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2531",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:88788-1818",
@@ -670,7 +871,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-03-workshop-waterboarding/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:neck-rope-kontrola-dechu-a-vedomi-na-zemi",
@@ -682,6 +886,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/neck-rope-kontrola-dechu-a-vedomi-na-zemi",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč"
   },
   {
@@ -693,7 +900,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88251-1772",
@@ -704,7 +914,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-04-prednaska-hypnoza/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "hypnoza"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-04/",
@@ -716,7 +929,26 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-04/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
+  },
+  {
+   "id": "umenimilovani:2026-12-05-https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Joni a Vajra – léčení, oživení a vaginální mapování",
+   "od": "2026-12-05T00:00",
+   "do": "2026-12-06T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:82932-1217",
@@ -727,7 +959,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-05-workshop/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2338",
@@ -738,7 +973,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2338",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/ukrainian-munch-and-play-party/",
@@ -749,7 +987,11 @@
    "misto": "Tartaros Club",
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/ukrainian-munch-and-play-party/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm",
+    "playparty"
+   ]
   },
   {
    "id": "subspace:86900-1664",
@@ -760,7 +1002,25 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/26-12-05-shibari-night-hashira/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2026-12-06-https://www.umenimilovani.cz/seznamka-stesti/",
+   "zdroj": "umenimilovani",
+   "nazev": "Seznamka trochu jinak",
+   "od": "2026-12-06T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/seznamka-stesti/",
+   "typ": "workshop",
+   "temata": [
+    "randeni"
+   ],
+   "pozn": "večerní prožitkový seznamovací workshop"
   },
   {
    "id": "akd:hashira-i",
@@ -772,6 +1032,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/hashira-i",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -784,7 +1047,40 @@
    "misto": "Ateliér",
    "mesto": "Praha",
    "url": "https://www.ardentshibari.com/prasknu-te-workshop-dlouhy-bic-v-bdsm/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "bdsm",
+    "spanking"
+   ]
+  },
+  {
+   "id": "umenimilovani:2026-12-07-https://www.umenimilovani.cz/lux/",
+   "zdroj": "umenimilovani",
+   "nazev": "LUX Play party – svoboda, radost a plnění snů",
+   "od": "2026-12-07T00:00",
+   "cely": true,
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/lux/",
+   "typ": "party",
+   "temata": [
+    "playparty"
+   ],
+   "pozn": "večerní oslava"
+  },
+  {
+   "id": "kpsycho:https://www.kpsycho.cz/etn/bezpeci-a-bezpecnost-v-kinku-bdsm-online-setkani-pro-verejnost/",
+   "zdroj": "kpsycho",
+   "nazev": "Bezpečí a bezpečnost v kinku & BDSM",
+   "od": "2026-12-07T00:00",
+   "cely": true,
+   "mesto": "online",
+   "url": "https://www.kpsycho.cz/etn/bezpeci-a-bezpecnost-v-kinku-bdsm-online-setkani-pro-verejnost/",
+   "typ": "scena",
+   "temata": [
+    "bdsm",
+    "terapie"
+   ],
+   "pozn": "webinář pro veřejnost"
   },
   {
    "id": "dianavera:4135",
@@ -795,6 +1091,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/7-12-2026-vecerni-sraz-shibari-jen-zeny/",
    "typ": "sraz",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč",
    "stitky": [
     "Jen ženy"
@@ -809,7 +1108,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-12-07",
@@ -820,7 +1122,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89079-1835",
@@ -831,7 +1136,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-08-workshop-ctyri-elementy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:29588-627",
@@ -842,7 +1150,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-09/",
@@ -854,6 +1165,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-09/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -865,7 +1179,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2532",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "dianavera:4138",
@@ -876,6 +1193,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/ochutnavka-shibari-svazane-telo-svobodna-mysl-3/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "800 Kč",
    "stitky": [
     "Začátečníci"
@@ -890,7 +1210,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-10-workshop-waxplay/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "waxplay"
+   ]
   },
   {
    "id": "akd:seznamovaci-vecer-prosinec-2026",
@@ -902,6 +1225,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/seznamovaci-vecer-prosinec-2026",
    "typ": "sraz",
+   "temata": [
+    "shibari"
+   ],
    "cena": "200 Kč"
   },
   {
@@ -914,7 +1240,10 @@
    "misto": "Boccaccio Ballroom",
    "mesto": "Praha",
    "url": "https://www.ontheedge.club/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-12-11",
@@ -925,7 +1254,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2501",
@@ -936,7 +1268,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2501",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:88725-1811",
@@ -947,7 +1282,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-11-shibari-night/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-11/",
@@ -959,7 +1297,26 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-11/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
+  },
+  {
+   "id": "umenimilovani:2026-12-12-https://www.umenimilovani.cz/samanske-kolo-sexuality/",
+   "zdroj": "umenimilovani",
+   "nazev": "Šamanské kolo sexuality",
+   "od": "2026-12-12T00:00",
+   "do": "2026-12-13T23:59",
+   "cely": true,
+   "misto": "Studio K3",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/samanske-kolo-sexuality/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "hellevents:2026-12-12-Alterno Valhalla 2026-",
@@ -970,7 +1327,11 @@
    "misto": "Roxy Prague",
    "mesto": "Praha",
    "url": "https://valhalla.alterno.cz/",
-   "typ": "party"
+   "typ": "party",
+   "temata": [
+    "bdsm",
+    "playparty"
+   ]
   },
   {
    "id": "subspace:87441-1710",
@@ -981,7 +1342,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-12-workshop-zaklady-vazani/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "dianavera:3589",
@@ -992,6 +1356,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/pevne-zaklady-shibari-kurz-pro-zacinajici-14/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč",
    "stitky": [
     "Začátečníci"
@@ -1007,7 +1374,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2355",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:cko3ce9p6hj32b9jc4p6ab9k71gj4bb1cko6ab9g6cpj0eb671hm8pb36k@google.com-2026-12-12",
@@ -1018,7 +1388,11 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
   },
   {
    "id": "dianavera:3596",
@@ -1029,6 +1403,10 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/domiance-provazem-a-vlastnim-telem/",
    "typ": "workshop",
+   "temata": [
+    "shibari",
+    "bdsm"
+   ],
    "cena": "1800 Kč",
    "stitky": [
     "Mírně pokročilí"
@@ -1044,7 +1422,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-pondeli/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-12-14",
@@ -1055,7 +1436,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89021-1828",
@@ -1066,7 +1450,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-15-workshop-lacing/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:29588-628",
@@ -1077,7 +1464,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/rope-jam-streda/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-16/",
@@ -1089,6 +1479,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-16/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -1099,7 +1492,10 @@
    "cely": true,
    "mesto": "Brno",
    "url": "https://pisklata.cz/kecy-brno-2026-12/",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "bdsmklub:2533",
@@ -1110,7 +1506,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2533",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "bdsmklub:2550",
@@ -1121,7 +1520,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2550",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:88367-1779",
@@ -1133,7 +1535,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-09-24-nicolas-ryu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-12-18",
@@ -1144,7 +1549,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88119-1750",
@@ -1156,7 +1564,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-10-23-prednaska-konsent/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "konsent"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-18/",
@@ -1168,7 +1579,26 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-18/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
+  },
+  {
+   "id": "umenimilovani:2026-12-19-https://www.umenimilovani.cz/zimni-slunovrat/",
+   "zdroj": "umenimilovani",
+   "nazev": "Zimní slunovrat aneb Silvestr před Silvestrem – oslava plnění přání",
+   "od": "2026-12-19T00:00",
+   "do": "2026-12-20T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/zimni-slunovrat/",
+   "typ": "party",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "oslava"
   },
   {
    "id": "akd:bound-bodies-architect-c5",
@@ -1180,6 +1610,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-c5",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1600 Kč"
   },
   {
@@ -1193,6 +1626,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-19-workshop-seznameni-s-provazy/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -1204,6 +1640,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/subspace-akademie-shibari/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "pozn": "dlouhodobý kurz, do 21. 3. 2027"
   },
   {
@@ -1215,7 +1654,11 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
   },
   {
    "id": "akd:bound-bodies-architect-c6",
@@ -1227,6 +1670,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-c6",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1600 Kč"
   },
   {
@@ -1240,6 +1686,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-19-workshop-seznameni-s-provazy/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -1251,7 +1700,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89022-1829",
@@ -1262,7 +1714,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-22-workshop-satek/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-23/",
@@ -1274,6 +1729,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-23/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -1286,6 +1744,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-25/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -1297,7 +1758,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89081-1837",
@@ -1308,7 +1772,26 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2026-12-29-workshop-strappado/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2026-12-30-https://www.umenimilovani.cz/silvestr-s-programem/",
+   "zdroj": "umenimilovani",
+   "nazev": "Silvestr s programem – magická oslava splněných přání",
+   "od": "2026-12-30T00:00",
+   "do": "2027-01-03T23:59",
+   "cely": true,
+   "misto": "Hotel Luna",
+   "mesto": "Vysočina",
+   "url": "https://www.umenimilovani.cz/silvestr-s-programem/",
+   "typ": "party",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "vícedenní oslava"
   },
   {
    "id": "akd:525i9kajfsdvd6giso6jgrd435@google.com-2026-12-30",
@@ -1319,7 +1802,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "party"
+   "typ": "party",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2567",
@@ -1330,7 +1816,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2567",
-   "typ": "party"
+   "typ": "party",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-30/",
@@ -1342,6 +1831,9 @@
    "mesto": "Praha",
    "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-30/",
    "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ],
    "cena": "100 Kč"
   },
   {
@@ -1354,6 +1846,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/alive-rope-silvestr-2026",
    "typ": "party",
+   "temata": [
+    "shibari"
+   ],
    "cena": "300 Kč"
   },
   {
@@ -1365,6 +1860,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/31-12-2026-silvestr-s-janou-goetzovou-a-dianou-verou/",
    "typ": "party",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1900 Kč"
   },
   {
@@ -1376,7 +1874,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2557",
-   "typ": "party"
+   "typ": "party",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:86825-1650",
@@ -1388,6 +1889,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-02-workshop-rough-body-play/",
    "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
    "obsazeno": true
   },
   {
@@ -1399,7 +1903,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87401",
@@ -1411,6 +1918,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-05-serie-strappado/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "pozn": "série, 6 setkání"
   },
   {
@@ -1422,7 +1932,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-05-workshop-bez-dechu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2536",
@@ -1433,7 +1946,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2536",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89249",
@@ -1445,6 +1961,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-07-serie-d-s-dynamika/",
    "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
    "pozn": "série, 4 setkání"
   },
   {
@@ -1456,7 +1975,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-08-workshop-semenawa/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-01-08",
@@ -1467,7 +1989,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "dianavera:3593",
@@ -1478,6 +2003,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/9-1-2027-jak-se-vaze-srdce-prozitkovy-workshop-shibari-pro-zacatecniky/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč",
    "stitky": [
     "Začátečníci"
@@ -1492,6 +2020,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/videt-a-byt-viden/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -1503,7 +2034,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89549-1853",
@@ -1514,7 +2048,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-12-workshop-jednoduche-pozice/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6e2je75t1n6kn8nav0k24icqs6@google.com-2027-01-12",
@@ -1525,7 +2062,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2537",
@@ -1536,7 +2076,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2537",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89552-1856",
@@ -1547,7 +2090,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-14-workshop-agura-do-zavesu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:4khvqrn3hvbl79ur9ia208kigt@google.com-2027-01-14",
@@ -1558,7 +2104,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87293-1686",
@@ -1570,6 +2119,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-15-japanese-aesthetics/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -1581,7 +2133,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-01-16-https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Umění milování – úvodní víkendový kurz",
+   "od": "2027-01-16T00:00",
+   "do": "2027-01-17T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "dianavera:4162",
@@ -1592,6 +2163,9 @@
    "mesto": "Brno",
    "url": "https://dianavera.com/event/16-1-brnotour-2027-pevne-zaklady-shibari-kurz-pro-zacinajici/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1500 Kč",
    "stitky": [
     "Začátečníci"
@@ -1606,7 +2180,25 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2555",
-   "typ": "party"
+   "typ": "party",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-01-17-https://www.umenimilovani.cz/tantra-kurz/",
+   "zdroj": "umenimilovani",
+   "nazev": "Tantra kurz – večerní ochutnávka tantrické transformace",
+   "od": "2027-01-17T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/tantra-kurz/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "večerní kurz"
   },
   {
    "id": "dianavera:4170",
@@ -1617,6 +2209,9 @@
    "mesto": "Brno",
    "url": "https://dianavera.com/event/17-1-brnotour-2027-ichinawa-prace-jednim-provazem-vazani-pro-emoce/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1500 Kč",
    "stitky": [
     "Mírně pokročilí"
@@ -1631,7 +2226,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89550-1854",
@@ -1642,7 +2240,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-19-workshop-basics/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2538",
@@ -1653,7 +2254,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2538",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "bdsmklub:2551",
@@ -1664,7 +2268,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2551",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:89553-1857",
@@ -1675,7 +2282,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-21-workshop-zavesne-provazy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:agura-leden-2027",
@@ -1687,6 +2297,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/agura-leden-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč"
   },
   {
@@ -1698,7 +2311,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2569",
@@ -1709,7 +2325,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2569",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "hellevents:2027-01-22-Rope Spirit 2027-Přednáška",
@@ -1720,7 +2339,10 @@
    "misto": "Studio Hell.cz",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "hellevents:2027-01-23-Rope Spirit 2027-Shows",
@@ -1731,7 +2353,10 @@
    "misto": "P.M. club & cocktail music bar",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-01-25",
@@ -1742,7 +2367,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89551-1855",
@@ -1753,7 +2381,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-26-workshop-sadisticke-vazani/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2534",
@@ -1764,7 +2395,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2534",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-01-29",
@@ -1775,7 +2409,27 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-01-30-https://www.umenimilovani.cz/tantricke-eroticke-masaze/",
+   "zdroj": "umenimilovani",
+   "nazev": "Kouzlo vědomého doteku a výuka tantrické masáže",
+   "od": "2027-01-30T00:00",
+   "do": "2027-01-31T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/tantricke-eroticke-masaze/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "masaz"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "akd:strappado-leden-2027",
@@ -1787,6 +2441,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/strappado-leden-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -1798,7 +2455,39 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-01-30-workshop-hypnoza/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "hypnoza"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-01-30-Play & Pleasure Night",
+   "zdroj": "spiritualkink",
+   "nazev": "Play & Pleasure Night",
+   "od": "2027-01-30T18:30",
+   "do": "2027-01-31T01:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/pleasure-play-night",
+   "typ": "party",
+   "temata": [
+    "bdsm",
+    "playparty"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-01-31-https://www.umenimilovani.cz/seznamka-stesti/",
+   "zdroj": "umenimilovani",
+   "nazev": "Seznamka trochu jinak",
+   "od": "2027-01-31T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/seznamka-stesti/",
+   "typ": "workshop",
+   "temata": [
+    "randeni"
+   ],
+   "pozn": "večerní prožitkový seznamovací workshop"
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-02-01",
@@ -1809,7 +2498,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2535",
@@ -1820,7 +2512,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2535",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:85767-1524",
@@ -1832,6 +2527,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-05-workshop-semenawa/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -1843,7 +2541,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-02-06-https://www.umenimilovani.cz/tantricka-transformace-uvodni-vikend-cesty-transformace/",
+   "zdroj": "umenimilovani",
+   "nazev": "Tantrická transformace – ochutnávka",
+   "od": "2027-02-06T00:00",
+   "do": "2027-02-07T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/tantricka-transformace-uvodni-vikend-cesty-transformace/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "akd:celodenni-seznamovak-unor-2027",
@@ -1855,7 +2572,25 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/celodenni-seznamovak-unor-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1200 Kč"
+  },
+  {
+   "id": "umenimilovani:2027-02-07-https://www.umenimilovani.cz/transformace/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace osobního stínu do životní síly a osobní svobody – úvodní večer",
+   "od": "2027-02-07T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "večerní workshop"
   },
   {
    "id": "akd:vazani-kamenu",
@@ -1867,6 +2602,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/vazani-kamenu",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -1878,6 +2616,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/8-2-2027-vecerni-sraz-shibari-jen-zeny/",
    "typ": "sraz",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč",
    "stitky": [
     "Jen ženy"
@@ -1892,7 +2633,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:vazani-vlasu",
@@ -1904,6 +2648,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/vazani-vlasu",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč"
   },
   {
@@ -1915,7 +2662,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88722-1810",
@@ -1926,7 +2676,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-13-tough-love/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:71h38e9h6cp6cb9i6pgj2b9k6hj6abb16os30b9l70o34db664r38c9ncg@google.com-2027-02-13",
@@ -1937,7 +2690,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "dianavera:4180",
@@ -1948,6 +2704,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/14-2-2027-castecne-zavesy-level-up-your-session/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč",
    "stitky": [
     "Mírně pokročilí"
@@ -1963,7 +2722,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:bound-bodies-architect-vecerni-ws-v4",
@@ -1974,7 +2736,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-vecerni-ws-v4",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2552",
@@ -1985,7 +2750,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2552",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:technicke-zaklady-unor-2027",
@@ -1997,6 +2765,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/technicke-zaklady-unor-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "900 Kč"
   },
   {
@@ -2008,7 +2779,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6lr2131goa2fdh0lv0tvrcsgla@google.com-2027-02-20",
@@ -2020,6 +2794,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "pozn": "začátek kurzu"
   },
   {
@@ -2031,7 +2808,23 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-20-workshop-taller-heavier-masculine/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-02-20-How to Play Workshop",
+   "zdroj": "spiritualkink",
+   "nazev": "How to Play Workshop",
+   "od": "2027-02-20T18:00",
+   "do": "2027-02-20T22:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/how-to-play-workshop",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-02-22",
@@ -2042,7 +2835,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-02-26",
@@ -2053,7 +2849,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89364-1845",
@@ -2065,7 +2864,24 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-27-workshop-seznameni-provazy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-02-27-Play & Pleasure Night",
+   "zdroj": "spiritualkink",
+   "nazev": "Play & Pleasure Night",
+   "od": "2027-02-27T18:30",
+   "do": "2027-02-28T01:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/pleasure-play-night",
+   "typ": "party",
+   "temata": [
+    "bdsm",
+    "playparty"
+   ]
   },
   {
    "id": "subspace:89364-1846",
@@ -2077,7 +2893,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-27-workshop-seznameni-provazy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "dianavera:4156",
@@ -2087,6 +2906,9 @@
    "mesto": "Praha",
    "url": "https://dianavera.com/event/vycvik-shibari-session-8-denni-cyklus-jaro-2027/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "4400 Kč",
    "stitky": [
     "Výcvik"
@@ -2103,6 +2925,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/gote-breze-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -2114,7 +2939,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-06-workshop-zaklady-vazani/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:foceni-shibari-pro-riggery-brezen-2027",
@@ -2126,6 +2954,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/foceni-shibari-pro-riggery-brezen-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "1800 Kč"
   },
   {
@@ -2137,7 +2968,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88772-1816",
@@ -2148,7 +2982,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-12-workshop-improvisation/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "bdsmklub:2460",
@@ -2159,7 +2996,10 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2460",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:74pj6opm6koj2bb674qm2b9kcos3gb9pcli66bb461hj8dpoc9ijachl6g@google.com-2027-03-13",
@@ -2170,7 +3010,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:ckq68e1hcksjcb9g6lij2b9k6oq3ebb16hj30b9l6csjao9k6krj6c3660@google.com-2027-03-14",
@@ -2181,7 +3024,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:alive-play-brezen-2027",
@@ -2193,6 +3039,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/alive-play-brezen-2027",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "cena": "700 Kč"
   },
   {
@@ -2204,7 +3053,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-03-20-https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Joni a Vajra – léčení, oživení a vaginální mapování",
+   "od": "2027-03-20T00:00",
+   "do": "2027-03-21T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "akd:5kg1rfti3d9acdqv0t545bla75@google.com-2027-03-20",
@@ -2215,7 +3083,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87442-1711",
@@ -2226,7 +3097,23 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-20-workshop-zavesy-prechody/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-03-20-How to Play Workshop",
+   "zdroj": "spiritualkink",
+   "nazev": "How to Play Workshop",
+   "od": "2027-03-20T18:00",
+   "do": "2027-03-20T22:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/how-to-play-workshop",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:347lsuskkh169fr6qlocm8i0p7@google.com-2027-03-20",
@@ -2237,7 +3124,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:bound-bodies-architect-vikendove-ws-c4",
@@ -2248,7 +3138,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/bound-bodies-architect-vikendove-ws-c4",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-03-26-https://www.umenimilovani.cz/transformace-2/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace stínu do životní síly a osobní svobody",
+   "od": "2027-03-26T00:00",
+   "do": "2027-03-29T23:59",
+   "cely": true,
+   "misto": "Petřiny",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace-2/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
   },
   {
    "id": "subspace:87451-1724",
@@ -2259,7 +3168,24 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-27-workshop-vazani-krku/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-03-27-Play & Pleasure Night",
+   "zdroj": "spiritualkink",
+   "nazev": "Play & Pleasure Night",
+   "od": "2027-03-27T18:30",
+   "do": "2027-03-28T01:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/pleasure-play-night",
+   "typ": "party",
+   "temata": [
+    "bdsm",
+    "playparty"
+   ]
   },
   {
    "id": "akd:1m1lgsdaffg46f1vot7gnpbkbb@google.com-2027-04-02",
@@ -2270,7 +3196,26 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-04-03-https://www.umenimilovani.cz/samanske-kolo-sexuality/",
+   "zdroj": "umenimilovani",
+   "nazev": "Šamanské kolo sexuality",
+   "od": "2027-04-03T00:00",
+   "do": "2027-04-04T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/samanske-kolo-sexuality/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "akd:2v7tiuugc06gh78fhpqr6jj7fp@google.com-2027-04-03",
@@ -2281,7 +3226,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88141-1754",
@@ -2293,7 +3241,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-03-workshopy-nervy-kompenzace/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:alive-kinbaku-festival-vol-4",
@@ -2305,6 +3256,9 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/alive-kinbaku-festival-vol-4",
    "typ": "festival",
+   "temata": [
+    "shibari"
+   ],
    "cena": "3900 Kč"
   },
   {
@@ -2317,7 +3271,26 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-03-workshopy-nervy-kompenzace/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-04-10-https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Umění milování – úvodní víkendový kurz",
+   "od": "2027-04-10T00:00",
+   "do": "2027-04-11T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "akd:c5h38ob16pi3cb9m6kr64b9kcdhmabb26cp3ib9p6op3eob1chi6apho74@google.com-2027-04-10",
@@ -2328,7 +3301,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:c8q68dpi6pj3gb9jchh64b9k6lhjebb1c5hj8b9l60r36e346kp3gpb264@google.com-2027-04-11",
@@ -2339,7 +3315,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fdo6b896i7icgsps6l96b8lca@google.com-2027-04-15",
@@ -2350,7 +3329,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88891-1821",
@@ -2361,7 +3343,27 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-04-16-shibari-night-nicolas/",
-   "typ": "scena"
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-04-17-https://www.umenimilovani.cz/umeni-masaze-intimnich-partii/",
+   "zdroj": "umenimilovani",
+   "nazev": "Umění masáže intimních partií",
+   "od": "2027-04-17T00:00",
+   "do": "2027-04-18T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/umeni-masaze-intimnich-partii/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "masaz"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:88884-1820",
@@ -2372,7 +3374,23 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-04-17-workshop-nicolas-bamboo/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-04-17-How to Play Workshop",
+   "zdroj": "spiritualkink",
+   "nazev": "How to Play Workshop",
+   "od": "2027-04-17T18:00",
+   "do": "2027-04-17T22:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/how-to-play-workshop",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:4jbonuk6j7jq8u64bbi6dogfbr@google.com-2027-04-18",
@@ -2383,7 +3401,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:70qj4c1j6coj6bb1cdh32b9k6gsjgbb175j64bb4c8p36d9kcph6aohnc8@google.com-2027-04-24",
@@ -2394,7 +3415,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88893-1824",
@@ -2405,7 +3429,26 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-01-workshop-hypermobility/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-05-08-https://www.umenimilovani.cz/vedomy-sex-stastny-vztah/",
+   "zdroj": "umenimilovani",
+   "nazev": "Vědomý sex jako cesta ke šťastnému vztahu",
+   "od": "2027-05-08T00:00",
+   "do": "2027-05-09T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/vedomy-sex-stastny-vztah/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:89375-1847",
@@ -2417,7 +3460,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-08-workshop-seznameni-provazy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6gs68p3470qjibb46sqj6b9kchi3abb26gojibb360sj2dplc9hm2e9p6c@google.com-2027-05-08",
@@ -2428,7 +3474,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:89375-1848",
@@ -2440,7 +3489,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-08-workshop-seznameni-provazy/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:61im2e3274rjib9icdgmcb9k6co32b9p6th3gbb664oj6opncgqm2e366k@google.com-2027-05-09",
@@ -2451,7 +3503,39 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-05-10-https://www.umenimilovani.cz/tantricky-vycvik-posvatne-telo-vasnivy-duch-cesty-transformace/",
+   "zdroj": "umenimilovani",
+   "nazev": "Tantrický výcvik Posvátné tělo – Vášnivý duch",
+   "od": "2027-05-10T00:00",
+   "do": "2027-05-16T23:59",
+   "cely": true,
+   "misto": "Centrum Živá voda",
+   "mesto": "Východní Čechy",
+   "url": "https://www.umenimilovani.cz/tantricky-vycvik-posvatne-telo-vasnivy-duch-cesty-transformace/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "25. roční výcvik"
+  },
+  {
+   "id": "spiritualkink:2027-05-15-How to Play Workshop",
+   "zdroj": "spiritualkink",
+   "nazev": "How to Play Workshop",
+   "od": "2027-05-15T18:00",
+   "do": "2027-05-15T22:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/how-to-play-workshop",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "akd:6c46es32gvpv46s34cl4i4rt5i@google.com-2027-05-20",
@@ -2462,7 +3546,27 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "sraz"
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-05-22-https://www.umenimilovani.cz/orgasmus/",
+   "zdroj": "umenimilovani",
+   "nazev": "Orgasmus od A do Z",
+   "od": "2027-05-22T00:00",
+   "do": "2027-05-23T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/orgasmus/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "orgasmus"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:87550-1734",
@@ -2473,7 +3577,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-22-workshop-yukimura-ryu/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:88536-1799",
@@ -2484,7 +3591,26 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-27-psf-spring-2027/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-06-05-https://www.umenimilovani.cz/erotika-barevnost-sexuality/",
+   "zdroj": "umenimilovani",
+   "nazev": "Erotika – poznejte všechny barvy sexuality",
+   "od": "2027-06-05T00:00",
+   "do": "2027-06-06T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/erotika-barevnost-sexuality/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:88727-1813",
@@ -2495,7 +3621,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-06-05-workshop-zaklady-vazani/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:corm4phm6tgjcb9lcop38b9k6sqj0bb2c9ij2b9k6th30opi6gq36d1gc4@google.com-2027-06-05",
@@ -2506,7 +3635,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:6goj6p9nc5hj8b9lc9hmab9kcdh64b9pcco62b9mckrjgd1n70s3eeb36g@google.com-2027-06-06",
@@ -2517,7 +3649,23 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "spiritualkink:2027-06-12-How to Play Workshop",
+   "zdroj": "spiritualkink",
+   "nazev": "How to Play Workshop",
+   "od": "2027-06-12T18:00",
+   "do": "2027-06-12T22:00",
+   "mesto": "Praha",
+   "url": "https://www.spiritualkink.com/how-to-play-workshop",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ]
   },
   {
    "id": "subspace:87295-1687",
@@ -2529,6 +3677,9 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-06-18-kinbaku-coaching/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
    "obsazeno": true
   },
   {
@@ -2540,7 +3691,10 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87908-1744",
@@ -2551,7 +3705,26 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-07-03-shnek/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-07-09-https://www.umenimilovani.cz/transformace-2/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace stínu do životní síly a osobní svobody",
+   "od": "2027-07-09T00:00",
+   "do": "2027-07-12T23:59",
+   "cely": true,
+   "misto": "Petřiny",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace-2/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
   },
   {
    "id": "subspace:87297-1688",
@@ -2562,7 +3735,25 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-07-16-kinbaku-workshop/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-07-27-https://www.umenimilovani.cz/kurz-tantricke-masaze/",
+   "zdroj": "umenimilovani",
+   "nazev": "Kurz tantrické masáže – 9denní výcvik",
+   "od": "2027-07-27T00:00",
+   "cely": true,
+   "mesto": "Živá voda u Dvora Králové",
+   "url": "https://www.umenimilovani.cz/kurz-tantricke-masaze/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "masaz"
+   ],
+   "pozn": "vícedenní kurz"
   },
   {
    "id": "subspace:87960-1746",
@@ -2573,7 +3764,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-08-07-workshop-hashira-floorwork/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87959-1745",
@@ -2584,7 +3778,10 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-08-14-workshop-hashira/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "subspace:87961-1747",
@@ -2595,7 +3792,43 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-08-21-workshop-strappado/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-08-27-https://www.umenimilovani.cz/tantricka-masaz/",
+   "zdroj": "umenimilovani",
+   "nazev": "Tantrická masáž v profesionální praxi",
+   "od": "2027-08-27T00:00",
+   "do": "2027-08-29T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/tantricka-masaz/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "masaz"
+   ],
+   "pozn": "profesionální výcvik - pátek od 18:00 až neděle do 18:00"
+  },
+  {
+   "id": "umenimilovani:2027-09-04-https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Umění milování – úvodní víkendový kurz",
+   "od": "2027-09-04T00:00",
+   "do": "2027-09-05T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:88537-1800",
@@ -2606,7 +3839,27 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-09-09-psf-autumn-2027/",
-   "typ": "festival"
+   "typ": "festival",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-10-09-https://www.umenimilovani.cz/tantricke-eroticke-masaze/",
+   "zdroj": "umenimilovani",
+   "nazev": "Kouzlo vědomého doteku a výuka tantrické masáže",
+   "od": "2027-10-09T00:00",
+   "do": "2027-10-10T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/tantricke-eroticke-masaze/",
+   "typ": "workshop",
+   "temata": [
+    "tantra",
+    "masaz"
+   ],
+   "pozn": "víkendový kurz"
   },
   {
    "id": "subspace:88728-1814",
@@ -2617,7 +3870,42 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-09-04workshop-zavesy-prechody/",
-   "typ": "workshop"
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-11-06-https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "zdroj": "umenimilovani",
+   "nazev": "Joni a Vajra – léčení, oživení a vaginální mapování",
+   "od": "2027-11-06T00:00",
+   "do": "2027-11-07T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "víkendový kurz"
+  },
+  {
+   "id": "umenimilovani:2027-11-12-https://www.umenimilovani.cz/transformace-2/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace stínu do životní síly a osobní svobody",
+   "od": "2027-11-12T00:00",
+   "do": "2027-11-15T23:59",
+   "cely": true,
+   "misto": "Petřiny",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace-2/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
   }
  ]
 }

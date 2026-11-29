@@ -4,24 +4,33 @@
 
 export const UA = "Mozilla/5.0 (compatible; kalendar-akci/1.0)";
 
-export async function stahni(url, { json = false, timeout = 30000 } = {}) {
-  let r;
-  try {
-    r = await fetch(url, {
-      headers: { "user-agent": UA, "accept-language": "cs,en;q=0.8", accept: json ? "application/json" : "text/html,text/calendar,*/*" },
-      signal: AbortSignal.timeout(timeout),
-      redirect: "follow",
-    });
-  } catch (e) {
-    // Node hlásí jen „fetch failed“, příčina (DNS, TLS, odmítnuté spojení, čas) je schovaná v cause.
-    const pricina = e.name === "TimeoutError" ? "vypršel čas" : (e.cause?.code ?? e.cause?.message ?? e.message);
-    throw new Error(`spojení selhalo: ${pricina} (${url})`);
-  }
-  if (!r.ok) {
+const pockej = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Stáhne stránku nebo JSON. Chvilkový výpadek (spojení, čas, 5xx, 429) zkusí ještě dvakrát;
+    odmítnutí (403 a spol.) neopakuje, to je rozhodnutí webu, ne náhoda. */
+export async function stahni(url, { json = false, timeout = 30000, pokusy = 3 } = {}) {
+  let chyba;
+  for (let i = 0; i < pokusy; i++) {
+    if (i) await pockej(4000 * i);
+    let r;
+    try {
+      r = await fetch(url, {
+        headers: { "user-agent": UA, "accept-language": "cs,en;q=0.8", accept: json ? "application/json" : "text/html,text/calendar,*/*" },
+        signal: AbortSignal.timeout(timeout),
+        redirect: "follow",
+      });
+    } catch (e) {
+      // Node hlásí jen „fetch failed“, příčina (DNS, TLS, odmítnuté spojení, čas) je schovaná v cause.
+      const pricina = e.name === "TimeoutError" ? "vypršel čas" : (e.cause?.code ?? e.cause?.message ?? e.message);
+      chyba = new Error(`spojení selhalo: ${pricina} (${url})`);
+      continue;
+    }
+    if (r.ok) return json ? r.json() : r.text();
     const telo = (await r.text().catch(() => "")).replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
-    throw new Error(`HTTP ${r.status}, server ${r.headers.get("server") ?? "?"} (${url}) ${telo}`);
+    chyba = new Error(`HTTP ${r.status}, server ${r.headers.get("server") ?? "?"} (${url}) ${telo}`);
+    if (r.status < 500 && r.status !== 429) break;
   }
-  return json ? r.json() : r.text();
+  throw chyba;
 }
 
 const ENTITY = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", laquo: "«", raquo: "»" };

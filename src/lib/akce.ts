@@ -14,6 +14,8 @@ export type Akce = {
   mesto?: string;
   url: string;
   typ: string;
+  /** pojmy Abecedy intimity, pod které akce patří (štítky filtru) */
+  temata?: string[];
   cena?: string;
   stitky?: string[];
   obsazeno?: boolean;
@@ -25,13 +27,8 @@ export const AKCE = data.akce as unknown as Akce[];
 export const ZDROJE = data.zdroje as unknown as Zdroj[];
 export const AKTUALIZOVANO = data.aktualizovano as string;
 
-export const DRUHY: [string, string][] = [
-  ["workshop", "Workshopy a kurzy"],
-  ["sraz", "Srazy a jamy"],
-  ["party", "Párty a plesy"],
-  ["scena", "Vystoupení a přednášky"],
-  ["festival", "Festivaly a markety"],
-];
+/** Druh akce jedním slovem (štítek u akce). */
+export const DRUH: Record<string, string> = { workshop: "workshop", sraz: "sraz", party: "párty", scena: "vystoupení", festival: "festival" };
 
 export const dnesPraha = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 

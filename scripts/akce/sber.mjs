@@ -11,7 +11,7 @@
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { ZDROJE, SALY, LEKTORI, druh, mestoZNazvu } from "./zdroje.mjs";
+import { ZDROJE, SALY, LEKTORI, druh, mestoZNazvu, temata } from "./zdroje.mjs";
 import { dnesPraha, posunDne, praha } from "./nastroje.mjs";
 
 const SOUBOR = fileURLToPath(new URL("../../src/data/akce.json", import.meta.url));
@@ -35,7 +35,10 @@ const cisti = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !=
 
 function uprav(zdroj, a) {
   let nazev = a.nazev.replace(/\s+/g, " ").trim();
-  if (nazev.length > 6 && nazev === nazev.toUpperCase()) nazev = nazev[0] + nazev.slice(1).toLowerCase(); // KŘIK → Křik
+  // NÁZEV VELKÝMI → Název velkými (zkratky zůstanou)
+  const pismena = nazev.replace(/[^\p{L}]/gu, "");
+  if (pismena.length > 6 && pismena.replace(/[^\p{Lu}]/gu, "").length / pismena.length > 0.7)
+    nazev = (nazev[0] + nazev.slice(1).toLowerCase()).replace(/\b(bdsm|enm|lgbtq?|ws|akd)\b/g, (z) => z.toUpperCase()).replace(/\bd\/s\b/g, "D/s");
   const obsazeno = a.obsazeno || OBSAZENO.test(nazev);
   nazev = nazev.replace(OBSAZENO, " ").trim();
   let konec = a.do && a.do > a.od ? a.do : undefined;
@@ -55,7 +58,8 @@ function uprav(zdroj, a) {
     misto: a.misto,
     mesto: a.mesto ?? mestoZNazvu(nazev) ?? zdroj.mesto,
     url: a.url ?? zdroj.web,
-    typ: a.typ ?? druh(`${nazev} ${a.podtitul ?? ""}`, zdroj.typ),
+    typ: a.typ ?? druh(`${nazev} ${a.podtitul ?? ""} ${a.pozn ?? ""}`, zdroj.typ),
+    temata: temata(zdroj, `${nazev} ${a.podtitul ?? ""}`),
     cena: a.cena,
     stitky: a.stitky,
     obsazeno,
@@ -69,6 +73,7 @@ const probehla = (a) => konecDne(a) < dnes;
 const vysledky = await Promise.all(
   ZDROJE.map(async (zdroj) => {
     const minule = stare.akce.filter((a) => a.zdroj === zdroj.id && !probehla(a));
+    if (zdroj.pozastaveno) return { zdroj, akce: minule, stav: "pozastaveno", chyba: zdroj.pozastaveno };
     try {
       if (process.env.AKCE_ROZBIT === zdroj.id) throw new Error("zkouška výpadku (AKCE_ROZBIT)");
       const akce = (await zdroj.nacti({ dnes, odDne, doDne })).filter((a) => a.nazev && a.od).map((a) => uprav(zdroj, a)).filter((a) => konecDne(a) >= odDne && a.od.slice(0, 10) <= doDne);
@@ -86,6 +91,8 @@ const podleId = new Map();
 for (const a of stare.akce) if (probehla(a) && a.od.slice(0, 10) >= drzetOd && ZDROJE.some((z) => z.id === a.zdroj)) podleId.set(a.id, a);
 for (const v of vysledky) for (const a of v.akce) podleId.set(a.id, a);
 let akce = [...podleId.values()];
+// Akce převzaté z minula (proběhlé, pozastavený nebo spadlý zdroj) mohly vzniknout před zavedením témat.
+for (const a of akce) a.temata ??= temata(ZDROJE.find((z) => z.id === a.zdroj), `${a.nazev} ${a.podtitul ?? ""}`);
 
 // Stejná akce ve dvou zdrojích: platí záznam lektora, od sálu si vezme místo konání.
 // Shodu bereme jen z názvu (jméno lektora, nebo stejný začátek názvu); blízký čas sám nestačí.
@@ -112,7 +119,7 @@ const zdroje = vysledky.map(({ zdroj, stav, chyba }) =>
 );
 
 // Zpráva o běhu.
-const radky = zdroje.map((z) => `| ${z.stav === "chyba" ? "✗" : z.stav === "prazdno" ? "–" : "✓"} | ${z.nazev} | ${z.pocet} | ${z.chyba ?? ""} |`);
+const radky = zdroje.map((z) => `| ${z.stav === "chyba" ? "✗" : z.stav === "prazdno" ? "–" : z.stav === "pozastaveno" ? "‖" : "✓"} | ${z.nazev} | ${z.pocet} | ${z.chyba ?? ""} |`);
 const stareId = new Set(stare.akce.map((a) => a.id));
 const noveId = new Set(akce.map((a) => a.id));
 const pribylo = akce.filter((a) => !stareId.has(a.id));
