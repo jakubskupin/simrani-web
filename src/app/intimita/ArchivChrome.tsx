@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HACKY, FORENDORS, NOVE } from "@/lib/archiv";
 import archivData from "@/data/archiv.json";
+import { AKCE, dnesPraha, posledniDen } from "@/lib/akce";
 
 export function ArchivBar({ aktivni }: { aktivni?: string }) {
   return (
@@ -36,8 +37,9 @@ type PanelPojem = { slug: string; label: string; pocet: number };
 const OBLASTI_PANEL = archivData.oblasti as { nazev: string; pojmy: PanelPojem[] }[];
 const POCET_DILU = (archivData.epizody as unknown[]).length;
 const POCET_HOSTU = ((archivData as unknown as { hoste?: unknown[] }).hoste || []).length;
+const POCET_AKCI = AKCE.filter((a) => posledniDen(a) >= dnesPraha()).length;
 
-/** aktivni = slug pojmu, nebo „vse“ (katalog) a „hoste“ (/host). */
+/** aktivni = slug pojmu, nebo „vse“ (katalog), „hoste“ (/host) a „akce“ (/akce). */
 export function AbecedaPanel({ aktivni }: { aktivni?: string }) {
   const polozka = (href: string, label: string, n: number, on: boolean, key: string) => (
     /* NOVÉ jen u pojmů z NOVE */
@@ -63,6 +65,7 @@ export function AbecedaPanel({ aktivni }: { aktivni?: string }) {
       <ul className="md:hidden flex gap-2 overflow-x-auto scrollbar-hide list-none p-0 m-0 -mx-5 px-5">
         {polozka("/intimita", "Všechny díly", POCET_DILU, aktivni === "vse", "vse")}
         {polozka("/host", "Hosté", POCET_HOSTU, aktivni === "hoste", "hoste")}
+        {polozka("/akce", "Akce", POCET_AKCI, aktivni === "akce", "akce")}
         {[...pojmy.filter((p) => p.slug === aktivni), ...pojmy.filter((p) => p.slug !== aktivni)].map((p) =>
           polozka(`/intimita/${p.slug}`, `#${p.label}`, p.pocet, p.slug === aktivni, p.slug),
         )}
@@ -71,6 +74,7 @@ export function AbecedaPanel({ aktivni }: { aktivni?: string }) {
         <ul className="flex flex-col gap-0.5 list-none p-0 m-0">
           {polozka("/intimita", "Všechny díly", POCET_DILU, aktivni === "vse", "vse")}
           {polozka("/host", "Hosté", POCET_HOSTU, aktivni === "hoste", "hoste")}
+        {polozka("/akce", "Akce", POCET_AKCI, aktivni === "akce", "akce")}
         </ul>
         {OBLASTI_PANEL.map((o) => (
           <div key={o.nazev} className="flex flex-col gap-1">

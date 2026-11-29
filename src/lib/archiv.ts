@@ -27,7 +27,7 @@ export type Graf = { titulek: string; pojmy: [string, string][]; popisek: string
 export type Vyzkum = { titulek: string; otazka?: string; osoba?: string; n: string; rady: [string, number, number][]; zvyrazneni: string; zdroj: string; url: string; vzorek: string };
 
 /** Pojmy se štítkem NOVÉ v levém panelu (Jakub 25. 11. 2026: ENM má nový článek). */
-export const NOVE = new Set(["enm"]);
+export const NOVE = new Set(["enm", "akce"]);
 export type Clanek = {
   stav: string;
   aktualizovano: string;
