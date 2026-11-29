@@ -6,14 +6,16 @@ import { AKCE, DNY, datumKratce, denTydne, dnesPraha, prvniDen } from "@/lib/akc
 
 /* Sekce na homepage pod „Nejnovější epizody“: Od poslechu k doteku, návrh 20A (Jakub 29. 11. 2026).
    Tři celé klikací karty: Abeceda intimity, Hosté, Kalendář akcí. Bez počtů dílů a pojmů (čísla nemusí sedět).
-   Štítky v Abecedě = pojmy, ke kterým už je Markétin popisek (DETAIL.pohled.text), ENM vždy první, BDSM poslední. */
+   Štítky v Abecedě: články Markéty na vlastní stránku, ostatní pojmy jako filtr výpisu (viz STITKY níž). */
 const POJMY = Object.fromEntries((data.oblasti as { pojmy: { slug: string; label: string }[] }[]).flatMap((o) => o.pojmy.map((p) => [p.slug, p.label])));
-/* Pořadí zlehka → naplno jako na křivce „Přirozená cesta“ (případovka, rešerše); nový pojem bez místa jde před BDSM. */
-const ZLEHKA = ["enm", "komunikace", "masaz", "tantra", "nahota", "shibari", "spanking", "waxplay", "latex", "dominance", "bdsm"];
-const poradi = (s: string) => (ZLEHKA.includes(s) ? ZLEHKA.indexOf(s) : ZLEHKA.length - 1.5);
-const S_POPISKEM = Object.keys(DETAIL)
-  .filter((s) => DETAIL[s]?.pohled?.text && POJMY[s])
-  .sort((a, b) => poradi(a) - poradi(b));
+/* Štítky (Jakub 29. 11. 2026 večer): pojmy, ke kterým Markéta napsala článek, vedou na jejich stránku
+   (ENM, tantra, BDSM; nový článek přibude sám), ostatní jen zafiltrují výpis dílů na /intimita?pojem=… */
+const CLANKY_PORADI = ["enm", "tantra", "bdsm"];
+const CLANKY = Object.keys(DETAIL)
+  .filter((s) => DETAIL[s]?.clanek && POJMY[s])
+  .sort((a, b) => (CLANKY_PORADI.indexOf(a) + 1 || 99) - (CLANKY_PORADI.indexOf(b) + 1 || 99));
+const FILTRY = ["pomucky", "shibari", "mista", "randeni"].filter((s) => POJMY[s] && !CLANKY.includes(s));
+const STITKY = [...CLANKY.map((s) => ({ s, href: `/intimita/${s}` })), ...FILTRY.map((s) => ({ s, href: `/intimita?pojem=${s}` }))];
 const PISMENA = [...new Set(Object.values(POJMY).map((l) => l[0].toUpperCase()))].sort((a, b) => a.localeCompare(b, "cs"));
 const TVARE = ["diana-vera", "jan-komeda", "joan", "josef", "ardent", "kristyna-pracharova"]
   .map((s) => HOSTE_LITE.find((h) => h.slug === s && h.foto))
@@ -62,10 +64,10 @@ export function ArchivTeaser() {
           <Karta href="/intimita" kicker="Abeceda intimity" nazev="Najděte slovo pro to, co cítíte" odkaz="Abeceda">
             <p className={TEXT}>Od masáže po BDSM. U každého pojmu to, co v&nbsp;podcastu zaznělo.</p>
             <ul className="flex flex-wrap gap-2 list-none p-0 m-0 pt-1">
-              {S_POPISKEM.map((s) => (
+              {STITKY.map(({ s, href }) => (
                 <li key={s}>
                   <Link
-                    href={`/intimita/${s}`}
+                    href={href}
                     className="pointer-events-auto inline-block px-3 py-1 rounded-full border border-[var(--gold-25)] text-[13px] md:text-[14px] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)] hover:border-[var(--gold)] transition-colors"
                   >
                     #{POJMY[s]}
