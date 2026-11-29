@@ -7,7 +7,7 @@ import { HOSTE, HostBar, Foto, POJMY_LABEL, STRANKY_POJMU } from "../hoste";
 import { prolinkuj, hrefPojmu } from "@/lib/prolinkovani";
 import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
 import { NejblizsiAkce } from "@/components/NejblizsiAkce";
-import { akceHosta } from "@/lib/akce";
+import { akceHosta, datumKratce, prvniDen } from "@/lib/akce";
 
 /* Kvůli bloku Nejbližší akce: stránka se přegeneruje každou hodinu, ať proběhlé akce nevisí do dalšího nasazení. */
 export const revalidate = 3600;
@@ -68,7 +68,7 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
             <h1 className="font-headline font-normal text-[48px] md:text-[88px] leading-[1] text-[var(--cream)]">{h.jmeno}</h1>
             <p className="m-0 text-[17px] md:text-[19px] leading-[1.55] text-[var(--cream)] max-w-[640px]">{prolinkuj(h.kdo)}</p>
             <p className="m-0 text-[15px] md:text-[16px] leading-[1.55] text-[var(--cream-60)] max-w-[640px]">{prolinkuj(h.proc)}</p>
-            {(h.web || h.instagram || (h.dalsi && h.dalsi.length > 0)) && (
+            {(h.web || h.instagram || (h.dalsi && h.dalsi.length > 0) || tipy.akce.length > 0) && (
               <div className="flex flex-wrap gap-2">
                 {h.web && (
                   <a href={h.web} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full border border-[var(--gold)] text-[13px] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)] transition-colors">
@@ -85,6 +85,12 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
                     {x.nazev} ↗
                   </a>
                 ))}
+                {/* Akce jsou až pod díly; nahoře jen datum té nejbližší, ať čerstvá informace nezapadne. */}
+                {tipy.akce.length > 0 && (
+                  <a href="#akce" className="px-4 py-2 rounded-full border border-[var(--gold-25)] text-[13px] text-[var(--cream-60)] hover:text-[var(--cream)] hover:border-[var(--gold)] transition-colors">
+                    Nejbližší akce {datumKratce(prvniDen(tipy.akce[0]))} ↓
+                  </a>
+                )}
               </div>
             )}
             {h.pojmy.length > 0 && (
@@ -105,8 +111,6 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
         </section>
 
         {h.slug === "pavline-kan" && <SchoolPassBanner varianta="pavline" />}
-
-        <NejblizsiAkce akce={tipy.akce} kalendar={tipy.zdroj ? `/akce?kdo=${tipy.zdroj.id}` : "/akce"} />
 
         {h.citace.length > 0 && (
           <section className="flex flex-col gap-5">
@@ -160,6 +164,8 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
         </section>
+
+        <NejblizsiAkce akce={tipy.akce} kalendar={tipy.zdroj ? `/akce?kdo=${tipy.zdroj.id}` : "/akce"} />
 
         <ForendorsBox />
         <Link href="/host" className="self-start text-[14px] text-[var(--gold)] hover:underline">← Všichni hosté</Link>

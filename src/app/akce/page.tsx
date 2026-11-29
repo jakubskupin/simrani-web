@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { AbecedaPanel } from "../intimita/ArchivChrome";
-import { Kalendar, type Poradatel, type Tema } from "./Kalendar";
-import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, posledniDen } from "@/lib/akce";
+import { Kalendar, type Poradatel, type Tema, type Zminka } from "./Kalendar";
+import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, hosteVAkci, posledniDen } from "@/lib/akce";
 import archiv from "@/data/archiv.json";
 import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/akce" },
 };
 
-const HOSTE = (archiv as unknown as { hoste: { slug: string; foto: string | null }[] }).hoste;
+const HOSTE = (archiv as unknown as { hoste: { slug: string; jmeno: string; foto: string | null }[] }).hoste;
 const MISTA = ((archiv.detail as unknown as { mista?: { pruvodce?: { mista: { id: string }[] } } }).mista?.pruvodce?.mista ?? []).map((m) => m.id);
 
 /* Pořadatel vede dovnitř webu: na místo v průvodci, jinak na medailonek hosta. */
@@ -67,6 +67,12 @@ export default function AkcePage() {
   const pocty = new Map<string, number>();
   for (const a of budouci) for (const t of a.temata ?? []) if (POJMY[t]) pocty.set(t, (pocty.get(t) ?? 0) + 1);
   const temata: Tema[] = [...pocty].sort((a, b) => b[1] - a[1]).map(([slug]) => ({ slug, label: POJMY[slug] }));
+  // Hosté Šimrání jmenovaní v názvu akce dostanou odkaz na medailonek (waxplay s Nëyou → Neya).
+  const zminky: Record<string, Zminka[]> = {};
+  for (const a of budouci) {
+    const lide = hosteVAkci(a, HOSTE);
+    if (lide.length) zminky[a.id] = lide.map((h) => ({ slug: h.slug, jmeno: h.jmeno, foto: h.foto }));
+  }
   const veFiltru = new Set([...pocty].filter(([, n]) => n >= 2).map(([t]) => t));
 
   return (
@@ -105,7 +111,7 @@ export default function AkcePage() {
               Od sluchátek k setkání. <strong className="font-medium text-[var(--cream)]">Tady je kam jít.</strong>
             </p>
           </header>
-          <Kalendar akce={AKCE} poradatele={PORADATELE} temata={temata} veFiltru={[...veFiltru]} dnes={dnes} />
+          <Kalendar akce={AKCE} poradatele={PORADATELE} temata={temata} veFiltru={[...veFiltru]} zminky={zminky} dnes={dnes} />
           <footer className="flex flex-col gap-2 pt-6 border-t border-[var(--gold-10)] text-[13px] leading-[1.6] text-[var(--cream-35)] max-w-[760px]">
             <p className="m-0">
               Termíny se jednou denně načítají z webů pořadatelů:{" "}

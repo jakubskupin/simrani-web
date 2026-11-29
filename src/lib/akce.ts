@@ -68,11 +68,21 @@ const vzorJmena = (jmeno: string) =>
 /* Jednoslovná jména jen z výběru, ať „Eva“ nebo „Monika“ nechytne cizí jmenovkyni v názvu akce. */
 const JEDNOSLOVNA = new Set(["ardent", "neya", "noirot", "nestr", "sikra", "samurai"]);
 
+/** Vzor jména hosta pro hledání v názvech akcí; u obecných jednoslovných jmen žádný. */
+export const vzorHosta = (jmeno: string) => (hole(jmeno).includes(" ") || JEDNOSLOVNA.has(hole(jmeno)) ? vzorJmena(jmeno) : null);
+/** Hosté Šimrání jmenovaní v názvu akce (kromě toho, na koho vede sám pořadatel): „Adventní waxplay s Nëyou“ → Neya. */
+export function hosteVAkci<T extends { slug: string; jmeno: string }>(a: Akce, hoste: T[]): T[] {
+  const poradatel = ZDROJE.find((z) => z.id === a.zdroj)?.host;
+  const text = hole(`${a.nazev} ${a.podtitul ?? ""}`);
+  return hoste.filter((h) => h.slug !== poradatel && (vzorHosta(h.jmeno)?.test(text) ?? false));
+}
+/** Nadcházející akce k pojmu Abecedy (téma akce). */
+export const akceTematu = (slug: string, dnes = dnesPraha()) => AKCE.filter((a) => posledniDen(a) >= dnes && a.temata?.includes(slug));
+
 /** Nadcházející akce hosta: pořádá je (zdroj kalendáře vede na jeho medailonek), nebo je jmenovaný v názvu. */
 export function akceHosta(slug: string, jmeno: string, dnes = dnesPraha()) {
   const zdroje = ZDROJE.filter((z) => z.host === slug);
-  const j = hole(jmeno);
-  const vzor = j.includes(" ") || JEDNOSLOVNA.has(j) ? vzorJmena(jmeno) : null;
+  const vzor = vzorHosta(jmeno);
   const akce = AKCE.filter((a) => posledniDen(a) >= dnes && (zdroje.some((z) => z.id === a.zdroj) || (vzor?.test(hole(`${a.nazev} ${a.podtitul ?? ""}`)) ?? false)));
   return { akce, zdroj: zdroje[0] };
 }

@@ -10,7 +10,8 @@ import { prolinkuj } from "@/lib/prolinkovani";
 import { WEB, ldJson, epizodaLd, seznamLd, drobeckyLd, pocetDilu } from "@/lib/strukturovana";
 import { ClanekHlavicka, ClanekTelo, ClanekLideASouvisi, ClanekDily, ClanekKam, mluvci, kratkyNazev } from "./Clanek";
 import { MistaPruvodce, type MistoView } from "./MistaPruvodce";
-import { akceMista, datumKratce, prvniDen } from "@/lib/akce";
+import { akceMista, akceTematu, datumKratce, prvniDen } from "@/lib/akce";
+import { NejblizsiAkce } from "@/components/NejblizsiAkce";
 
 const dilu = (n: number) => (n === 1 ? "díl" : n >= 2 && n <= 4 ? "díly" : "dílů");
 
@@ -236,6 +237,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
               <ClanekKam kam={cl.kam || []} nazev={kratkyNazev(slug, h.nazev)} />
               <ClanekLideASouvisi lide={d?.lide || []} dily={dily} slug={slug} vynech={(cl.kam || []).map((k) => k.slug)} />
               <ClanekDily cl={cl} dily={dily} slug={slug} nazev={kratkyNazev(slug, h.nazev)} />
+              <NejblizsiAkce akce={akceTematu(slug)} kalendar={`/akce?tema=${slug}`} nadpis={`Nejbližší akce · #${kratkyNazev(slug, h.nazev)}`} />
               <ForendorsBox pojem={kratkyNazev(slug, h.nazev)} pocet={dily.filter((e) => (cl.dily_hlavne || []).includes(e.t)).length || dily.length} hlavne={!!cl.dily_hlavne?.length} zacni={zacni} />
             </article>
           </div>
@@ -326,6 +328,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
 
             {rokPoRoku}
 
+            <NejblizsiAkce akce={akceTematu(slug)} kalendar={`/akce?tema=${slug}`} nadpis={`Nejbližší akce · #${kratkyNazev(slug, h.nazev)}`} />
             <ForendorsBox pojem={kratkyNazev(slug, h.nazev)} pocet={dily.length} />
           </article>
         )}

@@ -384,6 +384,7 @@ export const ZDROJE = [
 const TEMATA = [
   ["shibari", /shibari|kinbaku|\brope|provaz|v[aá]z[aá]n[ií]/i],
   ["bdsm", /bdsm|\bkink|temn[ýé]\w* eros|st[ií]nu|waterboarding|rough body|d\/s|dominan|(?<!\p{L})bi[čc](?!\p{L})|fetish|munch/iu],
+  ["dominance", /rough body|d\/s|dominan/i],
   ["tantra", /tantr/i],
   ["masaz", /mas[aá][zž]|vědom\w+ doteku/i],
   ["spanking", /spank|(?<!\p{L})bi[čc](?!\p{L})|v[ýy]prask/iu],

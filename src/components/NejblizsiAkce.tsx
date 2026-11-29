@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { type Akce, ZDROJE, DNY, datumKratce, denTydne, kdy, prvniDen } from "@/lib/akce";
 
-/* Nejbližší akce v medailonku hosta (Jakub 29. 11. 2026): tipy, kam za ním jít, z kalendáře /akce.
+/* Nejbližší akce z kalendáře /akce v medailonku hosta a na stránce pojmu (Jakub 29. 11. 2026).
+   Patří POD díly: stránka je hlavně o tom, co zaznělo v Šimrání, akce jsou až „kde to zažít naživo“.
    Akce vede ven na stránku pořadatele, spodní odkaz do kalendáře. */
-export function NejblizsiAkce({ akce, kalendar, max = 4 }: { akce: Akce[]; kalendar: string; max?: number }) {
+export function NejblizsiAkce({ akce, kalendar, nadpis = "Nejbližší akce", max = 4 }: { akce: Akce[]; kalendar: string; nadpis?: string; max?: number }) {
   if (!akce.length) return null;
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="m-0 text-[11px] tracking-[3px] uppercase text-[var(--cream-35)] font-normal">Nejbližší akce</h2>
+    <section id="akce" className="flex flex-col gap-3 scroll-mt-24">
+      <h2 className="m-0 text-[11px] tracking-[3px] uppercase text-[var(--cream-35)] font-normal">{nadpis}</h2>
       <ul className="list-none p-0 m-0 border-t border-[var(--gold-10)]">
         {akce.slice(0, max).map((a) => {
           const poradatel = ZDROJE.find((z) => z.id === a.zdroj)?.nazev;

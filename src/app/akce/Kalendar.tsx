@@ -10,6 +10,7 @@ import { type Akce, DNY, DRUH, akci, datumKratce as datum, denTydne, dnesPraha, 
    Z medailonku hosta a z průvodce místy vede odkaz s ?kdo=<zdroj>: ukáže akce jednoho pořadatele. */
 export type Poradatel = { id: string; nazev: string; web: string; pocet: number; odkaz?: string; foto?: string | null };
 export type Tema = { slug: string; label: string };
+export type Zminka = { slug: string; jmeno: string; foto: string | null };
 
 const MESICE = ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"];
 const DNY_CELE = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"];
@@ -19,7 +20,7 @@ const posunMesice = (m: string, o: number) => {
   return d.toISOString().slice(0, 7);
 };
 
-export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer }: { akce: Akce[]; poradatele: Poradatel[]; temata: Tema[]; veFiltru: string[]; dnes: string }) {
+export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dnesServer }: { akce: Akce[]; poradatele: Poradatel[]; temata: Tema[]; veFiltru: string[]; zminky: Record<string, Zminka[]>; dnes: string }) {
   const [dnes, setDnes] = useState(dnesServer);
   const [mesic, setMesic] = useState(dnesServer.slice(0, 7));
   const [tema, setTema] = useState<string | null>(null);
@@ -296,6 +297,15 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, dnes: dnesServer 
                                 ) : (
                                   <span className="text-[var(--cream)]">{p.nazev}</span>
                                 ))}
+                              {zminky[a.id]?.map((h) => (
+                                <Link key={h.slug} href={`/host/${h.slug}`} className="inline-flex items-center gap-1.5 text-[var(--cream)] hover:text-[var(--gold)]" title={`Medailonek: ${h.jmeno}`}>
+                                  {h.foto && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={h.foto} alt="" width={20} height={20} className="rounded-full object-cover border border-[var(--gold)]" style={{ width: 20, height: 20 }} />
+                                  )}
+                                  {h.jmeno}
+                                </Link>
+                              ))}
                               {a.misto && a.misto !== p?.nazev && !a.misto.startsWith(p?.nazev ?? "~") && <span>{a.misto}</span>}
                               {a.mesto && <span>{a.mesto}</span>}
                               {a.cena && <span className="tabular-nums">{a.cena}</span>}
