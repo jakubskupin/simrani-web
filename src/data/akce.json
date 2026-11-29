@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-29T16:13",
+ "aktualizovano": "2026-11-29T16:15",
  "zdroje": [
   {
    "id": "subspace",
@@ -37,8 +37,7 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "chyba",
-   "chyba": "fetch failed",
+   "stav": "ok",
    "pocet": 21
   },
   {
@@ -62,7 +61,7 @@
    "nazev": "BDSM Písklata",
    "web": "https://pisklata.cz/udalosti/",
    "stav": "chyba",
-   "chyba": "HTTP 403 (https://pisklata.cz/udalosti/)",
+   "chyba": "HTTP 403, server cloudflare (https://pisklata.cz/udalosti/) Just a moment... Enable JavaScript and cookies to continue",
    "pocet": 2
   }
  ],
