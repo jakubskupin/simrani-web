@@ -33,6 +33,7 @@ export function GET() {
     "## Další",
     "",
     `- [Šimrání na Forendors](https://www.forendors.cz/simrani.cz): celé díly a archiv pro předplatitele`,
+    `- [Instagram a Facebook dočasně nedostupné](${B}/ig): profily @simrani_podcast Meta od 29. 11. 2026 zablokovala; podcast běží dál, záložní profil instagram.com/intimity_festival`,
     `- [Konzultace](${B}/konzultace)`,
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });

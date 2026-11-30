@@ -226,7 +226,7 @@ export function ClanekTelo({ cl, slug }: { cl: Clanek; slug: string }) {
         <AnimatedSection>
           <div className="flex flex-col gap-4 items-start">
             <p className="m-0 font-headline italic text-[22px] md:text-[26px] text-[var(--gold)]">{cl.zaver}</p>
-            <a href="https://www.instagram.com/simrani_podcast" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full border border-[var(--gold)] text-[var(--gold)] text-[14px] hover:bg-[var(--gold)] hover:text-[var(--deep)] transition-colors">
+            <a href="mailto:marketa@simrani.cz" className="px-6 py-3 rounded-full border border-[var(--gold)] text-[var(--gold)] text-[14px] hover:bg-[var(--gold)] hover:text-[var(--deep)] transition-colors">
               Napsat Markétě
             </a>
           </div>

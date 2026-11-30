@@ -228,8 +228,8 @@ export function Events() {
             date="Termín vybereme společně"
             price="∞"
             cta={{
-              label: "Napište mi DM →",
-              href: "https://www.instagram.com/simrani_podcast",
+              label: "Napište mi e-mail →",
+              href: "mailto:marketa@simrani.cz",
             }}
             image="/pirko-ws.png"
             border
@@ -256,7 +256,7 @@ export function Events() {
             badge="6.–7. listopadu"
             badgeVariant="gold"
             title="Intimity Festival"
-            description="Největší český festival o intimitě a vztazích. Přednášky, workshopy, panely — celý den pro jednotlivce i páry."
+            description="Největší český festival o intimitě a vztazích. Přednášky, workshopy, panely. Celý den pro jednotlivce i páry."
             location="Grand Hotel International, Praha"
             date="6.–7. listopadu 2026"
             price="Early bird v prodeji"

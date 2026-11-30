@@ -394,15 +394,7 @@ export default function Konzultace() {
                   >
                     marketa@simrani.cz
                   </a>
-                  <span className="text-[var(--cream-35)]">nebo</span>
-                  <a
-                    href="https://www.instagram.com/simrani_podcast"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--gold)] text-[14px] hover:text-[var(--cream)] transition-colors underline underline-offset-2"
-                  >
-                    Instagram DM
-                  </a>
+                  {/* „nebo Instagram DM“ dočasně pryč: profil @simrani_podcast zablokovaný Metou od 29. 11. 2026 */}
                 </div>
               </div>
             </div>
@@ -584,14 +576,12 @@ export default function Konzultace() {
           >
             Pro firmy
           </Link>
-          <a
-            href="https://www.instagram.com/simrani_podcast"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/ig"
             className="text-[12px] sm:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors"
           >
-            Instagram
-          </a>
+            Instagram: dočasně nedostupný
+          </Link>
           <a
             href="https://www.forendors.cz/simrani.cz"
             target="_blank"

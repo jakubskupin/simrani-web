@@ -1,5 +1,5 @@
 const links = [
-  { label: "Instagram", href: "https://www.instagram.com/simrani_podcast" },
+  { label: "Instagram: dočasně nedostupný", href: "/ig" },
   { label: "Spotify", href: "https://open.spotify.com/show/4YtZKf6TsvMbCiuEu2zoUc" },
   { label: "Apple Podcasts", href: "https://podcasts.apple.com/cz/podcast/%C5%A1imr%C3%A1n%C3%AD/id1579002710" },
   { label: "YouTube", href: "https://www.youtube.com/@ŠimráníPodcast" },
@@ -20,8 +20,8 @@ export function Footer() {
           <a
             key={l.label}
             href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={l.href.startsWith("http") ? "_blank" : undefined}
+            rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
             className="text-[12px] md:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors"
           >
             {l.label}

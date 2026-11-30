@@ -324,9 +324,9 @@ export default function ProFirmy() {
           <Link href="/" className="text-[12px] sm:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors">
             Hlavní stránka
           </Link>
-          <a href="https://www.instagram.com/simrani_podcast" target="_blank" rel="noopener noreferrer" className="text-[12px] sm:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors">
-            Instagram
-          </a>
+          <Link href="/ig" className="text-[12px] sm:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors">
+            Instagram: dočasně nedostupný
+          </Link>
           <a href="https://open.spotify.com/show/4YtZKf6TsvMbCiuEu2zoUc" target="_blank" rel="noopener noreferrer" className="text-[12px] sm:text-[13px] text-[var(--cream-35)] hover:text-[var(--gold)] transition-colors">
             Spotify
           </a>
