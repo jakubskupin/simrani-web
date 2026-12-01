@@ -7,6 +7,8 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { NaVzduchu } from "./NaVzduchu";
 import { Konkurence } from "./Konkurence";
 import { LogoS } from "./LogoS";
+import { HeroVideo } from "./HeroVideo";
+import { MapaStudia } from "./MapaStudia";
 
 /* DRAFT od 1. 12. 2026: promo Šimracího studia v Myslíkově, které Markéta pronajímá i s Ondřejem.
    Zatím nikde neprolinkované, noindex, mimo sitemapu. Hranaté závorky = placeholdery k doplnění.
@@ -74,6 +76,32 @@ function NaVzduchuStatic() {
   );
 }
 
+/* Dostupnost: zastávky PID a garáže z OpenStreetMap (1. 12. 2026), chůze orientačně ze 376 m dlouhé Myslíkovy */
+const DOSTUPNOST: { typ: "tram" | "metro" | "parking"; nazev: string; linky: string; pesky: string }[] = [
+  { typ: "tram", nazev: "Myslíkova", linky: "tramvaj 5", pesky: "1–5 min" },
+  { typ: "tram", nazev: "Lazarská", linky: "tramvaje 3, 5, 6, 9, 23, 24 a noční", pesky: "1–6 min" },
+  { typ: "tram", nazev: "Karlovo náměstí", linky: "tramvaje 2, 3, 4, 6, 10, 18, 21, 22, 24 a noční", pesky: "3–7 min" },
+  { typ: "metro", nazev: "Karlovo náměstí", linky: "metro B", pesky: "4–6 min" },
+  { typ: "metro", nazev: "Národní třída", linky: "metro B", pesky: "2–8 min" },
+  { typ: "parking", nazev: "Central Parking Prague", linky: "podzemní garáže, Karlovo náměstí", pesky: "3–5 min" },
+  { typ: "parking", nazev: "Václavské garáže", linky: "podzemní garáže", pesky: "5–7 min" },
+];
+
+function ZnackaDopravy({ typ }: { typ: "tram" | "metro" | "parking" }) {
+  if (typ === "metro")
+    return <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E8C15A] text-[13px] font-bold text-[var(--deep)]">M</span>;
+  if (typ === "parking")
+    return <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#3D6FB6] text-[13px] font-bold text-white">P</span>;
+  return (
+    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--deep)]">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden>
+        <rect width="16" height="16" x="4" y="3" rx="2" />
+        <path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01" />
+      </svg>
+    </span>
+  );
+}
+
 /* Štítek návrhu: cena a texty, které ještě nikdo neschválil */
 function Navrh() {
   return (
@@ -135,7 +163,7 @@ const PROC = [
     t: "Klid uprostřed Prahy",
     b: (
       <>
-        Okna do vnitrobloku, a&nbsp;přitom v&nbsp;samém centru. Metro i&nbsp;tramvaj za rohem, kolem Mánes, náplavka a&nbsp;Národní divadlo.
+        Okna do vnitrobloku, a&nbsp;přitom v&nbsp;samém centru. Tramvaj staví přímo v&nbsp;Myslíkově, metro B na Karlově náměstí je pár minut pěšky.
       </>
     ),
   },
@@ -233,7 +261,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
   { q: "Musím rozumět technice?", a: <>Nemusíte. O&nbsp;obraz a&nbsp;zvuk se postará Ondřej.</> },
   { q: "Jak dostanu záznam?", a: <Ph>disk, odkaz ke stažení, do kdy</Ph> },
   { q: "Jak dlouho dopředu rezervovat?", a: <Ph>doplnit</Ph> },
-  { q: "Dá se u studia zaparkovat?", a: <Ph>doplnit</Ph> },
+  { q: "Dá se u studia zaparkovat?", a: <>Ulice v&nbsp;centru jsou v&nbsp;zónách placeného stání. Nejbližší veřejné garáže jsou na Karlově náměstí (Central Parking Prague), 3–5 minut pěšky. <Ph>cena a&nbsp;otevírací doba</Ph></> },
 ];
 
 export default function StudioPage() {
@@ -267,23 +295,14 @@ export default function StudioPage() {
           aria-hidden
         />
 
-        {/* Hero: video přes celou šířku (zatím placeholder). Až bude smyčka: <video autoPlay muted loop playsInline poster="…"> přes celou plochu, bez tlačítka Přehrát. */}
-        <section className="relative min-h-[86svh] md:min-h-[92vh] flex items-end overflow-hidden border-b border-[var(--gold-10)]">
-          <div
-            className="absolute inset-0 bg-[var(--wine-bg)]"
-            style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(197,155,104,0.05) 0 1px, transparent 1px 14px)" }}
-            aria-hidden
-          />
-          <div className="absolute inset-3 md:inset-6 rounded-[4px] border border-dashed border-[var(--gold-25)]" aria-hidden />
-          <div className="absolute right-5 top-[46px] md:right-0 md:left-0 md:top-[22%] flex flex-col items-end gap-2 text-right md:pr-[8%]">
-            <span className={kicker}>Video přes celou šířku</span>
-            <span className="hidden md:block max-w-[360px] text-[14px] leading-[1.5] text-[var(--cream-60)]">
-              Smyčka 15–20 s ze studia bez zvuku: rozsvítí se světla, Ondřej doladí kameru, hosté si sednou k&nbsp;mikrofonům
-            </span>
-          </div>
+        {/* Hero: smyčka 16 s ze studia přes celou šířku, bez zvuku a bez tlačítka Přehrát (HeroVideo.tsx) */}
+        <section className="relative min-h-[86svh] md:min-h-[92vh] flex items-end overflow-hidden border-b border-[var(--gold-10)] bg-[var(--deep)]">
+          <HeroVideo />
+          <div className="absolute inset-0 bg-[var(--deep)]/35" aria-hidden />
+          <div className="absolute inset-x-0 bottom-0 h-[78%] md:hidden" style={{ background: "linear-gradient(to top, rgba(26,10,20,0.96) 0%, rgba(26,10,20,0.8) 55%, rgba(26,10,20,0) 100%)" }} aria-hidden />
           <div
             className="absolute inset-0"
-            style={{ background: "radial-gradient(120% 80% at 0% 100%, rgba(26,10,20,0.92) 0%, rgba(26,10,20,0.55) 45%, rgba(26,10,20,0) 75%)" }}
+            style={{ background: "radial-gradient(130% 90% at 0% 100%, rgba(26,10,20,0.94) 0%, rgba(26,10,20,0.7) 40%, rgba(26,10,20,0) 78%)" }}
             aria-hidden
           />
           <NaVzduchu className="absolute top-8 left-5 md:top-12 md:left-12 -rotate-[3deg]" />
@@ -565,18 +584,7 @@ export default function StudioPage() {
                 <div className={kicker}>Kde nás najdete</div>
                 <h2 className={h2} style={WONK}>Myslíkova, kousek od Karláku</h2>
               </div>
-              {/* Google mapa ulice; až bude číslo domu, přidat ho do MAPA_DOTAZ. Pozor: vložená mapa Googlu nastavuje cookies, před spuštěním zvážit načtení až po kliknutí. */}
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[var(--gold-10)] bg-[var(--wine-bg)]">
-                <iframe
-                  title="Mapa: Myslíkova, Praha"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(MAPA_DOTAZ)}&z=16&output=embed`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 h-full w-full border-0"
-                  style={{ filter: "grayscale(1) invert(0.92) contrast(0.88) brightness(0.92)" }}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-[var(--wine)] mix-blend-color opacity-60" aria-hidden />
-              </div>
+              <MapaStudia />
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPA_DOTAZ)}`}
                 target="_blank"
@@ -593,6 +601,29 @@ export default function StudioPage() {
               </div>
             </div>
             <div className="flex flex-col gap-6 md:pt-24">
+              <div className={`${karta} p-6 md:p-8 flex flex-col gap-5`}>
+                <div className="flex flex-col gap-2">
+                  <div className={kicker}>Jak se k&nbsp;nám dostanete</div>
+                  <h3 className="font-headline font-normal text-[22px] md:text-[26px] leading-[1.2] text-[var(--cream)] m-0" style={WONK}>
+                    Tramvaj staví přímo v&nbsp;Myslíkově
+                  </h3>
+                </div>
+                <ul className="m-0 p-0 list-none flex flex-col gap-3.5">
+                  {DOSTUPNOST.map((d) => (
+                    <li key={`${d.typ}-${d.nazev}`} className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3">
+                      <ZnackaDopravy typ={d.typ} />
+                      <span className="flex flex-col leading-tight">
+                        <span className="text-[15px] text-[var(--cream)]">{d.nazev}</span>
+                        <span className="text-[12px] text-[var(--cream-60)]">{d.linky}</span>
+                      </span>
+                      <span className="text-[13px] text-[var(--gold)] tabular-nums whitespace-nowrap">{d.pesky}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="m-0 text-[12px] leading-[1.5] text-[var(--cream-35)]">
+                  Pěšky orientačně podle toho, kde v&nbsp;Myslíkově studio je. Linky podle PID k&nbsp;1.&nbsp;12.&nbsp;2026. <Ph>ceny a&nbsp;otevírací doba garáží</Ph>
+                </p>
+              </div>
               <div className={`${karta} p-6 md:p-8`}>
                 <Citace
                   text="Výhled je tady spíše horší, ale já koukám do kamery."
