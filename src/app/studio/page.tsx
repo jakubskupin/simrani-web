@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { NaVzduchu } from "./NaVzduchu";
 import { Konkurence } from "./Konkurence";
+import { LogoS } from "./LogoS";
 
 /* DRAFT od 1. 12. 2026: promo Šimracího studia v Myslíkově, které Markéta pronajímá i s Ondřejem.
    Zatím nikde neprolinkované, noindex, mimo sitemapu. Hranaté závorky = placeholdery k doplnění.
@@ -19,6 +20,7 @@ const ONDREJ = {
   web: "https://www.markus-zeman.cz/",
 };
 const FORENDORS = "https://www.forendors.cz/simrani.cz";
+const MAPA_DOTAZ = "Myslíkova, Praha"; // [doplnit číslo domu, třeba „Myslíkova 12, Praha“]
 
 const ZPRAVA = `Dobrý den, Ondřeji,
 
@@ -59,6 +61,15 @@ function Ph({ children }: { children: ReactNode }) {
   return (
     <span className="inline-block rounded-[3px] border border-dashed border-[var(--gold)]/60 bg-[var(--gold-06)] px-1.5 text-[var(--gold)] leading-[1.35]">
       [{children}]
+    </span>
+  );
+}
+
+/* Zhasnuté světlo nahrávání: místo, které čeká na vás */
+function NaVzduchuStatic() {
+  return (
+    <span className="absolute top-3 left-3 rounded-[5px] border border-[var(--cream-35)]/40 px-2.5 py-1 text-[9px] font-semibold tracking-[3px] text-[var(--cream-35)]">
+      NAHRÁVÁ SE
     </span>
   );
 }
@@ -184,7 +195,7 @@ const PROC_CENY: { t: string; b: ReactNode }[] = [
   },
 ];
 
-type Podcast = { nazev: string | null; kdo: string | null; stav: string | null; o: string | null; href: string | null; cta: string | null; img: string | null; alt: string };
+type Podcast = { nazev: string; kdo: string; stav: string; o: string; href: string; cta: string; img: string; alt: string; logo: "s" | string };
 const PODCASTY: Podcast[] = [
   {
     nazev: "Šimrání",
@@ -193,8 +204,9 @@ const PODCASTY: Podcast[] = [
     o: "Otevřené rozhovory o intimitě, vztazích a sexualitě. Běží od července 2021.",
     href: FORENDORS,
     cta: "Poslouchat na Forendors",
-    img: "/studio/podcasty/simrani-256.jpg",
-    alt: "Ondřej, Zuzana a Markéta ve studiu při natáčení dílu 256",
+    img: "/studio/podcasty/simrani-studio.jpg",
+    alt: "Markéta Fáberová u mikrofonu ve studiu v Myslíkově",
+    logo: "s",
   },
   {
     nazev: "Hodně Někde",
@@ -203,10 +215,10 @@ const PODCASTY: Podcast[] = [
     o: "Podcast o životě s ADHD. Rozhovory s hosty i kamarádkou Ančí, přes 25 epizod.",
     href: "https://www.youtube.com/@hodnenekde_podcast",
     cta: "Sledovat na YouTube",
-    img: "/studio/podcasty/hodne-nekde-e27.jpg",
-    alt: "Dva hosté podcastu Hodně Někde ve studiu, epizoda 27",
+    img: "/studio/podcasty/hodne-nekde-studio.jpg",
+    alt: "Zuzka, moderátorka podcastu Hodně Někde, ve studiu v Myslíkově",
+    logo: "/studio/podcasty/hodne-nekde-logo.png",
   },
-  { nazev: null, kdo: null, stav: null, o: null, href: null, cta: null, img: null, alt: "" },
 ];
 
 const FAQ: { q: string; a: ReactNode }[] = [
@@ -310,19 +322,11 @@ export default function StudioPage() {
                 </div>
               ))}
             </div>
-            <PhMedia
-              typ="Slideshow"
-              popis="6–8 fotek studia: stůl s mikrofony, pohled z kamery, světlo, Ondřej u techniky, zázemí, Markéta s hostem při natáčení"
-              className="aspect-[4/5] md:aspect-[16/8]"
-            >
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[12px] text-[var(--cream-35)]">
-                <span className="tabular-nums">1 / 6</span>
-                <span className="flex gap-2" aria-hidden>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&larr;</span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&rarr;</span>
-                </span>
-              </div>
-            </PhMedia>
+            <div className="grid grid-cols-3 gap-3 md:gap-5">
+              <PhMedia typ="Foto" popis="detail mikrofonů na stole" className="aspect-square md:aspect-[4/3]" />
+              <PhMedia typ="Foto" popis="záběr z kamery na dva lidi" className="aspect-square md:aspect-[4/3]" />
+              <PhMedia typ="Foto" popis="zázemí, kde hosté čekají" className="aspect-square md:aspect-[4/3]" />
+            </div>
           </section>
         </AnimatedSection>
 
@@ -483,41 +487,63 @@ export default function StudioPage() {
               <h2 className={h2} style={WONK}>Podcasty z&nbsp;tohohle studia</h2>
             </div>
             <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 snap-x snap-mandatory">
-              {PODCASTY.map((p, i) => (
-                <div key={i} className={`${karta} shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start overflow-hidden flex flex-col`}>
-                  {p.img ? (
-                    <a href={p.href ?? undefined} target="_blank" rel="noopener noreferrer" className="group relative block aspect-video overflow-hidden bg-[var(--deep)]">
-                      <Image
-                        src={p.img}
-                        alt={p.alt}
-                        width={1280}
-                        height={720}
-                        sizes="(min-width: 768px) 400px, 82vw"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </a>
-                  ) : (
-                    <PhMedia typ="Náhled" popis="náhled dílu natočeného ve studiu" className="aspect-video rounded-none border-0 border-b" />
-                  )}
+              {PODCASTY.map((p) => (
+                <div key={p.nazev} className={`${karta} shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start overflow-hidden flex flex-col`}>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-video overflow-hidden bg-[var(--deep)]">
+                    <Image
+                      src={p.img}
+                      alt={p.alt}
+                      width={1280}
+                      height={720}
+                      sizes="(min-width: 768px) 400px, 82vw"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute bottom-3 left-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-[10px] bg-[var(--deep)] shadow-[0_8px_24px_rgba(26,10,20,0.55)] ring-1 ring-[var(--gold-25)]">
+                      {p.logo === "s" ? (
+                        <LogoS className="h-9 w-9" />
+                      ) : (
+                        <Image src={p.logo} alt={`Logo ${p.nazev}`} width={112} height={112} className="h-full w-full object-cover" />
+                      )}
+                    </span>
+                  </a>
                   <div className="p-5 md:p-6 flex flex-col gap-2 flex-1">
-                    {p.stav && (
-                      <span className="self-start rounded-full border border-[var(--gold-25)] px-3 py-1 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--gold)]">
-                        {p.stav}
-                      </span>
-                    )}
-                    <h3 className="font-headline font-normal text-[24px] text-[var(--cream)] m-0" style={WONK}>{p.nazev ?? <Ph>název podcastu</Ph>}</h3>
-                    <span className="text-[13px] text-[var(--cream-60)]">{p.kdo ?? <Ph>kdo ho točí, např. Insider nebo Pravda neexistuje?, ověřit, jestli vznikly tady</Ph>}</span>
-                    <p className="m-0 text-[14px] leading-[1.55] text-[var(--cream-60)]">{p.o ?? <Ph>o čem je, jednou větou</Ph>}</p>
-                    {p.href ? (
-                      <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-3 text-[14px] font-semibold text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
-                        {p.cta} &rarr;
-                      </a>
-                    ) : (
-                      <span className="mt-auto pt-3 text-[14px]"><Ph>odkaz na podcast</Ph></span>
-                    )}
+                    <span className="self-start rounded-full border border-[var(--gold-25)] px-3 py-1 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--gold)]">
+                      {p.stav}
+                    </span>
+                    <h3 className="font-headline font-normal text-[24px] text-[var(--cream)] m-0" style={WONK}>{p.nazev}</h3>
+                    <span className="text-[13px] text-[var(--cream-60)]">{p.kdo}</span>
+                    <p className="m-0 text-[14px] leading-[1.55] text-[var(--cream-60)]">{p.o}</p>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-3 text-[14px] font-semibold text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
+                      {p.cta} &rarr;
+                    </a>
                   </div>
                 </div>
               ))}
+              {/* Třetí místo patří zákazníkovi */}
+              <a
+                href={MAILTO}
+                className="group shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start overflow-hidden flex flex-col rounded-[4px] border border-dashed border-[var(--gold-25)] hover:border-[var(--gold)] transition-colors"
+              >
+                <div
+                  className="relative aspect-video flex items-center justify-center bg-[var(--wine-bg)]"
+                  style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(197,155,104,0.06) 0 1px, transparent 1px 14px)" }}
+                >
+                  <span className="font-headline italic text-[40px] md:text-[48px] text-[var(--gold)] transition-transform duration-500 group-hover:scale-[1.04]" style={WONK}>
+                    Váš podcast
+                  </span>
+                  <NaVzduchuStatic />
+                </div>
+                <div className="p-5 md:p-6 flex flex-col gap-2 flex-1">
+                  <span className="self-start rounded-full border border-dashed border-[var(--gold-25)] px-3 py-1 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--cream-60)]">
+                    Volné místo
+                  </span>
+                  <h3 className="font-headline font-normal text-[24px] text-[var(--cream)] m-0" style={WONK}>Tady může být váš podcast</h3>
+                  <p className="m-0 text-[14px] leading-[1.55] text-[var(--cream-60)]">Natočte ho tady, i&nbsp;s&nbsp;Ondřejem u&nbsp;techniky.</p>
+                  <span className="mt-auto pt-3 text-[14px] font-semibold text-[var(--gold)] group-hover:text-[var(--cream)] transition-colors">
+                    Poptat studio &rarr;
+                  </span>
+                </div>
+              </a>
             </div>
           </section>
         </AnimatedSection>
@@ -530,7 +556,26 @@ export default function StudioPage() {
                 <div className={kicker}>Kde nás najdete</div>
                 <h2 className={h2} style={WONK}>Myslíkova, kousek od Karláku</h2>
               </div>
-              <PhMedia typ="Mapa" popis="Mapy.cz nebo Google mapa s&nbsp;bodem studia a&nbsp;zastávkou Karlovo náměstí" className="aspect-[16/10]" />
+              {/* Google mapa ulice; až bude číslo domu, přidat ho do MAPA_DOTAZ. Pozor: vložená mapa Googlu nastavuje cookies, před spuštěním zvážit načtení až po kliknutí. */}
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[var(--gold-10)] bg-[var(--wine-bg)]">
+                <iframe
+                  title="Mapa: Myslíkova, Praha"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(MAPA_DOTAZ)}&z=16&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 h-full w-full border-0"
+                  style={{ filter: "grayscale(1) invert(0.92) contrast(0.88) brightness(0.92)" }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-[var(--wine)] mix-blend-color opacity-60" aria-hidden />
+              </div>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPA_DOTAZ)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start text-[14px] font-semibold text-[var(--gold)] hover:text-[var(--cream)] transition-colors"
+              >
+                Otevřít v&nbsp;Google Mapách &rarr;
+              </a>
               <div className="flex flex-col gap-1 text-[15px] text-[var(--cream-60)]">
                 <span className="text-[var(--cream)]">
                   Myslíkova <Ph>číslo</Ph>, Praha <Ph>1 / 2</Ph>

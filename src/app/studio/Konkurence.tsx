@@ -8,6 +8,16 @@ const WONK = { fontVariationSettings: "'WONK' 1, 'SOFT' 50, 'opsz' 144" };
 const kicker = "text-[10px] md:text-[11px] tracking-[3px] uppercase text-[var(--gold)]";
 const kc = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, " ") + " Kč";
 
+const zdrojOdkaz = "text-[var(--cream-60)] underline decoration-[var(--gold-25)] underline-offset-4 hover:text-[var(--gold)] hover:decoration-[var(--gold)] transition-colors";
+
+const DILY = [
+  { t: "Seznamovací jeskyňka /06 [46:51]: pronájem, Myslíkova, kapacita", href: "https://youtu.be/64uezscqYpg?t=2811" },
+  { t: "Infojeskyňka 29. 10. 2026 [00:21]: Ondřej a studio", href: "https://youtu.be/ltcxCpNZ6sc?t=21" },
+  { t: "Díl 256 [04:16]: „pronajímáme včetně Ondřeje“", href: "https://youtu.be/rOLfselHS_s?t=256" },
+  { t: "Díl 229 [14:10]: Zuzka a podcast Hodně Někde", href: "https://youtu.be/iC02815bo8M?t=850" },
+  { t: "Popis dílu 208 na Forendors: Ondřej Markus Zeman", href: "https://www.forendors.cz/p/887677683935354464" },
+];
+
 const MAX = 6000;
 const MEDIAN = 3017;
 const NAVRH = 2490; // návrh ceny Šimracího studia za hodinu natáčení s Ondřejem, odůvodnění v page.tsx (PROC_CENY)
@@ -225,6 +235,47 @@ export function Konkurence() {
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+
+        {/* Zdroje rešerše */}
+        <div className="flex flex-col gap-6 border-t border-[var(--gold-25)] pt-8 md:pt-10">
+          <div className="flex flex-col gap-2">
+            <div className={kicker}>Zdroje</div>
+            <p className="m-0 max-w-[760px] text-[13px] md:text-[14px] leading-[1.6] text-[var(--cream-60)]">
+              Ceny, vybavení a screeny úvodních stránek jsme brali z&nbsp;webů studií {new Date(OVERENO).toLocaleDateString("cs-CZ")}. Medián
+              hodiny s&nbsp;obsluhou je spočítaný z&nbsp;deseti studií, která točí video s&nbsp;technikem. Fakta o&nbsp;Šimracím studiu jsou z&nbsp;dílů
+              Šimrání, citace jsou ověřené proti přepisům.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 md:gap-10 text-[12px] md:text-[13px] leading-[1.6]">
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] tracking-[2px] uppercase text-[var(--cream-35)]">Trh</span>
+              <a href={TRH.zdroj} target="_blank" rel="noopener noreferrer" className={zdrojOdkaz}>
+                podcaststudia.cz, adresář 49 pražských studií
+              </a>
+              <a href="https://www.markus-zeman.cz/" target="_blank" rel="noopener noreferrer" className={zdrojOdkaz}>
+                markus-zeman.cz, Ondřejův ceník a&nbsp;práce
+              </a>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] tracking-[2px] uppercase text-[var(--cream-35)]">Weby studií</span>
+              <div className="flex flex-wrap gap-x-3 gap-y-1">
+                {STUDIA.map((st) => (
+                  <a key={st.slug} href={st.url} target="_blank" rel="noopener noreferrer" className={zdrojOdkaz}>
+                    {st.nazev}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] tracking-[2px] uppercase text-[var(--cream-35)]">Šimrání o&nbsp;studiu</span>
+              {DILY.map((d) => (
+                <a key={d.href} href={d.href} target="_blank" rel="noopener noreferrer" className={zdrojOdkaz}>
+                  {d.t}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
