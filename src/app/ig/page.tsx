@@ -139,10 +139,14 @@ export default function IgPage() {
             <div className="max-w-[780px] flex flex-col gap-6 md:gap-7 font-headline text-[19px] md:text-[25px] leading-[1.55] text-[var(--cream)]" style={WONK}>
               <p className="m-0 italic text-[var(--cream-60)]">Milí posluchači, partneři a&nbsp;přátelé Šimrání,</p>
               <p className="m-0">
-                oficiální profily @simrani_podcast na Instagramu, Facebooku a&nbsp;Threads jsou od 29.&nbsp;listopadu 2026 dočasně nedostupné
-                z&nbsp;důvodu chybného automatizovaného zásahu algoritmů společnosti Meta. K&nbsp;zablokování došlo, aniž bych porušila
-                jakékoli pravidlo. Můj edukační obsah o&nbsp;vztazích, intimitě a&nbsp;sexuální výchově vzniká už přes pět let ve spolupráci
-                s&nbsp;odborníky, terapeuty a&nbsp;právníky.
+                oficiální profily @simrani_podcast na Instagramu, Facebooku a&nbsp;Threads jsou od 29.&nbsp;listopadu 2026{" "}
+                <strong className="font-semibold">dočasně nedostupné</strong> z&nbsp;důvodu chybného automatizovaného zásahu algoritmů
+                společnosti Meta.
+              </p>
+              <p className="m-0">K&nbsp;zablokování došlo, aniž bych porušila jakékoli pravidlo.</p>
+              <p className="m-0">
+                Můj edukační obsah o&nbsp;vztazích, intimitě a&nbsp;sexuální výchově vzniká už přes pět let ve spolupráci s&nbsp;odborníky,
+                terapeuty a&nbsp;právníky.
               </p>
               <p className="m-0">
                 <span className="font-semibold text-[var(--gold)]">Co právě děláme: </span>
