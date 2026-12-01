@@ -10,6 +10,7 @@ const kc = (n: number) => n.toLocaleString("cs-CZ").replace(/\s/g, " ") + " K�
 
 const MAX = 6000;
 const MEDIAN = 3017;
+const NAVRH = 2490; // návrh ceny Šimracího studia za hodinu natáčení s Ondřejem, odůvodnění v page.tsx (PROC_CENY)
 
 function hostname(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -41,8 +42,14 @@ function Sloupce() {
         ))}
         <div className="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[220px_minmax(0,1fr)_110px] items-center gap-x-4 gap-y-1.5 pt-2">
           <div className="text-[13px] md:text-[14px] font-semibold text-[var(--cream)]">Šimrací studio</div>
-          <div className="order-3 md:order-none col-span-2 md:col-span-1 h-[10px] md:h-[14px] rounded-full border border-dashed border-[var(--gold)]" />
-          <div className="text-right text-[13px] md:text-[14px] font-semibold text-[var(--gold)]">[cena]</div>
+          <div className="order-3 md:order-none col-span-2 md:col-span-1 h-[10px] md:h-[14px]">
+            <div
+              className="h-full rounded-full border border-dashed border-[var(--gold)]"
+              style={{ width: `${(NAVRH / MAX) * 100}%`, backgroundImage: "repeating-linear-gradient(135deg, rgba(197,155,104,0.35) 0 2px, transparent 2px 6px)" }}
+            />
+          </div>
+          <div className="text-right text-[13px] md:text-[14px] font-semibold text-[var(--gold)] tabular-nums">návrh {kc(NAVRH)}</div>
+          <div className="order-4 md:order-none col-span-2 md:col-start-2 md:col-span-2 -mt-1 text-[11px] text-[var(--cream-35)]">návrh, studio + Ondřej u techniky, surový záznam</div>
         </div>
       </div>
       <p className="m-0 text-[12px] text-[var(--cream-35)] md:hidden">Medián deseti studií je {kc(MEDIAN)}.</p>
@@ -84,6 +91,10 @@ const ZJISTENI: { t: string; b: string }[] = [
   {
     t: "Konkrétní člověk je standard",
     b: "Forendors ukazuje pětičlenný tým s fotkami, PodcastPoint píše „Tady jsem já“. Ondřej se jménem, fotkou a telefonem je nutnost, ne bonus.",
+  },
+  {
+    t: "Ondřej už ceník má",
+    b: "Na markus-zeman.cz nabízí hodinový podcast s pronájmem studia, natočením, střihem ve Full HD a titulkovaným teaserem za 6 990 Kč za epizodu. Stránka studia by měla říkat totéž, jinak bude mít zákazník dvě ceny.",
   },
   {
     t: "Polovina má online rezervaci",

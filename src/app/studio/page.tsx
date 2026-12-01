@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
@@ -8,13 +9,14 @@ import { Konkurence } from "./Konkurence";
 
 /* DRAFT od 1. 12. 2026: promo Šimracího studia v Myslíkově, které Markéta pronajímá i s Ondřejem.
    Zatím nikde neprolinkované, noindex, mimo sitemapu. Hranaté závorky = placeholdery k doplnění.
-   Fakta o studiu z dílů: Seznamovací jeskyňka /06 [46:51]–[48:02], Infojeskyňka 29. 10. 2026 [00:21], díl 256 [04:16]. */
+   Fakta o studiu z dílů: Seznamovací jeskyňka /06 [46:51]–[48:02], Infojeskyňka 29. 10. 2026 [00:21], díl 256 [04:16].
+   Ondřej a jeho ceník: markus-zeman.cz (odkaz z popisu dílu 256 na YouTube), ověřeno 1. 12. 2026. Ceny na stránce jsou NÁVRH. */
 
 const ONDREJ = {
-  jmeno: "Ondřej",
-  prijmeni: "[příjmení]",
-  tel: "", // [doplnit, např. +420 …]
-  email: "", // [doplnit]
+  jmeno: "Ondřej Markus Zeman",
+  tel: "+420 723 478 078",
+  email: "ondrej@markus-zeman.cz",
+  web: "https://www.markus-zeman.cz/",
 };
 const FORENDORS = "https://www.forendors.cz/simrani.cz";
 
@@ -57,6 +59,15 @@ function Ph({ children }: { children: ReactNode }) {
   return (
     <span className="inline-block rounded-[3px] border border-dashed border-[var(--gold)]/60 bg-[var(--gold-06)] px-1.5 text-[var(--gold)] leading-[1.35]">
       [{children}]
+    </span>
+  );
+}
+
+/* Štítek návrhu: cena a texty, které ještě nikdo neschválil */
+function Navrh() {
+  return (
+    <span className="inline-flex items-center rounded-full border border-dashed border-[var(--gold)] px-2.5 py-0.5 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--gold)]">
+      Návrh
     </span>
   );
 }
@@ -115,7 +126,7 @@ const PROC = [
     t: "Ondřej u techniky",
     b: (
       <>
-        Točí a&nbsp;stříhá Šimrání, takže ví, jak má rozhovor vypadat i&nbsp;znít. <Ph>co přesně je v&nbsp;ceně</Ph>
+        Studio sám navrhl a&nbsp;točí v&nbsp;něm Šimrání, takže ví, jak má rozhovor vypadat i&nbsp;znít.
       </>
     ),
   },
@@ -135,16 +146,67 @@ const KROKY = [
   { t: "Odnesete si záznam", b: <>Surová data, nebo hotový díl. <Ph>jak předáváme a&nbsp;do kdy</Ph></> },
 ];
 
+/* NÁVRH cen (1. 12. 2026) z neúplných informací, odůvodnění v bloku „Proč tyhle ceny“ pod ceníkem. */
 const CENIK = [
-  { t: "Natáčení", c: "Kč / hodina", b: "Studio, Ondřej u techniky, surový záznam zvuku i obrazu", hl: false },
-  { t: "Natáčení a střih", c: "Kč / hodina", b: "Hotový díl: střih, zvuk, vaše intro a outro", hl: true },
-  { t: "Pravidelně", c: "Kč / balíček", b: "Pro pořady, které točí každý týden nebo každých 14 dní", hl: false },
+  { t: "Natáčení", cena: "2\u00a0490", c: "Kč / hodina", b: "Studio, Ondřej u techniky, surový záznam zvuku i obrazu", hl: false },
+  { t: "Hotový díl", cena: "6\u00a0990", c: "Kč / epizoda", b: "Natočení hodinového podcastu až pro tři lidi, střih ve Full HD a titulkovaný teaser na sítě", hl: true },
+  { t: "Pravidelně", cena: "5\u00a0990", c: "Kč / díl", b: "Při čtyřech hotových dílech měsíčně", hl: false },
 ];
 
-const PODCASTY = [
-  { nazev: "Šimrání", kdo: "Markéta Fáberová", o: "Otevřené rozhovory o intimitě, vztazích a sexualitě", href: FORENDORS, cta: "Poslouchat na Forendors" },
-  { nazev: null, kdo: null, o: null, href: null, cta: null },
-  { nazev: null, kdo: null, o: null, href: null, cta: null },
+const PROC_CENY: { t: string; b: ReactNode }[] = [
+  {
+    t: "Natáčení za 2 490 Kč",
+    b: (
+      <>
+        Pod mediánem centra (3&nbsp;017&nbsp;Kč), pod Bridge Pod (2&nbsp;500&nbsp;Kč) i&nbsp;Forendors (3&nbsp;134&nbsp;Kč s&nbsp;DPH). Pod medián proto, že
+        studio zatím nemá recenze, online rezervaci ani veřejný seznam techniky. Nad samoobsluhou (350–1&nbsp;200&nbsp;Kč), protože u&nbsp;natáčení je
+        Ondřej a&nbsp;jeho hodina práce stojí 2&nbsp;000&nbsp;Kč.
+      </>
+    ),
+  },
+  {
+    t: "Hotový díl za 6 990 Kč",
+    b: (
+      <>
+        Ondřejova cena z&nbsp;jeho webu, ať všude platí jedna. Za podobné bere Bridge Pod 6&nbsp;000&nbsp;Kč (natáčení, postprodukce, 3&nbsp;reels),
+        Pražský Podcast 8&nbsp;900&nbsp;Kč a&nbsp;Forendors 10&nbsp;878&nbsp;Kč s&nbsp;DPH.
+      </>
+    ),
+  },
+  {
+    t: "Pravidelně za 5 990 Kč",
+    b: (
+      <>
+        Sleva 14&nbsp;% jako u&nbsp;konkurence (Forendors −15&nbsp;% za 4&nbsp;hodiny, Bridge Pod −16&nbsp;% za 10&nbsp;hodin). Pravidelný pořad studio
+        naplní, o&nbsp;což Markétě jde: &bdquo;potřebuju, aby tu někdo byl&ldquo;.
+      </>
+    ),
+  },
+];
+
+type Podcast = { nazev: string | null; kdo: string | null; stav: string | null; o: string | null; href: string | null; cta: string | null; img: string | null; alt: string };
+const PODCASTY: Podcast[] = [
+  {
+    nazev: "Šimrání",
+    kdo: "Markéta Fáberová",
+    stav: "Vychází každý týden",
+    o: "Otevřené rozhovory o intimitě, vztazích a sexualitě. Běží od července 2021.",
+    href: FORENDORS,
+    cta: "Poslouchat na Forendors",
+    img: "/studio/podcasty/simrani-256.jpg",
+    alt: "Ondřej, Zuzana a Markéta ve studiu při natáčení dílu 256",
+  },
+  {
+    nazev: "Hodně Někde",
+    kdo: "Zuzka",
+    stav: "Běží od dubna 2026",
+    o: "Podcast o životě s ADHD. Rozhovory s hosty i kamarádkou Ančí, přes 25 epizod.",
+    href: "https://www.youtube.com/@hodnenekde_podcast",
+    cta: "Sledovat na YouTube",
+    img: "/studio/podcasty/hodne-nekde-e27.jpg",
+    alt: "Dva hosté podcastu Hodně Někde ve studiu, epizoda 27",
+  },
+  { nazev: null, kdo: null, stav: null, o: null, href: null, cta: null, img: null, alt: "" },
 ];
 
 const FAQ: { q: string; a: ReactNode }[] = [
@@ -187,46 +249,49 @@ export default function StudioPage() {
           aria-hidden
         />
 
-        {/* Hero */}
-        <section className="relative max-w-[1280px] mx-auto px-5 md:px-12 pt-8 md:pt-20 pb-16 md:pb-28 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 md:gap-16 items-center">
-          <div className="flex flex-col gap-5 md:gap-6">
-            <div className={kicker}>Podcastové studio · Myslíkova, Praha</div>
-            <h1 className="font-headline font-normal text-[42px] md:text-[76px] leading-[1.0] text-[var(--cream)] m-0" style={WONK}>
-              Natočte podcast tam, kde vzniká Šimrání
-            </h1>
-            <p className="font-headline text-[22px] md:text-[28px] leading-[1.3] m-0" style={WONK}>
-              <span className="text-[var(--cream-60)]">Vy se soustředíte na rozhovor. </span>
-              <span className="font-semibold text-[var(--gold)]">Zbytek pohlídá Ondřej.</span>
-            </p>
-            <p className="m-0 max-w-[520px] text-[16px] md:text-[17px] leading-[1.6] text-[var(--cream-60)]">
-              Studio v&nbsp;centru Prahy pro audio i&nbsp;video, pro jednoho až tři lidi. Ondřej natočí obraz i&nbsp;zvuk a&nbsp;když chcete, díl
-              rovnou sestříhá.
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-2">
-              <a href={MAILTO} className={btnPrimary}>
-                Poptat termín <span aria-hidden>&rarr;</span>
-              </a>
-              <a href="#studio" className={btnSecondary}>
-                Prohlédnout studio
-              </a>
-            </div>
+        {/* Hero: video přes celou šířku (zatím placeholder). Až bude smyčka: <video autoPlay muted loop playsInline poster="…"> přes celou plochu, bez tlačítka Přehrát. */}
+        <section className="relative min-h-[86svh] md:min-h-[92vh] flex items-end overflow-hidden border-b border-[var(--gold-10)]">
+          <div
+            className="absolute inset-0 bg-[var(--wine-bg)]"
+            style={{ backgroundImage: "repeating-linear-gradient(135deg, rgba(197,155,104,0.05) 0 1px, transparent 1px 14px)" }}
+            aria-hidden
+          />
+          <div className="absolute inset-3 md:inset-6 rounded-[4px] border border-dashed border-[var(--gold-25)]" aria-hidden />
+          <div className="absolute right-5 top-[46px] md:right-0 md:left-0 md:top-[22%] flex flex-col items-end gap-2 text-right md:pr-[8%]">
+            <span className={kicker}>Video přes celou šířku</span>
+            <span className="hidden md:block max-w-[360px] text-[14px] leading-[1.5] text-[var(--cream-60)]">
+              Smyčka 15–20 s ze studia bez zvuku: rozsvítí se světla, Ondřej doladí kameru, hosté si sednou k&nbsp;mikrofonům
+            </span>
           </div>
-
-          <div className="relative">
-            <PhMedia
-              typ="Slideshow"
-              popis="6–8 fotek studia: stůl s mikrofony, pohled z kamery, světlo, Ondřej u techniky, Markéta s hostem při natáčení"
-              className="aspect-[4/5] md:aspect-[5/6]"
-            >
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[12px] text-[var(--cream-35)]">
-                <span className="tabular-nums">1 / 6</span>
-                <span className="flex gap-2" aria-hidden>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&larr;</span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&rarr;</span>
-                </span>
+          <div
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(120% 80% at 0% 100%, rgba(26,10,20,0.92) 0%, rgba(26,10,20,0.55) 45%, rgba(26,10,20,0) 75%)" }}
+            aria-hidden
+          />
+          <NaVzduchu className="absolute top-8 left-5 md:top-12 md:left-12 -rotate-[3deg]" />
+          <div className="relative w-full max-w-[1280px] mx-auto px-5 md:px-12 pb-10 md:pb-20">
+            <div className="flex max-w-[760px] flex-col gap-5 md:gap-6">
+              <div className={kicker}>Podcastové studio · Myslíkova, Praha</div>
+              <h1 className="font-headline font-normal text-[42px] md:text-[84px] leading-[1.0] text-[var(--cream)] m-0" style={WONK}>
+                Natočte podcast tam, kde vzniká Šimrání
+              </h1>
+              <p className="font-headline text-[22px] md:text-[28px] leading-[1.3] m-0" style={WONK}>
+                <span className="text-[var(--cream-60)]">Vy se soustředíte na rozhovor. </span>
+                <span className="font-semibold text-[var(--gold)]">Zbytek pohlídá Ondřej.</span>
+              </p>
+              <p className="m-0 max-w-[540px] text-[16px] md:text-[17px] leading-[1.6] text-[var(--cream-60)]">
+                Studio v&nbsp;centru Prahy pro audio i&nbsp;video, pro jednoho až tři lidi. Ondřej natočí obraz i&nbsp;zvuk a&nbsp;když chcete, díl
+                rovnou sestříhá.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-2">
+                <a href={MAILTO} className={btnPrimary}>
+                  Poptat termín <span aria-hidden>&rarr;</span>
+                </a>
+                <a href="#studio" className={`${btnSecondary} bg-[var(--deep)]/40 backdrop-blur-sm`}>
+                  Prohlédnout studio
+                </a>
               </div>
-            </PhMedia>
-            <NaVzduchu className="absolute -top-4 left-4 md:-top-5 md:-left-5 -rotate-[3deg]" />
+            </div>
           </div>
         </section>
 
@@ -245,11 +310,19 @@ export default function StudioPage() {
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-3 gap-3 md:gap-5">
-              <PhMedia typ="Foto" popis="detail mikrofonů na stole" className="aspect-square md:aspect-[4/3]" />
-              <PhMedia typ="Foto" popis="záběr z kamery na dva lidi" className="aspect-square md:aspect-[4/3]" />
-              <PhMedia typ="Foto" popis="zázemí, kde hosté čekají" className="aspect-square md:aspect-[4/3]" />
-            </div>
+            <PhMedia
+              typ="Slideshow"
+              popis="6–8 fotek studia: stůl s mikrofony, pohled z kamery, světlo, Ondřej u techniky, zázemí, Markéta s hostem při natáčení"
+              className="aspect-[4/5] md:aspect-[16/8]"
+            >
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[12px] text-[var(--cream-35)]">
+                <span className="tabular-nums">1 / 6</span>
+                <span className="flex gap-2" aria-hidden>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&larr;</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--gold-25)]">&rarr;</span>
+                </span>
+              </div>
+            </PhMedia>
           </section>
         </AnimatedSection>
 
@@ -311,10 +384,10 @@ export default function StudioPage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="font-headline font-normal text-[22px] md:text-[26px] text-[var(--cream)] m-0" style={WONK}>{c.t}</h3>
-                    {c.hl && <span className="rounded-full bg-[var(--gold)] px-3 py-1 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--deep)]">Nejčastější</span>}
+                    <Navrh />
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-headline text-[34px] md:text-[40px] leading-none text-[var(--cream)]" style={WONK}><Ph>cena</Ph></span>
+                    <span className="font-headline text-[40px] md:text-[48px] leading-none text-[var(--cream)] tabular-nums" style={WONK}>{c.cena}</span>
                     <span className="text-[13px] text-[var(--cream-60)]">{c.c}</span>
                   </div>
                   <p className="m-0 text-[15px] leading-[1.6] text-[var(--cream-60)]">{c.b}</p>
@@ -325,8 +398,34 @@ export default function StudioPage() {
               ))}
             </div>
             <p className="m-0 text-[13px] text-[var(--cream-35)]">
-              <Ph>Ceny konečné, nebo bez DPH</Ph> · <Ph>kolik minut na přípravu je v&nbsp;hodině</Ph>
+              Konečné ceny <Ph>plátce DPH? ověřit</Ph> · <Ph>kolik minut na přípravu je v&nbsp;hodině</Ph>
             </p>
+
+            {/* NÁVRH: odůvodnění cen pro Markétu a Ondřeje, před spuštěním smazat */}
+            <div className="rounded-[4px] border border-dashed border-[var(--gold-25)] p-5 md:p-8 flex flex-col gap-6">
+              <div className="flex flex-col gap-3 max-w-[760px]">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Navrh />
+                  <span className={kicker}>Interní, před spuštěním smazat</span>
+                </div>
+                <h3 className="font-headline font-normal text-[24px] md:text-[32px] leading-[1.15] text-[var(--cream)] m-0" style={WONK}>
+                  Proč tyhle ceny
+                </h3>
+                <p className="m-0 text-[14px] md:text-[15px] leading-[1.6] text-[var(--cream-60)]">
+                  Návrh z&nbsp;prvních, neúplných informací. Neznáme nájem, techniku, velikost studia ani to, kolik času Ondřej na natáčení
+                  skutečně stráví, takže čísla nemusí sedět. Jsou to první odhady, od kterých se dá odpíchnout. Srovnání s&nbsp;konkurencí je
+                  dole na stránce.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+                {PROC_CENY.map((x) => (
+                  <div key={x.t} className="flex flex-col gap-2 border-t border-[var(--gold-10)] pt-4">
+                    <h4 className="font-headline font-normal text-[19px] md:text-[21px] leading-[1.25] text-[var(--cream)] m-0" style={WONK}>{x.t}</h4>
+                    <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">{x.b}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </section>
         </AnimatedSection>
 
@@ -338,18 +437,20 @@ export default function StudioPage() {
               <div className="flex flex-col gap-3">
                 <div className={kicker}>Kdo se o studio stará</div>
                 <h2 className={h2} style={WONK}>
-                  {ONDREJ.jmeno} <Ph>{ONDREJ.prijmeni.replace(/[[\]]/g, "")}</Ph>
+                  {ONDREJ.jmeno}
                 </h2>
-                <p className="m-0 text-[16px] md:text-[17px] text-[var(--cream-60)]">Kameraman a&nbsp;střihač podcastu Šimrání</p>
+                <p className="m-0 text-[16px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
+                  Zvukař, kameraman a&nbsp;střihač. Studio navrhl a&nbsp;od roku 2020 má za sebou přes 2&nbsp;000 epizod.
+                </p>
               </div>
               <Citace
-                text="fantastický trpělivý zvukař"
-                kdo="Markéta Fáberová o Ondřejovi, Šimrání 208"
-                odkaz="https://youtu.be/b0_NdthmGEA?t=36"
-                kotva="[00:36]"
+                text="můj zlatý zvukař se svatozáří a trpělivostí"
+                kdo="Markéta Fáberová o Ondřejovi"
+                odkaz="https://www.forendors.cz/p/887677683935354464"
+                kotva="popis dílu 208"
               />
               <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">
-                <Ph>2–3 věty o Ondřejovi: kolik dílů natočil, co umí navíc (střih, reels, livestream)</Ph>
+                Kromě Šimrání pracoval třeba na podcastech Insider, Elektromentor nebo &bdquo;Pravda neexistuje?&ldquo;
               </p>
               <div className="flex flex-col gap-2 text-[15px]">
                 <div className="flex items-center gap-3">
@@ -359,6 +460,10 @@ export default function StudioPage() {
                 <div className="flex items-center gap-3">
                   <span className="w-20 text-[12px] tracking-[2px] uppercase text-[var(--cream-35)]">E-mail</span>
                   {ONDREJ.email ? <a href={MAILTO} className="text-[var(--cream)] hover:text-[var(--gold)]">{ONDREJ.email}</a> : <Ph>e-mail</Ph>}
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="w-20 text-[12px] tracking-[2px] uppercase text-[var(--cream-35)]">Web</span>
+                  <a href={ONDREJ.web} target="_blank" rel="noopener noreferrer" className="text-[var(--cream)] hover:text-[var(--gold)]">markus-zeman.cz</a>
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -380,10 +485,28 @@ export default function StudioPage() {
             <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 snap-x snap-mandatory">
               {PODCASTY.map((p, i) => (
                 <div key={i} className={`${karta} shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start overflow-hidden flex flex-col`}>
-                  <PhMedia typ="Náhled" popis={p.nazev ? "náhled videa dílu natočeného ve studiu" : "náhled dílu"} className="aspect-video rounded-none border-0 border-b" />
+                  {p.img ? (
+                    <a href={p.href ?? undefined} target="_blank" rel="noopener noreferrer" className="group relative block aspect-video overflow-hidden bg-[var(--deep)]">
+                      <Image
+                        src={p.img}
+                        alt={p.alt}
+                        width={1280}
+                        height={720}
+                        sizes="(min-width: 768px) 400px, 82vw"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </a>
+                  ) : (
+                    <PhMedia typ="Náhled" popis="náhled dílu natočeného ve studiu" className="aspect-video rounded-none border-0 border-b" />
+                  )}
                   <div className="p-5 md:p-6 flex flex-col gap-2 flex-1">
+                    {p.stav && (
+                      <span className="self-start rounded-full border border-[var(--gold-25)] px-3 py-1 text-[10px] font-semibold tracking-[2px] uppercase text-[var(--gold)]">
+                        {p.stav}
+                      </span>
+                    )}
                     <h3 className="font-headline font-normal text-[24px] text-[var(--cream)] m-0" style={WONK}>{p.nazev ?? <Ph>název podcastu</Ph>}</h3>
-                    <span className="text-[13px] text-[var(--cream-60)]">{p.kdo ?? <Ph>kdo ho točí</Ph>}</span>
+                    <span className="text-[13px] text-[var(--cream-60)]">{p.kdo ?? <Ph>kdo ho točí, např. Insider nebo Pravda neexistuje?, ověřit, jestli vznikly tady</Ph>}</span>
                     <p className="m-0 text-[14px] leading-[1.55] text-[var(--cream-60)]">{p.o ?? <Ph>o čem je, jednou větou</Ph>}</p>
                     {p.href ? (
                       <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-auto pt-3 text-[14px] font-semibold text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
