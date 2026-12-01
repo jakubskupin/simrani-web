@@ -48,6 +48,7 @@ const MISTA: [string, RegExp][] = (
     ["festival-transformace", "Festival\\p{L}* [Tt]ransformac\\p{L}*"],
     ["alterno", "Altern(?:o|a|u|em|ě)(?!\\p{L})"],
     ["prague-fetish-weekend", "(?:Prague )?Fetish Weekend\\p{L}*|PFW(?!\\p{L})"],
+    ["rope-spirit", "Rope ?[Ss]pirit\\p{L}*"],
     ["tartaros", "Tartaros\\p{L}*"],
     ["pisklata", "Písklat\\p{L}*"],
     ["subspace", "Subspace(?: studi\\p{L}*)?(?!\\p{L})"],
