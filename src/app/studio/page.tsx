@@ -277,13 +277,13 @@ const PODCASTY: Podcast[] = [
   },
   {
     nazev: "Hodně Někde",
-    kdo: "Zuzka",
+    kdo: "Zuzana Dobšíčková",
     stav: "Běží od dubna 2026",
     o: "Podcast o životě s ADHD. Rozhovory s hosty i kamarádkou Ančí, přes 25 epizod.",
     href: "https://www.youtube.com/@hodnenekde_podcast",
     cta: "Sledovat na YouTube",
     img: "/studio/podcasty/hodne-nekde-studio.jpg",
-    alt: "Zuzka, moderátorka podcastu Hodně Někde, ve studiu v Myslíkově",
+    alt: "Zuzana Dobšíčková, autorka podcastu Hodně Někde, ve studiu v Myslíkově",
     logo: "/studio/podcasty/hodne-nekde-logo.png",
   },
 ];
