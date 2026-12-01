@@ -158,6 +158,20 @@ const FOTKY = [
   { src: "/studio/foto/studio-stul-dva.jpg", alt: "Rozhovor ve dvou u stolu v modrém světle", pos: "50% 50%" },
 ];
 
+const NASTAVENI = [
+  { t: "Sólo do kamery", b: "Frontální záběr, kamera i světlo jen na vás. Takhle točí Markéta své Jeskyňky.", img: "/studio/nastaveni/solo.jpg", alt: "Markéta sama u stolu, frontální záběr v růžovém světle" },
+  { t: "Ve dvou u stolu", b: "Klasický rozhovor tváří v tvář, každý má svůj mikrofon.", img: "/studio/nastaveni/dva-stul.jpg", alt: "Dvě ženy u stolu s mikrofony v modrém světle" },
+  { t: "V křeslech", b: "Volnější sezení bez stolu, když má rozhovor plynout.", img: "/studio/nastaveni/kresla.jpg", alt: "Markéta a host v křeslech v modrém světle" },
+  { t: "Tři u stolu", b: "Moderátor a dva hosté, jak to znáte ze Šimrání.", img: "/studio/nastaveni/tri-stul.jpg", alt: "Tři lidé u stolu s mikrofony v červeném světle" },
+];
+const NALADA = [
+  { t: "Červená", img: "/studio/nalada/cervena.jpg" },
+  { t: "Modrá", img: "/studio/nalada/modra.jpg" },
+  { t: "Růžová", img: "/studio/nalada/ruzova.jpg" },
+  { t: "Oranžová", img: "/studio/nalada/oranzova.jpg" },
+  { t: "Fialová", img: "/studio/nalada/fialova.jpg" },
+];
+
 const PROC = [
   {
     t: "Klid uprostřed Prahy",
@@ -192,10 +206,29 @@ const KROKY = [
 ];
 
 /* NÁVRH cen (1. 12. 2026) z neúplných informací, odůvodnění v bloku „Proč tyhle ceny“ pod ceníkem. */
-const CENIK = [
-  { t: "Natáčení", cena: "2\u00a0490", c: "Kč / hodina", b: "Studio, Ondřej u techniky, surový záznam zvuku i obrazu", hl: false },
-  { t: "Hotový díl", cena: "6\u00a0990", c: "Kč / epizoda", b: "Natočení hodinového podcastu až pro tři lidi, střih ve Full HD a titulkovaný teaser na sítě", hl: true },
-  { t: "Pravidelně", cena: "5\u00a0990", c: "Kč / díl", b: "Při čtyřech hotových dílech měsíčně", hl: false },
+const CENIK: { t: string; cena: string; c: string; pod?: string; body: string[]; hl: boolean }[] = [
+  {
+    t: "Natáčení",
+    cena: "2\u00a0490",
+    c: "Kč / hodina",
+    body: ["hodina natáčení ve studiu", "Ondřej u techniky", "až tři lidé u mikrofonů", "zvuk i obraz", "surový záznam k předání"],
+    hl: false,
+  },
+  {
+    t: "Hotový díl",
+    cena: "6\u00a0990",
+    c: "Kč / epizoda",
+    body: ["konzultace předem", "natočení hodinového podcastu až pro tři lidi", "střih a doručení ve Full HD", "titulkovaný teaser na sítě"],
+    hl: true,
+  },
+  {
+    t: "Pravidelně",
+    cena: "23\u00a0960",
+    c: "Kč / 4 díly",
+    pod: "tedy 5\u00a0990 Kč za díl, ušetříte 4\u00a0000 Kč",
+    body: ["4 hotové díly měsíčně", "všechno jako u hotového dílu"],
+    hl: false,
+  },
 ];
 
 const PROC_CENY: { t: string; b: ReactNode }[] = [
@@ -219,7 +252,7 @@ const PROC_CENY: { t: string; b: ReactNode }[] = [
     ),
   },
   {
-    t: "Pravidelně za 5 990 Kč",
+    t: "Pravidelně za 23 960 Kč (5 990 Kč za díl)",
     b: (
       <>
         Sleva 14&nbsp;% jako u&nbsp;konkurence (Forendors −15&nbsp;% za 4&nbsp;hodiny, Bridge Pod −16&nbsp;% za 10&nbsp;hodin). Pravidelný pořad studio
@@ -358,6 +391,51 @@ export default function StudioPage() {
           </section>
         </AnimatedSection>
 
+        {/* Nastavení studia a barevná nálada (snímky z dílů natočených ve studiu) */}
+        <AnimatedSection>
+          <section className="relative max-w-[1280px] mx-auto px-5 md:px-12 pb-20 md:pb-28 flex flex-col gap-8 md:gap-10">
+            <div className="flex flex-col gap-3 max-w-[760px]">
+              <div className={kicker}>Nastavení</div>
+              <h2 className={h2} style={WONK}>Studio se přizpůsobí vašemu pořadu</h2>
+              <p className="font-headline text-[20px] md:text-[24px] leading-[1.35] m-0" style={WONK}>
+                <span className="text-[var(--cream-60)]">Jiný formát, jiné nastavení. </span>
+                <span className="font-semibold text-[var(--gold)]">Pořád stejné studio.</span>
+              </p>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+              {NASTAVENI.map((n) => (
+                <figure key={n.t} className="m-0 flex flex-col gap-3">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--wine-bg)]">
+                    <Image src={n.img} alt={n.alt} fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover transition-transform duration-500 hover:scale-[1.03]" />
+                  </div>
+                  <figcaption className="flex flex-col gap-1">
+                    <span className="font-headline text-[19px] md:text-[22px] leading-[1.2] text-[var(--cream)]" style={WONK}>{n.t}</span>
+                    <span className="text-[13px] md:text-[14px] leading-[1.5] text-[var(--cream-60)]">{n.b}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="flex flex-col gap-4 border-t border-[var(--gold-10)] pt-8">
+              <div className="flex flex-col gap-2 max-w-[640px]">
+                <h3 className="font-headline font-normal text-[24px] md:text-[30px] leading-[1.15] text-[var(--cream)] m-0" style={WONK}>Barevná nálada</h3>
+                <p className="m-0 text-[15px] leading-[1.6] text-[var(--cream-60)]">
+                  Světelné lišty za vámi svítí červeně, modře, růžově, oranžově i&nbsp;fialově. Barvu sladíme s&nbsp;tónem vašeho pořadu.
+                </p>
+              </div>
+              <div className="flex gap-3 overflow-x-auto scrollbar-hide -mx-5 px-5 md:mx-0 md:px-0 md:grid md:grid-cols-5">
+                {NALADA.map((n) => (
+                  <figure key={n.t} className="m-0 shrink-0 w-[46%] sm:w-[30%] md:w-auto flex flex-col gap-2">
+                    <div className="relative aspect-video overflow-hidden rounded-[4px] bg-[var(--wine-bg)]">
+                      <Image src={n.img} alt={`Studio v ${n.t.toLowerCase()} světle`} fill sizes="(min-width: 768px) 230px, 46vw" className="object-cover" />
+                    </div>
+                    <figcaption className="text-[12px] tracking-[2px] uppercase text-[var(--cream-60)]">{n.t}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
         {/* Proč tady */}
         <AnimatedSection>
           <section className="relative max-w-[1280px] mx-auto px-5 md:px-12 pb-20 md:pb-28 grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 md:gap-20">
@@ -418,11 +496,23 @@ export default function StudioPage() {
                     <h3 className="font-headline font-normal text-[22px] md:text-[26px] text-[var(--cream)] m-0" style={WONK}>{c.t}</h3>
                     <Navrh />
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-headline text-[40px] md:text-[48px] leading-none text-[var(--cream)] tabular-nums" style={WONK}>{c.cena}</span>
-                    <span className="text-[13px] text-[var(--cream-60)]">{c.c}</span>
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-headline text-[40px] md:text-[48px] leading-none text-[var(--cream)] tabular-nums" style={WONK}>{c.cena}</span>
+                      <span className="text-[13px] text-[var(--cream-60)]">{c.c}</span>
+                    </div>
+                    {c.pod && <span className="text-[13px] text-[var(--gold)]">{c.pod}</span>}
                   </div>
-                  <p className="m-0 text-[15px] leading-[1.6] text-[var(--cream-60)]">{c.b}</p>
+                  <ul className="m-0 p-0 list-none flex flex-col gap-2 border-t border-[var(--gold-10)] pt-4">
+                    {c.body.map((b) => (
+                      <li key={b} className="grid grid-cols-[16px_minmax(0,1fr)] gap-2 text-[15px] leading-[1.45] text-[var(--cream-60)]">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="mt-[3px] h-4 w-4 text-[var(--gold)]" aria-hidden>
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
                   <a href={MAILTO} className="mt-auto pt-2 text-[14px] font-semibold text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
                     Poptat termín &rarr;
                   </a>
