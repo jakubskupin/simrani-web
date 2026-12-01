@@ -76,12 +76,6 @@ const POSLECH = [
   { label: "Apple Podcasts", href: "https://podcasts.apple.com/cz/podcast/%C5%A1imr%C3%A1n%C3%AD/id1579002710" },
 ];
 
-const NA_WEBU = [
-  { label: "Abeceda intimity", href: "/intimita" },
-  { label: "Hosté", href: "/host" },
-  { label: "Kalendář akcí", href: "/akce" },
-];
-
 export default function IgPage() {
   return (
     <>
@@ -219,14 +213,6 @@ export default function IgPage() {
                 </div>
               </div>
             </div>
-            <p className="m-0 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[15px] text-[var(--cream-60)]">
-              <span>Tady na webu dál přibývají díly, pojmy a&nbsp;akce:</span>
-              {NA_WEBU.map((p) => (
-                <Link key={p.href} href={p.href} className={odkaz}>
-                  {p.label} &rarr;
-                </Link>
-              ))}
-            </p>
           </section>
         </AnimatedSection>
 
