@@ -29,6 +29,9 @@ export const metadata: Metadata = {
 const WONK = { fontVariationSettings: "'WONK' 1, 'SOFT' 50, 'opsz' 144" };
 const kicker = "text-[10px] md:text-[11px] tracking-[3px] uppercase text-[var(--gold)]";
 const odkaz = "text-[14px] font-medium text-[var(--gold)] hover:text-[var(--cream)] transition-colors";
+// Odkaz uvnitř Markétina dopisu: text zůstává čitelný, odkaz prozradí zlaté podtržení.
+const odkazVTextu =
+  "text-[var(--cream)] underline decoration-[var(--gold)] decoration-1 underline-offset-[5px] hover:text-[var(--gold)] transition-colors";
 const karta = "bg-[var(--wine-bg)] rounded-[4px] border border-[var(--gold-10)]";
 
 function Zamek({ className = "" }: { className?: string }) {
@@ -145,8 +148,15 @@ export default function IgPage() {
               </p>
               <p className="m-0">K&nbsp;zablokování došlo, aniž bych porušila jakékoli pravidlo.</p>
               <p className="m-0">
-                Můj edukační obsah o&nbsp;vztazích, intimitě a&nbsp;sexuální výchově vzniká už přes pět let ve spolupráci s&nbsp;odborníky,
-                terapeuty a&nbsp;právníky.
+                Můj edukační obsah o&nbsp;
+                <Link href="/intimita" className={odkazVTextu}>
+                  vztazích, intimitě a&nbsp;sexuální výchově
+                </Link>{" "}
+                vzniká už přes pět let ve spolupráci s&nbsp;
+                <Link href="/host" className={odkazVTextu}>
+                  odborníky, terapeuty a&nbsp;právníky
+                </Link>
+                .
               </p>
               <p className="m-0">
                 <span className="font-semibold text-[var(--gold)]">Co právě děláme: </span>
