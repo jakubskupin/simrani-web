@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-30T14:57",
+ "aktualizovano": "2026-12-01T22:29",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 63
+   "pocet": 64
   },
   {
    "id": "akd",
@@ -39,7 +39,7 @@
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
    "stav": "ok",
-   "pocet": 29
+   "pocet": 28
   },
   {
    "id": "bdsmklub",
@@ -517,21 +517,6 @@
    ]
   },
   {
-   "id": "subspace:88513",
-   "zdroj": "subspace",
-   "nazev": "Série workshopů Základy kinbaku I",
-   "od": "2026-11-23T18:00",
-   "do": "2026-11-23T19:50",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-23-zaklady-kinbaku/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "pozn": "série, 8 setkání"
-  },
-  {
    "id": "subspace:309-40",
    "zdroj": "subspace",
    "nazev": "Pondělní Rope jam",
@@ -572,21 +557,6 @@
    "temata": [
     "shibari"
    ]
-  },
-  {
-   "id": "subspace:87452",
-   "zdroj": "subspace",
-   "nazev": "Série workshopů Základy kinbaku II",
-   "od": "2026-11-25T18:00",
-   "do": "2026-11-25T19:50",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-25-zaklady-kinbaku/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "pozn": "série, 8 setkání"
   },
   {
    "id": "subspace:29588-613",
@@ -806,6 +776,21 @@
     "shibari"
    ],
    "obsazeno": true
+  },
+  {
+   "id": "subspace:87452",
+   "zdroj": "subspace",
+   "nazev": "Série workshopů Základy kinbaku II",
+   "od": "2026-12-02T18:00",
+   "do": "2026-12-02T19:50",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2026-11-25-zaklady-kinbaku/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "pozn": "série, 7 setkání"
   },
   {
    "id": "subspace:29588-617",
@@ -1083,6 +1068,21 @@
     "terapie"
    ],
    "pozn": "webinář pro veřejnost"
+  },
+  {
+   "id": "subspace:88513",
+   "zdroj": "subspace",
+   "nazev": "Série workshopů Základy kinbaku I",
+   "od": "2026-12-07T18:00",
+   "do": "2026-12-07T19:50",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2026-11-23-zaklady-kinbaku/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "pozn": "série, 6 setkání"
   },
   {
    "id": "dianavera:4135",
@@ -1532,7 +1532,6 @@
    "id": "subspace:88367-1779",
    "zdroj": "subspace",
    "nazev": "Nicolas ryu mini-ws & studijní skupina: Nezávislé provazy",
-   "podtitul": "Nezávislé provazy",
    "od": "2026-12-17T20:00",
    "do": "2026-12-17T22:30",
    "misto": "Subspace studio",
@@ -1561,7 +1560,6 @@
    "id": "subspace:88119-1750",
    "zdroj": "subspace",
    "nazev": "Série přednášek Konsent a jeho překročení",
-   "podtitul": "Přednáška 3: Když to dobíhá aneb co se děje dál",
    "od": "2026-12-18T19:00",
    "do": "2026-12-18T22:00",
    "misto": "Subspace studio",
@@ -1895,8 +1893,7 @@
    "temata": [
     "bdsm",
     "dominance"
-   ],
-   "obsazeno": true
+   ]
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-01-04",
@@ -2913,6 +2910,20 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-27-workshop-seznameni-provazy/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-03-01",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Jam - (Choze)",
+   "od": "2027-03-01T20:00",
+   "do": "2027-03-01T23:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
    "temata": [
     "shibari"
    ]
