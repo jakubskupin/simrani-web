@@ -124,6 +124,12 @@ const FAKTA: { l: string; v: ReactNode }[] = [
   { l: "Světlo", v: <Ph>typ světel</Ph> },
 ];
 
+const FOTKY = [
+  { src: "/studio/foto/studio-mikrofony.jpg", alt: "Mikrofony RØDE na ramenech a modrá světla ve studiu", pos: "40% 50%" },
+  { src: "/studio/foto/studio-stul-tri.jpg", alt: "Stůl pro tři při natáčení Šimrání v červeném světle", pos: "50% 50%" },
+  { src: "/studio/foto/studio-stul-dva.jpg", alt: "Rozhovor ve dvou u stolu v modrém světle", pos: "50% 50%" },
+];
+
 const PROC = [
   {
     t: "Klid uprostřed Prahy",
@@ -322,10 +328,13 @@ export default function StudioPage() {
                 </div>
               ))}
             </div>
+            {/* Dočasně snímky z videí natočených ve studiu (Hodně Někde E26, Šimrání 256), nahradit fotkami */}
             <div className="grid grid-cols-3 gap-3 md:gap-5">
-              <PhMedia typ="Foto" popis="detail mikrofonů na stole" className="aspect-square md:aspect-[4/3]" />
-              <PhMedia typ="Foto" popis="záběr z kamery na dva lidi" className="aspect-square md:aspect-[4/3]" />
-              <PhMedia typ="Foto" popis="zázemí, kde hosté čekají" className="aspect-square md:aspect-[4/3]" />
+              {FOTKY.map((f) => (
+                <div key={f.src} className="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--wine-bg)]">
+                  <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 400px, 33vw" className="object-cover" style={{ objectPosition: f.pos }} />
+                </div>
+              ))}
             </div>
           </section>
         </AnimatedSection>
