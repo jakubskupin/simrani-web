@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-01T22:29",
+ "aktualizovano": "2026-12-03T03:37",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 64
+   "pocet": 61
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 68
+   "pocet": 69
   },
   {
    "id": "dianavera",
@@ -54,7 +54,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 10
+   "pocet": 9
   },
   {
    "id": "hellevents",
@@ -87,7 +87,7 @@
    "misto": "pisklata",
    "stav": "pozastaveno",
    "chyba": "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem",
-   "pocet": 2
+   "pocet": 1
   }
  ],
  "akce": [
@@ -805,21 +805,6 @@
    "temata": [
     "shibari"
    ]
-  },
-  {
-   "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-02/",
-   "zdroj": "tartaros",
-   "nazev": "Wednesday munch in Tartaros",
-   "od": "2026-12-02T20:00",
-   "do": "2026-12-03T00:00",
-   "misto": "Tartaros Club",
-   "mesto": "Praha",
-   "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-02/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ],
-   "cena": "100 Kč"
   },
   {
    "id": "bdsmklub:2459",
@@ -2017,8 +2002,8 @@
    "id": "dianavera:3599",
    "zdroj": "dianavera",
    "nazev": "Vidět a být viděn v provazech",
-   "od": "2027-01-10T11:00",
-   "do": "2027-01-10T19:00",
+   "od": "2027-01-10T10:00",
+   "do": "2027-01-10T18:00",
    "mesto": "Praha",
    "url": "https://dianavera.com/event/videt-a-byt-viden/",
    "typ": "workshop",
@@ -2884,6 +2869,21 @@
    "temata": [
     "shibari"
    ]
+  },
+  {
+   "id": "akd:4-roky-akd",
+   "zdroj": "akd",
+   "nazev": "4 roky AKD",
+   "od": "2027-02-27T15:00",
+   "do": "2027-02-27T24:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/4-roky-akd",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "300 Kč"
   },
   {
    "id": "spiritualkink:2027-02-27-Play & Pleasure Night",
