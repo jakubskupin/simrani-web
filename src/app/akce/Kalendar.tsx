@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Akce, DNY, DRUH, akci, datumKratce as datum, denTydne, dnesPraha, hodina, kdy, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
+import { Jmeli, KORAL, KalendarPlus, Spendlik, ZARE, odpocet } from "@/components/pripichnuto";
 
 /* Kalendář akcí: měsíc s vyznačeným běžícím týdnem, listování po měsících, pod ním seznam.
    Jediný filtr jsou témata, tedy pojmy Abecedy intimity (#shibari sejde Subspace, Alive i Dianu Veru).
@@ -46,6 +47,12 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
     if (t && temata.some((x) => x.slug === t)) setTema(t);
     const k = q.get("kdo");
     if (k && poradatele.some((x) => x.id === k)) setKdo(k);
+    /* ?den=2026-12-16: odkaz na jeden den (připíchnutá akce z homepage) otevře jeho měsíc a vybere ho */
+    const dd = q.get("den");
+    if (dd && /^\d{4}-\d{2}-\d{2}$/.test(dd) && dd.slice(0, 7) >= meze[0] && dd.slice(0, 7) <= meze[1]) {
+      setMesic(dd.slice(0, 7));
+      setDen(dd);
+    }
     nacteno.current = true;
   }, [meze, temata, poradatele]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -57,10 +64,12 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
     nastav("mesic", mesic === dnes.slice(0, 7) ? null : mesic);
     nastav("tema", tema);
     nastav("kdo", kdo);
+    nastav("den", den);
     window.history.replaceState(null, "", u.pathname + u.search);
-  }, [mesic, tema, kdo, dnes]);
+  }, [mesic, tema, kdo, den, dnes]);
 
-  const vyber = useMemo(() => akce.filter((a) => (!tema || a.temata?.includes(tema)) && (!kdo || a.zdroj === kdo)), [akce, tema, kdo]);
+  /* Připíchnutá akce Šimrání zůstává v každém filtru témat (ne u akcí jednoho pořadatele). */
+  const vyber = useMemo(() => akce.filter((a) => (a.pripichnuto && !kdo) || ((!tema || a.temata?.includes(tema)) && (!kdo || a.zdroj === kdo))), [akce, tema, kdo]);
 
   /* den → akce, které v něm běží (vícedenní akce jsou v každém svém dni) */
   const podleDne = useMemo(() => {
@@ -177,6 +186,9 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
                   const jeDnes = d === dnes;
                   const minule = d < dnes;
                   const a = podleDne.get(d) ?? [];
+                  const pin = a.find((x) => x.pripichnuto);
+                  const ostatni = pin ? a.filter((x) => x !== pin) : a;
+                  const videt = pin ? 2 : 3;
                   const on = den === d;
                   return (
                     <button
@@ -186,19 +198,24 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
                       aria-pressed={on}
                       aria-label={`${DNY_CELE[denTydne(d)]} ${datum(d)}, ${a.length} ${akci(a.length)}${jeDnes ? ", dnes" : ""}`}
                       className={`group relative flex flex-col items-center md:items-stretch gap-1 min-h-[62px] md:min-h-[116px] px-1 md:px-2 pt-3 pb-1.5 md:pb-2 text-left border-l first:border-l-0 border-[var(--gold-06)] transition-colors ${
-                        on ? "bg-[var(--gold-10)] shadow-[inset_0_0_0_1px_var(--gold)]" : "hover:bg-[var(--gold-06)]"
+                        on
+                          ? "bg-[var(--gold-10)] shadow-[inset_0_0_0_1px_var(--gold)]"
+                          : pin
+                            ? "bg-[rgba(216,53,42,0.14)] shadow-[inset_0_0_0_1px_rgba(216,53,42,0.7)] hover:bg-[rgba(216,53,42,0.22)]"
+                            : "hover:bg-[var(--gold-06)]"
                       } ${minule ? (mimo ? "opacity-30" : "opacity-55") : ""}`}
                     >
                       <span className="relative inline-flex self-center md:self-start">
-                        {/* Dnešek nosí háček jako Š */}
-                        {jeDnes && (
+                        {/* Dnešek nosí háček jako Š, den připíchnuté akce háček z jmelí */}
+                        {pin && <Jmeli className="absolute -top-[12px] left-1/2 -translate-x-1/2 w-[20px]" />}
+                        {!pin && jeDnes && (
                           <span aria-hidden className="absolute -top-[7px] left-1/2 -translate-x-1/2 font-headline text-[17px] leading-none text-[#E8B4D8]">
                             ˇ
                           </span>
                         )}
                         <span
                           className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-[13px] tabular-nums ${
-                            jeDnes ? "bg-[var(--gold)] text-[var(--deep)] font-medium" : mimo ? "text-[var(--cream-35)]" : "text-[var(--cream)]"
+                            pin ? "bg-[#D8352A] text-[var(--cream)] font-medium" : jeDnes ? "bg-[var(--gold)] text-[var(--deep)] font-medium" : mimo ? "text-[var(--cream-35)]" : "text-[var(--cream)]"
                           }`}
                         >
                           {+d.slice(8, 10)}
@@ -207,20 +224,29 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
                       </span>
                       {/* telefon: tečky */}
                       <span className="md:hidden flex items-center gap-[3px] h-[6px]">
-                        {a.slice(0, 3).map((x) => (
+                        {ostatni.slice(0, 3).map((x) => (
                           <span key={x.id} className="w-[5px] h-[5px] rounded-full bg-[var(--gold)]" />
                         ))}
-                        {a.length > 3 && <span className="text-[9px] leading-none text-[var(--cream-35)]">+</span>}
+                        {ostatni.length > 3 && <span className="text-[9px] leading-none text-[var(--cream-35)]">+</span>}
                       </span>
                       {/* počítač: první tři akce */}
                       <span className="hidden md:flex flex-col gap-[3px] min-w-0">
-                        {a.slice(0, 3).map((x) => (
+                        {pin && (
+                          <span className="flex flex-col gap-px pb-0.5 min-w-0">
+                            <span className="font-headline text-[13px] leading-[1.15] text-[var(--cream)]">{pin.nazev}</span>
+                            <span className="inline-flex items-center gap-1 text-[10px]" style={{ color: KORAL }}>
+                              <Spendlik className="w-[9px] h-[9px]" />
+                              {pin.cely ? "čas doplníme" : hodina(pin.od)}
+                            </span>
+                          </span>
+                        )}
+                        {ostatni.slice(0, videt).map((x) => (
                           <span key={x.id} className={`block truncate text-[11px] leading-[1.35] ${x.obsazeno ? "text-[var(--cream-35)]" : "text-[var(--cream-60)]"} group-hover:text-[var(--cream)]`}>
                             {!x.cely && prvniDen(x) === d && <span className="tabular-nums text-[var(--gold)]">{hodina(x.od)} </span>}
                             {x.nazev}
                           </span>
                         ))}
-                        {a.length > 3 && <span className="text-[11px] text-[var(--cream-35)]">a {a.length - 3} další</span>}
+                        {ostatni.length > videt && <span className="text-[11px] text-[var(--cream-35)]">a {ostatni.length - videt} další</span>}
                       </span>
                     </button>
                   );
@@ -255,6 +281,7 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
           {dnySeznamu.map((d, i) => {
             const novyTyden = i === 0 || pondeli(d) !== pondeli(dnySeznamu[i - 1]);
             const t = pondeli(d);
+            const maPin = skupiny.get(d)!.some((a) => a.pripichnuto);
             const nadpisTydne = t === tentoTyden ? "Tento týden" : t === posun(tentoTyden, 7) ? "Příští týden" : `Týden ${datum(t)}–${datum(posun(t, 6))}`;
             return (
               <li key={d} className="flex flex-col">
@@ -266,11 +293,15 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
                 )}
                 <div className={`grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)] gap-x-6 gap-y-2 py-4 border-b border-[var(--gold-06)] ${d < dnes ? "opacity-60" : ""}`}>
                   <div className="flex md:flex-col items-baseline md:items-start gap-x-2">
-                    <span className="font-headline text-[22px] leading-none text-[var(--cream)] tabular-nums">{datum(d)}</span>
-                    <span className={`text-[12px] tracking-[1px] ${d === dnes ? "text-[#E8B4D8]" : "text-[var(--cream-35)]"}`}>{d === dnes ? "dnes" : DNY_CELE[denTydne(d)]}</span>
+                    <span className="relative font-headline text-[22px] leading-none text-[var(--cream)] tabular-nums">
+                      {maPin && <Jmeli className="absolute -top-[19px] left-[12px] w-[26px]" />}
+                      {datum(d)}
+                    </span>
+                    <span className={`text-[12px] tracking-[1px] ${d === dnes ? "text-[#E8B4D8]" : maPin ? "text-[#F0A496]" : "text-[var(--cream-35)]"}`}>{d === dnes ? "dnes" : DNY_CELE[denTydne(d)]}</span>
                   </div>
                   <ul className="flex flex-col gap-4 list-none p-0 m-0">
                     {skupiny.get(d)!.map((a) => {
+                      if (a.pripichnuto) return <PripichnutaPolozka key={a.id} a={a} dnes={dnes} />;
                       const p = poradatele.find((x) => x.id === a.zdroj);
                       const bezi = prvniDen(a) < d;
                       return (
@@ -340,5 +371,46 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
         )}
       </section>
     </div>
+  );
+}
+
+/* Připíchnutá akce Šimrání v seznamu: první v daném dni, s červeným podsvícením a Přidat do kalendáře. */
+function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
+  const cas = a.cely ? "čas doplníme" : kdy(a);
+  const zbyva = odpocet(prvniDen(a), dnes);
+  return (
+    <li
+      className="grid grid-cols-1 md:grid-cols-[92px_minmax(0,1fr)_auto] gap-x-3 gap-y-3 md:items-center rounded-[4px] border border-[rgba(216,53,42,0.45)] px-4 md:px-[18px] py-4"
+      style={{ background: ZARE }}
+    >
+      <span className="hidden md:block text-[13px] tabular-nums" style={{ color: KORAL }}>
+        {cas}
+      </span>
+      <span className="flex flex-col gap-1.5 min-w-0">
+        <span className="md:hidden inline-flex items-center gap-1.5 text-[12px]" style={{ color: KORAL }}>
+          <Spendlik className="w-[11px] h-[11px]" />
+          připíchnuto · {cas}
+        </span>
+        <span className="font-headline font-light text-[22px] md:text-[23px] leading-[1.15] text-[var(--cream)]">{a.nazev}</span>
+        {a.veta && <span className="text-[14px] leading-[1.45] text-[var(--cream-60)]">{a.veta}</span>}
+        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[13px] text-[var(--cream-60)]">
+          <span className="hidden md:inline-flex items-center gap-1" style={{ color: KORAL }}>
+            <Spendlik className="w-[11px] h-[11px]" />
+            připíchnuto
+          </span>
+          <span className="text-[var(--cream)]">Šimrání</span>
+          <span>{[a.misto, a.mesto].filter(Boolean).join(", ") || "místo doplníme"}</span>
+          {zbyva && <span>{zbyva}</span>}
+          <span className="px-2 py-px rounded-full border border-[var(--gold-25)] text-[11px] text-[var(--gold)]">{DRUH[a.typ] ?? a.typ}</span>
+        </span>
+      </span>
+      <a
+        href={`/akce/ics/${a.id}`}
+        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(245,230,208,0.4)] text-[13px] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)] transition-colors"
+      >
+        <KalendarPlus className="w-3.5 h-3.5" />
+        Přidat do kalendáře
+      </a>
+    </li>
   );
 }

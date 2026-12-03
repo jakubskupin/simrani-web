@@ -1,4 +1,5 @@
 import data from "@/data/akce.json";
+import vlastni from "@/data/akce-vlastni.json";
 
 /* Kalendář akcí: data jednou denně přepisuje sběrač (scripts/akce/sber.mjs, GitHub Actions).
    Časy jsou pražský čas „na hodinách“ ve tvaru 2026-12-05T18:00. */
@@ -20,15 +21,22 @@ export type Akce = {
   stitky?: string[];
   obsazeno?: boolean;
   pozn?: string;
+  /** vlastní akce Šimrání: svítí nahoře na homepage i v kalendáři, den po skončení zmizí */
+  pripichnuto?: boolean;
+  /** jedna věta k připíchnuté akci */
+  veta?: string;
 };
 export type Zdroj = { id: string; nazev: string; web: string; host?: string; misto?: string; stav: string; pocet: number; chyba?: string };
 
-export const AKCE = data.akce as unknown as Akce[];
+/* Vlastní akce Šimrání píše člověk do src/data/akce-vlastni.json (sběrač ho nepřepisuje).
+   Ve stejný den jdou před akce ze sběrače: připíchnutá akce bez času má od „…T00:00“. */
+export const VLASTNI = vlastni.akce as unknown as Akce[];
+export const AKCE = [...(data.akce as unknown as Akce[]), ...VLASTNI].sort((a, b) => a.od.localeCompare(b.od));
 export const ZDROJE = data.zdroje as unknown as Zdroj[];
 export const AKTUALIZOVANO = data.aktualizovano as string;
 
 /** Druh akce jedním slovem (štítek u akce). */
-export const DRUH: Record<string, string> = { workshop: "workshop", sraz: "sraz", party: "párty", scena: "vystoupení", festival: "festival" };
+export const DRUH: Record<string, string> = { workshop: "workshop", sraz: "sraz", party: "párty", scena: "vystoupení", festival: "festival", setkani: "setkání" };
 
 export const dnesPraha = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 
@@ -58,6 +66,16 @@ export function kdy(a: Akce) {
   if (!a.do) return hodina(a.od);
   if (posledniDen(a) > prvniDen(a)) return `${hodina(a.od)} až ${DNY[denTydne(posledniDen(a))]} ${hodina(a.do)}`;
   return `${hodina(a.od)}–${hodina(a.do)}`;
+}
+
+/** Připíchnutá akce, která ještě neskončila (nejbližší, když jich je víc). */
+export const pripichnuta = (dnes = dnesPraha()) => AKCE.find((a) => a.pripichnuto && posledniDen(a) >= dnes);
+/** Místo a čas připíchnuté akce: „Místo a čas doplníme“, dokud je neznáme (akce bez času má „cely“). */
+export function mistoCas(a: Akce) {
+  const cas = a.cely ? null : kdy(a);
+  const kde = [a.misto, a.mesto].filter(Boolean).join(", ") || null;
+  if (!cas && !kde) return "Místo a čas doplníme";
+  return [cas ?? "čas doplníme", kde ?? "místo doplníme"].join(" · ");
 }
 
 /* ── Akce k hostovi a k místu ── */

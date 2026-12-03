@@ -1,0 +1,16 @@
+{
+  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\". Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
+  "akce": [
+    {
+      "id": "simrani-vanocni-setkani-2026",
+      "zdroj": "simrani",
+      "nazev": "Vánoční setkání Šimrání",
+      "veta": "Celý rok vám šimráme v uších. Teď se potkáme naživo.",
+      "od": "2026-12-16T00:00",
+      "cely": true,
+      "url": "/akce?den=2026-12-16",
+      "typ": "setkani",
+      "pripichnuto": true
+    }
+  ]
+}

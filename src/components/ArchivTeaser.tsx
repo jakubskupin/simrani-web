@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import data from "@/data/archiv.json";
 import { DETAIL, HOSTE_LITE } from "@/lib/archiv";
-import { AKCE, DNY, datumKratce, denTydne, dnesPraha, prvniDen } from "@/lib/akce";
+import { AKCE, DNY, datumKratce, denTydne, dnesPraha, mistoCas, pripichnuta, prvniDen } from "@/lib/akce";
+import { Jmeli, KORAL, Spendlik, ZARE } from "@/components/pripichnuto";
+import { Odpocet } from "@/components/Odpocet";
 
 /* Sekce na homepage pod „Nejnovější epizody“: Od poslechu k doteku, návrh 20A (Jakub 29. 11. 2026).
    Tři celé klikací karty: Abeceda intimity, Hosté, Kalendář akcí. Bez počtů dílů a pojmů (čísla nemusí sedět).
@@ -43,8 +45,10 @@ function Karta({ href, nazev, kicker, odkaz, children }: { href: string; nazev: 
 
 export function ArchivTeaser() {
   const dnes = dnesPraha();
-  /* Jen akce, které teprve začnou: vícedenní akce rozběhnutá od minulého týdne by na homepage svítila starým datem. */
-  const akce = AKCE.filter((a) => prvniDen(a) >= dnes).slice(0, 3);
+  /* Připíchnutá akce Šimrání (Vánoční setkání, varianta 27A, Jakub 3. 12. 2026) jde nahoru, pod ní dvě nejbližší.
+     Jen akce, které teprve začnou: vícedenní akce rozběhnutá od minulého týdne by na homepage svítila starým datem. */
+  const pin = pripichnuta(dnes);
+  const akce = AKCE.filter((a) => !a.pripichnuto && prvniDen(a) >= dnes).slice(0, pin ? 2 : 3);
   return (
     <section id="intimita" className="relative pt-4 pb-16 md:pt-6 md:pb-[110px] px-5 md:px-12 overflow-hidden">
       <div
@@ -105,6 +109,35 @@ export function ArchivTeaser() {
           </Karta>
 
           <Karta href="/akce" kicker="Kalendář akcí" nazev="Kam se vydat naživo" odkaz="Akce">
+            {pin && (
+              <Link
+                href={`/akce?den=${prvniDen(pin)}`}
+                className="group/pin pointer-events-auto block rounded-[4px] border border-[rgba(216,53,42,0.5)] px-4 pt-3.5 pb-4 hover:border-[rgba(216,53,42,0.9)] transition-colors"
+                style={{ background: ZARE }}
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[3px] uppercase" style={{ color: KORAL }}>
+                    <Spendlik className="w-3 h-3" />
+                    Připíchnuto
+                  </span>
+                  <span className="text-[12px] text-[var(--cream-60)]">
+                    <Odpocet den={prvniDen(pin)} dnes={dnes} />
+                  </span>
+                </span>
+                <span className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-3.5 pt-7 items-baseline">
+                  <span className="relative flex flex-col">
+                    {/* háček z jmelí nad datem */}
+                    <Jmeli className="absolute -top-[24px] left-0 w-[30px]" />
+                    <span className="text-[10px] tracking-[2px] uppercase" style={{ color: KORAL }}>{DNY[denTydne(prvniDen(pin))]}</span>
+                    <span className="font-headline text-[17px] text-[var(--cream)] tabular-nums">{datumKratce(prvniDen(pin))}</span>
+                  </span>
+                  <span className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-headline text-[19px] leading-[1.2] text-[var(--cream)] group-hover/pin:text-[#F0A496] transition-colors">{pin.nazev}</span>
+                    <span className="text-[13px] text-[var(--cream-60)]">{mistoCas(pin)}</span>
+                  </span>
+                </span>
+              </Link>
+            )}
             <ul className="list-none p-0 m-0">
               {akce.map((a) => {
                 const tema = a.temata?.find((t) => POJMY[t]);

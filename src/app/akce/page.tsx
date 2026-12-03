@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { AbecedaPanel } from "../intimita/ArchivChrome";
 import { Kalendar, type Poradatel, type Tema, type Zminka } from "./Kalendar";
-import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, hosteVAkci, posledniDen } from "@/lib/akce";
+import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, hosteVAkci, posledniDen, pripichnuta } from "@/lib/akce";
+import { PripichnutyPruh } from "./Pripichnuto";
 import archiv from "@/data/archiv.json";
 import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
 
@@ -35,6 +36,7 @@ const datumCz = (w: string) => `${+w.slice(8, 10)}. ${+w.slice(5, 7)}. ${w.slice
 
 export default function AkcePage() {
   const dnes = dnesPraha();
+  const pin = pripichnuta(dnes);
   const budouci = AKCE.filter((a) => posledniDen(a) >= dnes);
   const ld = ldJson([
     {
@@ -45,8 +47,9 @@ export default function AkcePage() {
       inLanguage: "cs",
       isPartOf: { "@type": "WebSite", name: "Šimrání", url: WEB },
       mainEntity: seznamLd(
-        budouci.slice(0, 80).map((a) => {
-          const z = ZDROJE.find((x) => x.id === a.zdroj);
+        // Vlastní akce Šimrání bez místa do strukturovaných dat nepatří (Event bez místa je neúplný).
+        budouci.filter((a) => a.misto || a.zdroj !== "simrani").slice(0, 80).map((a) => {
+          const z = a.zdroj === "simrani" ? { nazev: "Šimrání", web: WEB } : ZDROJE.find((x) => x.id === a.zdroj);
           return {
             "@type": "Event",
             name: a.podtitul ? `${a.nazev}: ${a.podtitul}` : a.nazev,
@@ -55,7 +58,7 @@ export default function AkcePage() {
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             location: { "@type": "Place", name: a.misto ?? z?.nazev, address: { "@type": "PostalAddress", addressLocality: a.mesto ?? "Praha", addressCountry: ZEME[a.mesto ?? ""] ?? "CZ" } },
             organizer: { "@type": "Organization", name: z?.nazev, url: z?.web },
-            url: a.url,
+            url: a.url.startsWith("/") ? WEB + a.url : a.url,
           };
         }),
       ),
@@ -111,6 +114,7 @@ export default function AkcePage() {
               Od sluchátek k setkání. <strong className="font-medium text-[var(--cream)]">Tady je kam jít.</strong>
             </p>
           </header>
+          {pin && <PripichnutyPruh a={pin} dnes={dnes} />}
           <Kalendar akce={AKCE} poradatele={PORADATELE} temata={temata} veFiltru={[...veFiltru]} zminky={zminky} dnes={dnes} />
           <footer className="flex flex-col gap-2 pt-6 border-t border-[var(--gold-10)] text-[13px] leading-[1.6] text-[var(--cream-35)] max-w-[760px]">
             <p className="m-0">
