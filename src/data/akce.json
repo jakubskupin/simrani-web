@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-03T03:37",
+ "aktualizovano": "2026-12-04T05:31",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 61
+   "pocet": 60
   },
   {
    "id": "akd",
@@ -39,7 +39,7 @@
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
    "stav": "ok",
-   "pocet": 28
+   "pocet": 29
   },
   {
    "id": "bdsmklub",
@@ -862,6 +862,20 @@
     "shibari"
    ],
    "cena": "700 Kč"
+  },
+  {
+   "id": "akd:0s80pbe2de80sni6ssgjinedjg@google.com-2026-12-03",
+   "zdroj": "akd",
+   "nazev": "Večerní WS - Neck rope +",
+   "od": "2026-12-03T20:00",
+   "do": "2026-12-03T22:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-12-04",
@@ -1952,6 +1966,21 @@
     "dominance"
    ],
    "pozn": "série, 4 setkání"
+  },
+  {
+   "id": "akd:how-suffering-shapes-aesthetic",
+   "zdroj": "akd",
+   "nazev": "How suffering shapes aesthetic",
+   "od": "2027-01-07T20:00",
+   "do": "2027-01-07T22:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/how-suffering-shapes-aesthetic",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "subspace:86827-1652",
@@ -3625,6 +3654,22 @@
    "temata": [
     "shibari"
    ]
+  },
+  {
+   "id": "umenimilovani:2027-05-28-https://www.umenimilovani.cz/ritual/",
+   "zdroj": "umenimilovani",
+   "nazev": "Rituál a transformace stínu – jednota, smrt a znovuzrození",
+   "od": "2027-05-28T00:00",
+   "do": "2027-05-31T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/ritual/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
   },
   {
    "id": "umenimilovani:2027-06-05-https://www.umenimilovani.cz/erotika-barevnost-sexuality/",
