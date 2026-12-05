@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { DELKY, OBLASTI, POUKAZY, headlineText, poukazPodleId, type Delka, type Oblast } from "@/data/poukazy";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
+import { Lupa } from "./Lupa";
 
 /* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=18), aby šel sdílet.
    PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
@@ -256,7 +257,9 @@ export function TemataADarek() {
 
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-start lg:sticky lg:top-8 flex flex-col gap-4">
               <div className="rounded-[2px] shadow-[0_30px_80px_rgba(10,2,8,0.6)]">
-                <Lic p={p} delka={delka} diskretni={diskretni} />
+                <Lupa>
+                  <Lic p={p} delka={delka} diskretni={diskretni} />
+                </Lupa>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
                 <p className="m-0 text-[12px] md:text-[13px] text-[var(--cream-35)]">Jména ani kód nikam neposíláme, PDF vzniká jen v{"\u00A0"}tvém prohlížeči.</p>
