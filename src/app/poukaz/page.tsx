@@ -6,6 +6,7 @@ import { frauncesKurziva, greatVibes } from "./fonty";
 import { KURZIVA } from "./Lic";
 import { Vejir } from "./Vejir";
 import { TemataADarek } from "./TemataADarek";
+import { tipyKaret } from "./tipy";
 import { Uplatnit } from "./Uplatnit";
 
 /* Dárkové předplatné Šimrání (zadání 5. 12. 2026). Platí se jen na Forendors, tady se vybírá téma,
@@ -175,7 +176,7 @@ export default function PoukazPage() {
       </section>
 
       {/* 3. Témata a 4. generátor */}
-      <TemataADarek />
+      <TemataADarek tipy={tipyKaret()} />
 
       {/* 5. Máš dárkové předplatné? */}
       <section id="mam-predplatne" className="scroll-mt-4 px-5 md:px-12 py-16 md:py-[110px]">

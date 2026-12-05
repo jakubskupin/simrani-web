@@ -4,11 +4,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { poukazPodleId } from "@/data/poukazy";
 import { Lic } from "./Lic";
 
-/* Vějíř tří líců v hero (18 tantra vpředu, 11 shibari, 08 rande vzadu). Při načtení se rozevře ze stohu. */
+/* Vějíř tří líců v hero (06 tantra vpředu, 14 shibari, 22 rande vzadu). Při načtení se rozevře ze stohu. */
 const KARTY = [
-  { id: "08", left: "0%", top: "4%", rotate: -9 },
-  { id: "11", left: "9%", top: "24%", rotate: -2.5 },
-  { id: "18", left: "17%", top: "45%", rotate: 4.5 },
+  { id: "22", left: "0%", top: "4%", rotate: -9 },
+  { id: "14", left: "9%", top: "24%", rotate: -2.5 },
+  { id: "06", left: "17%", top: "45%", rotate: 4.5 },
 ];
 
 export function Vejir() {

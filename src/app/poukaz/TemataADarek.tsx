@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DELKY, OBLASTI, POUKAZY, headlineText, poukazPodleId, type Delka, type Oblast } from "@/data/poukazy";
+import { DELKY, OBLASTI, POUKAZY, VYCHOZI_TEMA, headlineText, podobaPodleRodu, poukazPodleId, rodKarty, type Delka, type Oblast, type Rod } from "@/data/poukazy";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
 import { Lupa } from "./Lupa";
+import { TipKTematu } from "./TipKTematu";
+import type { Tip } from "./tipy";
 
-/* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=18), aby šel sdílet.
-   PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
+/* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=06, u karet s rodovou
+   podobou i &rod=ona), aby šel sdílet. PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
 
 type Filtr = "vse" | "vanoce" | Oblast;
 const FILTRY: { id: Filtr; label: string }[] = [
@@ -15,6 +17,12 @@ const FILTRY: { id: Filtr; label: string }[] = [
   { id: "vanoce", label: "Vánoce" },
   ...OBLASTI.map((o) => ({ id: o, label: o })),
 ];
+
+const RODY: { id: Rod; label: string }[] = [
+  { id: "ona", label: "Jí" },
+  { id: "on", label: "Jemu" },
+];
+const jeRod = (x: string | null): x is Rod => x === "ona" || x === "on";
 
 const FORENDORS = "https://www.forendors.cz/simrani.cz";
 const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
@@ -24,6 +32,8 @@ const INPUT =
   "w-full rounded-[4px] border border-[var(--gold-25)] bg-[var(--wine-bg)] px-4 py-3 text-[16px] text-[var(--cream)] placeholder:text-[var(--cream-35)] outline-none transition-colors focus:border-[var(--gold)] focus-visible:ring-2 focus-visible:ring-[var(--gold)]/40";
 const PILULKA_ZLATA =
   "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] disabled:opacity-60 disabled:hover:translate-y-0";
+const VOLBA =
+  "cursor-pointer px-4 py-2 rounded-full border border-[var(--gold-25)] text-[14px] text-[var(--gold)] transition-colors hover:border-[var(--gold)] has-[:checked]:bg-[var(--gold)] has-[:checked]:border-[var(--gold)] has-[:checked]:text-[var(--deep)] has-[:checked]:font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--gold)]";
 const PILULKA_OBRYS =
   "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[var(--gold-25)] text-[15px] font-medium text-[var(--cream)] hover:border-[var(--gold)] hover:text-[var(--gold)] hover:-translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
 
@@ -76,9 +86,11 @@ function Skladani() {
   );
 }
 
-export function TemataADarek() {
+export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
   const [filtr, setFiltr] = useState<Filtr>("vse");
-  const [vybrane, setVybrane] = useState("18");
+  const [vybrane, setVybrane] = useState(VYCHOZI_TEMA);
+  /** Volba Jí / Jemu; null = výchozí podoba karty. */
+  const [rodVolba, setRodVolba] = useState<Rod | null>(null);
   const [pro, setPro] = useState("");
   const [od, setOd] = useState("");
   const [kod, setKod] = useState("");
@@ -88,21 +100,35 @@ export function TemataADarek() {
   const nadpisDarek = useRef<HTMLHeadingElement>(null);
   const koren = useRef<HTMLDivElement>(null);
 
-  // Sdílený odkaz ?tema=18 předvybere líc (adresu čteme až v prohlížeči).
+  // Sdílený odkaz ?tema=12&rod=ona předvybere líc i podobu textu (adresu čteme až v prohlížeči).
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("tema");
-    if (poukazPodleId(t)) setVybrane(t!);
+    const q = new URLSearchParams(window.location.search);
+    const t = poukazPodleId(q.get("tema"));
+    if (!t) return;
+    setVybrane(t.id);
+    const r = q.get("rod");
+    if (t.rod && jeRod(r)) setRodVolba(r);
   }, []);
 
-  const p = poukazPodleId(vybrane) ?? POUKAZY[0];
+  const p = poukazPodleId(vybrane) ?? poukazPodleId(VYCHOZI_TEMA) ?? POUKAZY[0];
+  const rod = rodKarty(p, rodVolba);
+
+  /** Zapíše téma a podobu textu do adresy (rod jen u karet, které ho mají). */
+  const zapisAdresu = (id: string, r: Rod | undefined, hash?: string) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tema", id);
+    if (r) url.searchParams.set("rod", r);
+    else url.searchParams.delete("rod");
+    if (hash) url.hash = hash;
+    window.history.replaceState(null, "", url);
+  };
   const seznam = POUKAZY.filter((x) => (filtr === "vse" ? true : filtr === "vanoce" ? x.vanoce : x.oblast === filtr));
 
   const vyber = (id: string, zKlavesnice: boolean) => {
     setVybrane(id);
-    const url = new URL(window.location.href);
-    url.searchParams.set("tema", id);
-    url.hash = "darek";
-    window.history.replaceState(null, "", url);
+    setRodVolba(null);
+    const nova = poukazPodleId(id);
+    zapisAdresu(id, nova ? rodKarty(nova) : undefined, "darek");
     const plynule = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("darek")?.scrollIntoView({ behavior: plynule ? "smooth" : "auto", block: "start" });
     if (zKlavesnice) nadpisDarek.current?.focus({ preventScroll: true });
@@ -113,7 +139,7 @@ export function TemataADarek() {
     setStav("pracuji");
     try {
       const { stahnoutPdf } = await import("./pdf");
-      await stahnoutPdf({ p, pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
+      await stahnoutPdf({ p: podobaPodleRodu(p, rod), pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
       setStav("");
     } catch (e) {
       console.error(e);
@@ -176,6 +202,8 @@ export function TemataADarek() {
               );
             })}
           </ul>
+
+          <TipKTematu p={p} tip={tipy[p.slug]} />
         </div>
       </section>
 
@@ -212,6 +240,29 @@ export function TemataADarek() {
             </Krok>
 
             <Krok n={2} nadpis="Vepiš jména a kód" className="lg:col-start-1 lg:row-start-2">
+              {p.rod && rod && (
+                <fieldset className="m-0 p-0 border-0 flex flex-col gap-2">
+                  <legend className={`${LABEL} mb-1.5`}>Komu to dáváš</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {RODY.map((r) => (
+                      <label key={r.id} className={VOLBA}>
+                        <input
+                          type="radio"
+                          name="rod"
+                          value={r.id}
+                          checked={rod === r.id}
+                          onChange={() => {
+                            setRodVolba(r.id);
+                            zapisAdresu(p.id, r.id);
+                          }}
+                          className="sr-only"
+                        />
+                        {r.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               <div className="grid sm:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className={LABEL}>Pro koho</span>
@@ -239,10 +290,7 @@ export function TemataADarek() {
                 <legend className={`${LABEL} mb-1.5`}>Délka na líci</legend>
                 <div className="flex flex-wrap gap-2">
                   {DELKY.map((d) => (
-                    <label
-                      key={d.id || "nic"}
-                      className="cursor-pointer px-4 py-2 rounded-full border border-[var(--gold-25)] text-[14px] text-[var(--gold)] transition-colors hover:border-[var(--gold)] has-[:checked]:bg-[var(--gold)] has-[:checked]:border-[var(--gold)] has-[:checked]:text-[var(--deep)] has-[:checked]:font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--gold)]"
-                    >
+                    <label key={d.id || "nic"} className={VOLBA}>
                       <input type="radio" name="delka" value={d.id} checked={delka === d.id} onChange={() => setDelka(d.id)} className="sr-only" />
                       {d.label}
                     </label>
@@ -258,7 +306,7 @@ export function TemataADarek() {
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-start lg:sticky lg:top-8 flex flex-col gap-4">
               <div className="rounded-[2px] shadow-[0_30px_80px_rgba(10,2,8,0.6)]">
                 <Lupa>
-                  <Lic p={p} delka={delka} diskretni={diskretni} />
+                  <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
                 </Lupa>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">

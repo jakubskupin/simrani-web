@@ -20,6 +20,7 @@ const QR_ZAKLAD = "https://www.forendors.cz/darovat-predplatne?code=";
 const QR_BEZ_KODU = "https://simrani.cz/poukaz#mam-predplatne";
 
 export type ZadaniPdf = {
+  /** Karta už v rodové podobě zvolené v generátoru (podobaPodleRodu). */
   p: Poukaz;
   pro: string;
   od: string;
@@ -334,7 +335,24 @@ function kresliLic(ctx: Ctx, z: ZadaniPdf, pisma: Pisma, zrno: HTMLImageElement 
   const vysky = radky.map((r) => vyskaRadku(r, MIRY.radek));
   const kk = MIRY.kicker * u;
   const pv = MIRY.pivot * u;
-  const blok = kk + MIRY.mezeraKicker * u + vysky.reduce((a, b) => a + b, 0) + MIRY.mezeraPivot * u + pv * 1.25;
+
+  // Citace hosta pod pivotem (jen když líc téma ukazuje): text kurzívou, za ním drobně jméno zlatě
+  const citace = z.diskretni ? undefined : z.p.citace;
+  const ci = MIRY.citace * u;
+  const ciKdo = MIRY.citaceKdo * u;
+  const citRadky = citace
+    ? zalomit(
+        ctx,
+        [
+          ...slova(`„${vazby(citace.text)}“`, { font: pf("italic", 400, ci, pisma.kurziva), barva: BARVY.ivory, px: ci, alfa: MIRY.citaceAlfa }, false),
+          { t: `· ${citace.kdo}`, font: pf("normal", 500, ciKdo, pisma.bric), barva: BARVY.zlata, px: ci, mezera: true },
+        ],
+        MIRY.sirkaCitace * u,
+      )
+    : [];
+  const citVyska = citRadky.length ? MIRY.mezeraCitace * u + citRadky.length * ci * 1.375 : 0;
+
+  const blok = kk + MIRY.mezeraKicker * u + vysky.reduce((a, b) => a + b, 0) + MIRY.mezeraPivot * u + pv * 1.25 + citVyska;
   const volno = dolni - ad - (horni + wm);
   let y = horni + wm + (volno - blok) / 2;
 
@@ -356,6 +374,15 @@ function kresliLic(ctx: Ctx, z: ZadaniPdf, pisma: Pisma, zrno: HTMLImageElement 
         ...slova(vazby(z.p.bold), { font: pf("normal", 600, pv, pisma.bric), barva: BARVY.ivory, px: pv }, true),
       ];
   kresliRadek(ctx, pivot, x, y + pv * 0.95);
+  y += pv * 1.25;
+
+  if (citRadky.length) {
+    y += MIRY.mezeraCitace * u;
+    for (const r of citRadky) {
+      kresliRadek(ctx, r, x, y + ci * 1.05);
+      y += ci * 1.375;
+    }
+  }
 
   ctx.restore();
 }
@@ -571,7 +598,8 @@ export async function vytvoritPdf(z: ZadaniPdf) {
   return new Blob([bajty as BlobPart], { type: "application/pdf" });
 }
 
-export const nazevSouboru = (p: Poukaz) => `simrani-darkove-predplatne-${p.slug}.pdf`;
+/** Název nese id i slug (dvě karty mohou mít stejný slug). */
+export const nazevSouboru = (p: Poukaz) => `simrani-darkove-predplatne-${p.id}-${p.slug}.pdf`;
 
 export async function stahnoutPdf(z: ZadaniPdf) {
   const blob = await vytvoritPdf(z);

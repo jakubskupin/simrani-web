@@ -31,6 +31,13 @@ export const MIRY = {
   mezeraKicker: 1.5,
   mezeraPivot: 2.2,
   sirkaTextu: 52,
+  /** Citace hosta pod pivotem: text Fraunces kurzívou, za ním drobně jméno (Bricolage, zlatě). */
+  citace: 1.2,
+  citaceKdo: 0.95,
+  citaceAlfa: 0.85,
+  mezeraCitace: 1.5,
+  /** Nejvyšší šířka řádku citace (od levého okraje textu), ať nesáhne na velké Š vpravo. */
+  sirkaCitace: 62,
   /** Velké dekorativní Š vpravo (tón v tónu, ořízlé pravou hranou). */
   s: 62,
   sOpacita: 0.5,

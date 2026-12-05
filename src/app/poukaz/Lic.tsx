@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { DISKRETNI, kickerLice, mezeraPo, vazby, headlineText, type Delka, type Poukaz } from "@/data/poukazy";
+import { DISKRETNI, kickerLice, mezeraPo, vazby, headlineText, podobaPodleRodu, type Delka, type Poukaz, type Rod } from "@/data/poukazy";
 import { BARVY, MIRY } from "./navrh";
 import { S_GLYF, S_SLEPOTISK } from "./sGlyf";
 
@@ -28,16 +28,21 @@ export function ArrowUpRight({ className = "", style }: { className?: string; st
 }
 
 export function Lic({
-  p,
+  p: karta,
   delka = "",
   diskretni = false,
+  rod,
   className = "",
 }: {
   p: Poukaz;
   delka?: Delka;
   diskretni?: boolean;
+  /** Rodová podoba textu (jen u karet s rod); bez ní výchozí podoba. */
+  rod?: Rod;
   className?: string;
 }) {
+  const p = podobaPodleRodu(karta, rod);
+  const citace = diskretni ? undefined : p.citace;
   const h = diskretni ? { pred: DISKRETNI.pred, tema: DISKRETNI.tema, po: "" } : { pred: p.pred, tema: p.tema, po: p.po };
   const akcent = diskretni ? undefined : p.akcent;
   const delkaZnaku = headlineText(h).length + (akcent ? akcent.length : 0);
@@ -120,6 +125,18 @@ export function Lic({
               </>
             )}
           </span>
+          {citace && (
+            <span
+              className="block leading-snug"
+              style={{ fontSize: cqw(MIRY.citace), marginTop: cqw(MIRY.mezeraCitace), maxWidth: cqw(MIRY.sirkaCitace) }}
+            >
+              <span style={{ ...KURZIVA, color: BARVY.ivory, opacity: MIRY.citaceAlfa }}>„{vazby(citace.text)}“</span>
+              <span className="font-body font-medium" style={{ fontSize: cqw(MIRY.citaceKdo), color: BARVY.zlata }}>
+                {" "}
+                <span className="whitespace-nowrap">· {citace.kdo}</span>
+              </span>
+            </span>
+          )}
         </span>
 
         {diskretni ? (
