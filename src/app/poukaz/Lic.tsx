@@ -1,0 +1,120 @@
+import type { CSSProperties } from "react";
+import { DISKRETNI, kickerLice, mezeraPo, vazby, headlineText, type Delka, type Poukaz } from "@/data/poukazy";
+import { BARVY, MIRY } from "./navrh";
+
+/* Líc dárkového předplatného (210 × 99 mm). Škáluje se podle šířky: všechny míry jsou v cqw kontejneru.
+   Zákazy (Jakub 5. 12. 2026): žádný stín pod textem, kovový přechod v písmu, zlaté ovály, pečeti ani mašle.
+   Jen span prvky, aby líc mohl ležet i uvnitř tlačítka (výběr tématu). */
+
+const cqw = (n: number) => `${n}cqw`;
+export const KURZIVA: CSSProperties = { fontFamily: "var(--font-fraunces-it), var(--font-fraunces), serif", fontStyle: "italic" };
+const KALIGRAFIE: CSSProperties = { fontFamily: "var(--font-great-vibes), cursive" };
+
+/** Pozadí vínového pole: claret, světlejší záře vlevo nahoře, tmavší viněta k okrajům. */
+export const POZADI_LICE = [
+  `radial-gradient(ellipse 75% 95% at 12% 8%, ${BARVY.zare} 0%, rgba(138,42,69,0.55) 35%, rgba(138,42,69,0) 70%)`,
+  `radial-gradient(ellipse 110% 130% at 38% 45%, rgba(61,15,31,0) 50%, rgba(61,15,31,0.85) 100%)`,
+  BARVY.claret,
+].join(", ");
+
+export function ArrowUpRight({ className = "", style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className} style={style}>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+export function Lic({
+  p,
+  delka = "",
+  diskretni = false,
+  className = "",
+}: {
+  p: Poukaz;
+  delka?: Delka;
+  diskretni?: boolean;
+  className?: string;
+}) {
+  const h = diskretni ? { pred: DISKRETNI.pred, tema: DISKRETNI.tema, po: "" } : { pred: p.pred, tema: p.tema, po: p.po };
+  const akcent = diskretni ? undefined : p.akcent;
+  const delkaZnaku = headlineText(h).length + (akcent ? akcent.length : 0);
+  const velikost = delkaZnaku > MIRY.dlouhy ? MIRY.headlineDlouhy : MIRY.headline;
+
+  return (
+    <span
+      className={`@container relative block w-full aspect-[210/99] overflow-hidden select-none text-left ${className}`}
+      style={{ background: POZADI_LICE }}
+    >
+      {/* Zrno papíru přes celé pole */}
+      <span
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{ backgroundImage: "url(/poukaz/zrno-svetle.png)", backgroundSize: "cover", opacity: 0.35 }}
+      />
+      {/* Velké Š tón v tónu, ořízlé pravou hranou */}
+      <span
+        aria-hidden
+        className="absolute leading-none pointer-events-none"
+        style={{ ...KURZIVA, fontSize: cqw(MIRY.s), right: cqw(-9), top: cqw(-14), color: BARVY.zare, opacity: MIRY.sOpacita }}
+      >
+        Š
+      </span>
+
+      <span
+        className="absolute flex flex-col justify-between"
+        style={{ left: cqw(MIRY.padX), top: cqw(MIRY.padY), bottom: cqw(MIRY.padY), width: cqw(MIRY.sirkaTextu + 10) }}
+      >
+        <span className="block font-headline leading-none" style={{ fontSize: cqw(MIRY.wordmark), color: BARVY.ivory }}>
+          Šimrání
+        </span>
+
+        <span className="block">
+          <span
+            className="block font-body font-medium uppercase leading-none"
+            style={{ fontSize: cqw(MIRY.kicker), letterSpacing: cqw(MIRY.kickerTracking), color: BARVY.zlata, marginBottom: cqw(MIRY.mezeraKicker) }}
+          >
+            {kickerLice(delka)}
+          </span>
+          <span
+            className="block font-headline font-normal"
+            style={{ fontSize: cqw(velikost), lineHeight: MIRY.radek, color: BARVY.ivory, maxWidth: cqw(MIRY.sirkaTextu) }}
+          >
+            {h.pred ? vazby(h.pred) + " " : ""}
+            <span style={{ ...KURZIVA, fontSize: `${MIRY.tema}em`, color: BARVY.zlata }}>{vazby(h.tema)}</span>
+            {mezeraPo(h.po)}
+            {vazby(h.po)}
+            {akcent && (
+              <span
+                className="inline-block whitespace-nowrap"
+                style={{ ...KALIGRAFIE, fontSize: `${MIRY.akcent}em`, color: BARVY.zlata, marginLeft: "0.35em", transform: "rotate(-6deg) translateY(-0.15em)" }}
+              >
+                {akcent}
+              </span>
+            )}
+          </span>
+          <span className="block font-body leading-tight" style={{ fontSize: cqw(MIRY.pivot), marginTop: cqw(MIRY.mezeraPivot), color: BARVY.ivory }}>
+            {diskretni ? (
+              <span className="font-light" style={{ opacity: 0.8 }}>{DISKRETNI.text}</span>
+            ) : (
+              <>
+                <span className="font-light" style={{ opacity: 0.8 }}>{vazby(p.plain)}</span>{" "}
+                <span className="font-semibold">{vazby(p.bold)}</span>
+              </>
+            )}
+          </span>
+        </span>
+
+        {diskretni ? (
+          <span aria-hidden className="block" style={{ height: cqw(MIRY.adresa) }} />
+        ) : (
+          <span className="flex items-center font-body font-medium leading-none" style={{ fontSize: cqw(MIRY.adresa), color: BARVY.ivory, gap: cqw(1.1) }}>
+            <ArrowUpRight style={{ width: "0.85em", height: "0.85em", color: BARVY.zlata, flexShrink: 0 }} />
+            {p.url}
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}

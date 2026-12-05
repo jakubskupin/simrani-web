@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/ig`, lastModified: new Date("2026-11-30"), changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE}/konzultace`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/pro-firmy`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/poukaz`, lastModified: new Date("2026-12-05"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/intimita`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     ...pojmy.map((p) => ({ url: BASE + p, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
     { url: `${BASE}/akce`, lastModified: new Date(akce.aktualizovano), changeFrequency: "daily", priority: 0.8 },

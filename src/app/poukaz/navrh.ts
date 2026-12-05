@@ -1,0 +1,37 @@
+/* Společné míry a barvy líce dárkového předplatného (komponenta Lic i PDF k tisku).
+   Rozměry jsou v procentech šířky líce (na webu cqw, v PDF násobek šířky vínového pole),
+   takže obě verze drží stejné proporce. Vzhled podle exportů 29A v3 (Jakub 5. 12. 2026). */
+
+export const BARVY = {
+  claret: "#6B1A33",
+  zare: "#8A2A45",
+  vineta: "#3D0F1F",
+  ivory: "#F3E6D2",
+  zlata: "#C59B68",
+  deep: "#1A0A14",
+  lom: "#B8B0A8",
+} as const;
+
+export const MIRY = {
+  padX: 4.6,
+  padY: 4.4,
+  wordmark: 2.4,
+  kicker: 0.95,
+  kickerTracking: 0.26,
+  headline: 5.4,
+  headlineDlouhy: 4.8,
+  /** Od kolika znaků headlinu (s akcentem) se písmo zmenší. */
+  dlouhy: 42,
+  tema: 1.2,
+  /** Kaligrafický akcent vůči základnímu písmu headlinu. */
+  akcent: 0.68,
+  radek: 1.08,
+  pivot: 1.4,
+  adresa: 1.9,
+  mezeraKicker: 1.5,
+  mezeraPivot: 2.2,
+  sirkaTextu: 52,
+  /** Velké dekorativní Š vpravo (tón v tónu, ořízlé pravou hranou). */
+  s: 62,
+  sOpacita: 0.5,
+} as const;

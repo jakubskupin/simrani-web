@@ -1,0 +1,291 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { DELKY, OBLASTI, POUKAZY, headlineText, poukazPodleId, type Delka, type Oblast } from "@/data/poukazy";
+import { AnimatedSection } from "@/components/AnimatedSection";
+import { KURZIVA, Lic } from "./Lic";
+
+/* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=18), aby šel sdílet.
+   PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
+
+type Filtr = "vse" | "vanoce" | Oblast;
+const FILTRY: { id: Filtr; label: string }[] = [
+  { id: "vse", label: "Vše" },
+  { id: "vanoce", label: "Vánoce" },
+  ...OBLASTI.map((o) => ({ id: o, label: o })),
+];
+
+const FORENDORS = "https://www.forendors.cz/simrani.cz";
+const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
+const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
+const LABEL = "text-[13px] text-[var(--cream-60)]";
+const INPUT =
+  "w-full rounded-[4px] border border-[var(--gold-25)] bg-[var(--wine-bg)] px-4 py-3 text-[16px] text-[var(--cream)] placeholder:text-[var(--cream-35)] outline-none transition-colors focus:border-[var(--gold)] focus-visible:ring-2 focus-visible:ring-[var(--gold)]/40";
+const PILULKA_ZLATA =
+  "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] disabled:opacity-60 disabled:hover:translate-y-0";
+const PILULKA_OBRYS =
+  "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[var(--gold-25)] text-[15px] font-medium text-[var(--cream)] hover:border-[var(--gold)] hover:text-[var(--gold)] hover:-translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
+
+function Krok({ n, nadpis, children, className = "" }: { n: number; nadpis: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[56px_minmax(0,1fr)] gap-x-3 ${className}`}>
+      <span aria-hidden className="font-headline text-[40px] md:text-[48px] leading-none text-[var(--gold)]" style={KURZIVA}>
+        {n}
+      </span>
+      <div className="flex flex-col gap-4 min-w-0">
+        <h3 className="m-0 font-headline font-normal text-[24px] md:text-[28px] leading-[1.15] text-[var(--cream)]">
+          <span className="sr-only">Krok {n}: </span>
+          {nadpis}
+        </h3>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Tři linkové piktogramy skládání: list, spodní třetina dozadu, horní třetina dozadu. */
+function Skladani() {
+  const tah = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const carka = { ...tah, strokeDasharray: "2.5 2.5", opacity: 0.7 };
+  const sipka = (d: string, hrot: string) => (
+    <>
+      <path d={d} {...tah} />
+      <path d={hrot} {...tah} />
+    </>
+  );
+  return (
+    <div role="img" aria-label="Skládání: list A4, spodní třetinu přehni dozadu, pak horní třetinu dozadu" className="flex items-center gap-3 text-[var(--gold)]">
+      <svg viewBox="0 0 48 64" className="w-10 h-[54px]">
+        <rect x="9" y="4" width="30" height="56" rx="1" {...tah} />
+        <path d="M5 22.7h4M39 22.7h4M5 41.3h4M39 41.3h4" {...tah} opacity={0.7} />
+      </svg>
+      <span aria-hidden className="text-[var(--cream-35)] text-[14px]">›</span>
+      <svg viewBox="0 0 48 64" className="w-10 h-[54px]">
+        <rect x="9" y="4" width="30" height="37.3" rx="1" {...tah} />
+        <rect x="9" y="41.3" width="30" height="18.7" rx="1" {...carka} />
+        {sipka("M43 54c4-5 4-12-1-17", "M39.5 39.5l2.6-2.6 2.6 2.4")}
+      </svg>
+      <span aria-hidden className="text-[var(--cream-35)] text-[14px]">›</span>
+      <svg viewBox="0 0 48 64" className="w-10 h-[54px]">
+        <rect x="9" y="22.7" width="30" height="18.6" rx="1" {...tah} />
+        <rect x="9" y="4" width="30" height="18.7" rx="1" {...carka} />
+        {sipka("M43 10c4 5 4 12-1 17", "M39.5 24.5l2.6 2.6 2.6-2.4")}
+      </svg>
+    </div>
+  );
+}
+
+export function TemataADarek() {
+  const [filtr, setFiltr] = useState<Filtr>("vse");
+  const [vybrane, setVybrane] = useState("18");
+  const [pro, setPro] = useState("");
+  const [od, setOd] = useState("");
+  const [kod, setKod] = useState("");
+  const [delka, setDelka] = useState<Delka>("");
+  const [diskretni, setDiskretni] = useState(false);
+  const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
+  const nadpisDarek = useRef<HTMLHeadingElement>(null);
+  const koren = useRef<HTMLDivElement>(null);
+
+  // Sdílený odkaz ?tema=18 předvybere líc (adresu čteme až v prohlížeči).
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tema");
+    if (poukazPodleId(t)) setVybrane(t!);
+  }, []);
+
+  const p = poukazPodleId(vybrane) ?? POUKAZY[0];
+  const seznam = POUKAZY.filter((x) => (filtr === "vse" ? true : filtr === "vanoce" ? x.vanoce : x.oblast === filtr));
+
+  const vyber = (id: string, zKlavesnice: boolean) => {
+    setVybrane(id);
+    const url = new URL(window.location.href);
+    url.searchParams.set("tema", id);
+    url.hash = "darek";
+    window.history.replaceState(null, "", url);
+    const plynule = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("darek")?.scrollIntoView({ behavior: plynule ? "smooth" : "auto", block: "start" });
+    if (zKlavesnice) nadpisDarek.current?.focus({ preventScroll: true });
+  };
+
+  const stahnout = async () => {
+    if (!koren.current) return;
+    setStav("pracuji");
+    try {
+      const { stahnoutPdf } = await import("./pdf");
+      await stahnoutPdf({ p, pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
+      setStav("");
+    } catch (e) {
+      console.error(e);
+      setStav("chyba");
+    }
+  };
+
+  return (
+    <div ref={koren}>
+      {/* 3. Témata */}
+      <section id="temata" className="scroll-mt-4 px-5 md:px-12 py-16 md:py-[110px]">
+        <div className="max-w-[1180px] mx-auto flex flex-col gap-8 md:gap-10">
+          <AnimatedSection className="flex flex-col gap-4">
+            <div className={KICKER}>Vyber téma</div>
+            <h2 className={H2}>
+              Co chceš <span className="text-[var(--gold)]" style={KURZIVA}>darovat?</span>
+            </h2>
+            <p className="m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]">
+              Každý začíná jinde. <strong className="font-semibold text-[var(--cream)]">Ty víš kde.</strong>
+            </p>
+          </AnimatedSection>
+
+          <div className="-mx-5 md:mx-0 overflow-x-auto scrollbar-hide">
+            <div role="group" aria-label="Filtr témat" className="flex gap-2 px-5 md:px-0 w-max md:w-auto md:flex-wrap">
+              {FILTRY.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={filtr === f.id}
+                  onClick={() => setFiltr(f.id)}
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full border text-[14px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)] ${
+                    filtr === f.id
+                      ? "bg-[var(--gold)] border-[var(--gold)] text-[var(--deep)] font-semibold"
+                      : "border-[var(--gold-25)] text-[var(--gold)] hover:border-[var(--gold)]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <ul className="list-none m-0 p-0 grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+            {seznam.map((x) => {
+              const aktivni = x.id === vybrane;
+              return (
+                <li key={x.id}>
+                  <button
+                    type="button"
+                    aria-pressed={aktivni}
+                    aria-label={`Vybrat téma: ${headlineText(x)}${x.akcent ? " " + x.akcent : ""}`}
+                    onClick={(e) => vyber(x.id, e.detail === 0)}
+                    className={`block w-full p-0 border-0 bg-transparent cursor-pointer rounded-[2px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(107,26,51,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--cream)] ${
+                      aktivni ? "ring-2 ring-[var(--gold)] ring-offset-[5px] ring-offset-[var(--deep)]" : ""
+                    }`}
+                  >
+                    <Lic p={x} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. Generátor */}
+      <section id="darek" className="scroll-mt-4 relative px-5 md:px-12 py-16 md:py-[110px] bg-[var(--wine-bg)] overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-48 -top-24 w-[640px] h-[640px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(107,26,51,0.45) 0%, rgba(42,15,38,0) 70%)" }}
+        />
+        <div className="relative max-w-[1180px] mx-auto flex flex-col gap-10 md:gap-14">
+          <AnimatedSection className="flex flex-col gap-4">
+            <div className={KICKER}>Tvoje dárkové předplatné</div>
+            <h2 ref={nadpisDarek} tabIndex={-1} className={`${H2} outline-none`}>
+              Tři kroky <span className="text-[var(--gold)]" style={KURZIVA}>a máš dárek</span>
+            </h2>
+          </AnimatedSection>
+
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-14 gap-y-12">
+            <Krok n={1} nadpis="Zaplať na Forendors" className="lg:col-start-1 lg:row-start-1">
+              <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">
+                Na profilu Šimrání klikni na Darovat předplatné a{"\u00A0"}vyber měsíc, půl roku, nebo rok. Kód ti přijde e-mailem.
+              </p>
+              <div>
+                <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>
+                  Otevřít Forendors
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                  <span className="sr-only">(otevře se v nové záložce)</span>
+                </a>
+              </div>
+            </Krok>
+
+            <Krok n={2} nadpis="Vepiš jména a kód" className="lg:col-start-1 lg:row-start-2">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="flex flex-col gap-1.5">
+                  <span className={LABEL}>Pro koho</span>
+                  <input value={pro} onChange={(e) => setPro(e.target.value)} placeholder="Jana" maxLength={40} autoComplete="off" className={INPUT} />
+                </label>
+                <label className="flex flex-col gap-1.5">
+                  <span className={LABEL}>Od koho</span>
+                  <input value={od} onChange={(e) => setOd(e.target.value)} placeholder="Petr" maxLength={40} autoComplete="off" className={INPUT} />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1.5">
+                <span className={LABEL}>Aktivační kód</span>
+                <input
+                  value={kod}
+                  onChange={(e) => setKod(e.target.value.replace(/\s+/g, "").toUpperCase())}
+                  placeholder="HVUEU5"
+                  maxLength={24}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  className={`${INPUT} font-semibold tracking-[0.2em] uppercase`}
+                />
+              </label>
+              <fieldset className="m-0 p-0 border-0 flex flex-col gap-2">
+                <legend className={`${LABEL} mb-1.5`}>Délka na líci</legend>
+                <div className="flex flex-wrap gap-2">
+                  {DELKY.map((d) => (
+                    <label
+                      key={d.id || "nic"}
+                      className="cursor-pointer px-4 py-2 rounded-full border border-[var(--gold-25)] text-[14px] text-[var(--gold)] transition-colors hover:border-[var(--gold)] has-[:checked]:bg-[var(--gold)] has-[:checked]:border-[var(--gold)] has-[:checked]:text-[var(--deep)] has-[:checked]:font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--gold)]"
+                    >
+                      <input type="radio" name="delka" value={d.id} checked={delka === d.id} onChange={() => setDelka(d.id)} className="sr-only" />
+                      {d.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label className="flex items-center gap-3 cursor-pointer text-[15px] text-[var(--cream)]">
+                <input type="checkbox" checked={diskretni} onChange={(e) => setDiskretni(e.target.checked)} className="w-5 h-5 accent-[var(--gold)] shrink-0" />
+                Diskrétní líc: téma schovám dovnitř
+              </label>
+            </Krok>
+
+            <div className="lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-start lg:sticky lg:top-8 flex flex-col gap-4">
+              <div className="rounded-[2px] shadow-[0_30px_80px_rgba(10,2,8,0.6)]">
+                <Lic p={p} delka={delka} diskretni={diskretni} />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <p className="m-0 text-[12px] md:text-[13px] text-[var(--cream-35)]">Jména ani kód nikam neposíláme, PDF vzniká jen v{"\u00A0"}tvém prohlížeči.</p>
+                <a href="#temata" className="text-[13px] text-[var(--gold)] hover:text-[var(--cream)] transition-colors">
+                  Změnit téma
+                </a>
+              </div>
+            </div>
+
+            <Krok n={3} nadpis="Stáhni, vytiskni, přelož" className="lg:col-start-1 lg:row-start-3">
+              <div>
+                <button type="button" onClick={stahnout} disabled={stav === "pracuji"} className={PILULKA_ZLATA}>
+                  {stav === "pracuji" ? "Chystám PDF…" : "Stáhnout PDF k tisku"}
+                </button>
+              </div>
+              <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">Tiskni na A4 na výšku, měřítko 100{"\u00A0"}%. Přelož podle čárek na okraji.</p>
+              <Skladani />
+              {!kod && (
+                <p className="m-0 text-[13px] leading-[1.6] text-[var(--cream-35)] border-l-2 border-[var(--gold-25)] pl-3">
+                  Kód zatím nemáš? Nevadí. Na listu zůstane prázdný rámeček, kód do něj dopíšeš rukou.
+                </p>
+              )}
+              <p role="status" aria-live="polite" className={`m-0 text-[13px] text-[#F0A496] ${stav === "chyba" ? "" : "sr-only"}`}>
+                {stav === "chyba" ? "PDF se nepodařilo vytvořit. Zkus to prosím znovu, případně v jiném prohlížeči." : ""}
+              </p>
+            </Krok>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

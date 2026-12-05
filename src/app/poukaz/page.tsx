@@ -1,0 +1,271 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Footer } from "@/components/Footer";
+import { AnimatedSection } from "@/components/AnimatedSection";
+import { frauncesKurziva, greatVibes } from "./fonty";
+import { KURZIVA } from "./Lic";
+import { Vejir } from "./Vejir";
+import { TemataADarek } from "./TemataADarek";
+import { Uplatnit } from "./Uplatnit";
+
+/* Dárkové předplatné Šimrání (zadání 5. 12. 2026). Platí se jen na Forendors, tady se vybírá téma,
+   vepíšou jména a kód a stáhne PDF k tisku na A4 (přeloží se na třetiny). V textech nikdy slovo z adresy,
+   jen „dárkové předplatné“; tykání. */
+
+const TITULEK = "Dárkové předplatné Šimrání: daruj péči o vztah";
+const POPIS =
+  "Vyber téma z Abecedy intimity, vytiskni si dárkové předplatné podcastu Šimrání doma na A4 a přelož. Platba na Forendors, kód a QR uvnitř.";
+
+// OG obrázek zatím výchozí (og-simrani.png), titulek a popis vlastní, ať sdílený odkaz neříká jen „Podcast o intimitě“.
+export const metadata: Metadata = {
+  title: TITULEK,
+  description: POPIS,
+  alternates: { canonical: "/poukaz" },
+  openGraph: {
+    title: TITULEK,
+    description: POPIS,
+    url: "/poukaz",
+    type: "website",
+    locale: "cs_CZ",
+    siteName: "Šimrání",
+    images: [{ url: "/og-simrani.png", width: 1200, height: 630, alt: "Šimrání, podcast o intimitě" }],
+  },
+  twitter: { card: "summary_large_image", title: TITULEK, description: POPIS, images: ["/og-simrani.png"] },
+};
+
+const FORENDORS = "https://www.forendors.cz/simrani.cz";
+const NB = " ";
+const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
+const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
+const PIVOT = "m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]";
+const PILULKA_ZLATA =
+  "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
+const PILULKA_OBRYS =
+  "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[var(--gold-25)] text-[15px] font-medium text-[var(--cream)] hover:border-[var(--gold)] hover:text-[var(--gold)] hover:-translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
+
+const CENY = [
+  { delka: "Měsíc", cena: `248${NB}Kč` },
+  { delka: "Půl roku", cena: `1${NB}488${NB}Kč` },
+  { delka: "Rok", cena: `2${NB}976${NB}Kč`, zvyraznit: true },
+];
+
+const CISLA = [
+  { cislo: `přes${NB}300`, popis: "dílů" },
+  { cislo: "45", popis: `pojmů od A${NB}do${NB}Ž` },
+  { cislo: "A4", popis: `obyčejný papír z${NB}tiskárny` },
+  { cislo: `24.${NB}12.`, popis: `vytiskneš i${NB}na Štědrý den` },
+];
+
+const FAQ: { o: string; a: React.ReactNode }[] = [
+  { o: "Musím mít účet na Forendors?", a: "Když dárek jen kupuješ, nemusíš. Obdarovaný se zaregistruje až při uplatnění kódu." },
+  { o: "Jak dlouho kód platí?", a: "Aktivační kód není časově omezený." },
+  { o: "Co když už obdarovaný Šimrání předplácí?", a: "Nepřijde o nic. Kód mu předplatné prodlouží." },
+  { o: "Na jakou tiskárnu?", a: `Na jakoukoli doma nebo v${NB}práci. Obyčejná A4 na výšku, měřítko 100${NB}%. Přelož podle čárek na okraji.` },
+  { o: "Neuvidí obdarovaný hned, o čem to je?", a: "Když zapneš diskrétní líc, téma bude až uvnitř přeloženého listu." },
+  {
+    o: "Dostanu fakturu?",
+    a: (
+      <>
+        Při objednávce na Forendors zaškrtni <span className="text-[var(--cream)] font-normal">Chci vystavit daňový doklad</span>.
+      </>
+    ),
+  },
+  { o: "Můžu darovat víc předplatných naráz?", a: `Ano, v${NB}objednávce nastavíš, pro kolik předplatitelů kupuješ. Pro každý kód si stáhni vlastní PDF.` },
+  { o: "Jak zaplatím?", a: "Kartou, převodem, nebo přes Google Pay, vše přímo na Forendors." },
+];
+
+function Sipka({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+function Cta() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a href="#temata" className={PILULKA_ZLATA}>
+        Vybrat téma
+      </a>
+      <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>
+        Darovat na Forendors
+        <Sipka />
+        <span className="sr-only">(otevře se v nové záložce)</span>
+      </a>
+    </div>
+  );
+}
+
+export default function PoukazPage() {
+  return (
+    <main id="poukaz-stranka" className={`${frauncesKurziva.variable} ${greatVibes.variable} overflow-x-clip`}>
+      {/* Mini hlavička */}
+      <header className="px-5 md:px-12 pt-6 md:pt-8">
+        <div className="max-w-[1180px] mx-auto">
+          <Link href="/" className="group inline-flex items-center gap-2 font-headline text-[20px] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 text-[var(--gold)] transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            Šimrání
+          </Link>
+        </div>
+      </header>
+
+      {/* 1. Hero */}
+      <section className="relative px-5 md:px-12 pt-10 md:pt-16 pb-16 md:pb-[100px]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(107,26,51,0.55) 0%, rgba(26,10,20,0) 70%)" }}
+        />
+        <div className="relative max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-12 lg:gap-10 items-center">
+          <AnimatedSection className="flex flex-col gap-6 md:gap-7">
+            <div className={KICKER}>Dárkové předplatné podcastu</div>
+            <h1 className="m-0 font-headline font-normal text-[56px] sm:text-[72px] md:text-[96px] leading-[0.98] text-[var(--cream)]">
+              Daruj
+              <span className="block text-[var(--gold)]" style={KURZIVA}>
+                péči o{NB}vztah
+              </span>
+            </h1>
+            <p className={PIVOT}>
+              Intimita se dá naučit. <strong className="font-semibold text-[var(--cream)]">Tady je abeceda.</strong>
+            </p>
+            <p className="m-0 max-w-[540px] text-[15px] md:text-[17px] leading-[1.65] text-[var(--cream-60)]">
+              Dárkové předplatné Šimrání otevře šest let rozhovorů o{NB}vztazích, sexu a{NB}intimitě. Vybereš téma, vytiskneš ho doma na obyčejnou A4 a{NB}přeložíš. Obdarovaný naskenuje QR a{NB}začne přesně tam, kde ho to zajímá.
+            </p>
+            <ul className="list-none m-0 p-0 grid grid-cols-3 gap-2.5 md:gap-3 max-w-[520px]">
+              {CENY.map((c) => (
+                <li
+                  key={c.delka}
+                  className={`flex flex-col gap-1 rounded-[4px] px-3.5 md:px-4 py-3 md:py-3.5 bg-[var(--wine-bg)] border ${
+                    c.zvyraznit ? "border-[var(--gold)] shadow-[0_12px_34px_rgba(197,155,104,0.14)]" : "border-[var(--gold-10)]"
+                  }`}
+                >
+                  <span className="text-[12px] md:text-[13px] text-[var(--cream-60)]">{c.delka}</span>
+                  <span className="font-headline text-[19px] md:text-[23px] leading-none text-[var(--cream)] whitespace-nowrap">{c.cena}</span>
+                </li>
+              ))}
+            </ul>
+            <Cta />
+            <p className="m-0 max-w-[520px] text-[12px] md:text-[13px] leading-[1.6] text-[var(--cream-35)]">
+              Platíš přímo na Forendors kartou, převodem nebo přes Google Pay. Registrace není potřeba.
+            </p>
+          </AnimatedSection>
+          <Vejir />
+        </div>
+      </section>
+
+      {/* 2. Pruh čísel */}
+      <section aria-label="Šimrání v číslech" className="px-5 md:px-12">
+        <AnimatedSection className="max-w-[1180px] mx-auto">
+          <ul className="list-none m-0 p-0 grid grid-cols-2 md:grid-cols-4 border-y border-[var(--gold-10)]">
+            {CISLA.map((c, i) => (
+              <li
+                key={c.popis}
+                className={`flex flex-col gap-1.5 py-7 md:py-9 px-3 md:px-6 ${i % 2 ? "border-l" : ""} ${i === 2 ? "md:border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} border-[var(--gold-10)]`}
+              >
+                <span className="font-headline text-[34px] md:text-[48px] leading-none text-[var(--gold)] whitespace-nowrap">{c.cislo}</span>
+                <span className="text-[13px] md:text-[14px] leading-[1.4] text-[var(--cream-60)]">{c.popis}</span>
+              </li>
+            ))}
+          </ul>
+        </AnimatedSection>
+      </section>
+
+      {/* 3. Témata a 4. generátor */}
+      <TemataADarek />
+
+      {/* 5. Máš dárkové předplatné? */}
+      <section id="mam-predplatne" className="scroll-mt-4 px-5 md:px-12 py-16 md:py-[110px]">
+        <div className="max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
+          <AnimatedSection className="flex flex-col gap-4">
+            <div className={KICKER}>Pro obdarované</div>
+            <h2 className={H2}>
+              Máš dárkové <span className="block text-[var(--gold)]" style={KURZIVA}>předplatné?</span>
+            </h2>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1} className="flex flex-col gap-8">
+            <ol className="list-none m-0 p-0 flex flex-col gap-5">
+              {[
+                <>
+                  Naskenuj QR, kód se vyplní sám. Nebo otevři{" "}
+                  <a href="https://www.forendors.cz/mamkod" target="_blank" rel="noopener noreferrer" className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)]">
+                    forendors.cz/mamkod
+                  </a>
+                  .
+                </>,
+                <>Přihlas se na Forendors a{NB}kód odešli.</>,
+                <>Pusť si první díl a{NB}začni u{NB}svého tématu.</>,
+              ].map((t, i) => (
+                <li key={i} className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-3 items-baseline">
+                  <span aria-hidden className="font-headline text-[34px] leading-none text-[var(--gold)]" style={KURZIVA}>
+                    {i + 1}
+                  </span>
+                  <span className="text-[16px] md:text-[18px] leading-[1.55] text-[var(--cream)]">{t}</span>
+                </li>
+              ))}
+            </ol>
+            <Uplatnit />
+            <Link href="/intimita" className="inline-flex items-center gap-2 text-[15px] font-medium text-[var(--gold)] hover:text-[var(--cream)] transition-colors self-start">
+              Otevřít Abecedu intimity
+              <span aria-hidden>→</span>
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* 6. Časté otázky */}
+      <section className="px-5 md:px-12 pb-16 md:pb-[110px]">
+        <div className="max-w-[860px] mx-auto flex flex-col gap-8">
+          <AnimatedSection>
+            <h2 className="m-0 font-headline font-normal text-[32px] md:text-[44px] leading-[1.1] text-[var(--cream)]">Časté otázky</h2>
+          </AnimatedSection>
+          <div className="border-t border-[var(--gold-10)]">
+            {FAQ.map((f, i) => (
+              <details key={f.o} open={i === 0} className="group border-b border-[var(--gold-10)]">
+                <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[19px] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]">
+                  {f.o}
+                  <span aria-hidden className="shrink-0 w-7 h-7 rounded-full border border-[var(--gold-25)] flex items-center justify-center text-[var(--gold)] transition-transform duration-300 group-open:rotate-45">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="m-0 pb-6 pr-12 text-[15px] md:text-[16px] leading-[1.65] text-[var(--cream-60)]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Závěr */}
+      <section className="relative px-5 md:px-12 py-16 md:py-[120px] bg-[var(--wine-bg)] overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 bottom-[-160px] w-[620px] h-[620px] rounded-full"
+          style={{ background: "radial-gradient(circle, rgba(107,26,51,0.5) 0%, rgba(42,15,38,0) 70%)" }}
+        />
+        <div className="relative max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-end">
+          <AnimatedSection>
+            <figure className="m-0 flex flex-col gap-5">
+              <blockquote className="m-0 font-headline text-[30px] sm:text-[38px] md:text-[52px] leading-[1.12] text-[var(--cream)]" style={KURZIVA}>
+                <span className="text-[var(--gold)]">„</span>…když se o{NB}tom nedokážete pobavit, tak se toho moc nestane.<span className="text-[var(--gold)]">“</span>
+              </blockquote>
+              <figcaption className="text-[13px] md:text-[14px] tracking-[0.5px] text-[var(--cream-60)]">Markéta Fáberová, Infojeskyňka /02</figcaption>
+            </figure>
+          </AnimatedSection>
+          <AnimatedSection delay={0.1} className="flex flex-col gap-7">
+            <h2 className="m-0 font-headline font-normal text-[40px] md:text-[56px] leading-[1.04] text-[var(--cream)]">
+              Daruj <span className="block text-[var(--gold)]" style={KURZIVA}>začátek rozhovoru</span>
+            </h2>
+            <Cta />
+          </AnimatedSection>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
