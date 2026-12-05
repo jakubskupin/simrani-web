@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-04T05:31",
+ "aktualizovano": "2026-12-05T13:13",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 60
+   "pocet": 59
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 69
+   "pocet": 70
   },
   {
    "id": "dianavera",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 20
+   "pocet": 18
   },
   {
    "id": "tartaros",
@@ -917,8 +917,7 @@
    "typ": "sraz",
    "temata": [
     "bdsm"
-   ],
-   "cena": "100 Kč"
+   ]
   },
   {
    "id": "umenimilovani:2026-12-05-https://www.umenimilovani.cz/joni-a-vajra-leceni-oziveni-a-vaginalni-mapovani/",
@@ -2973,6 +2972,20 @@
     "Výcvik"
    ],
    "pozn": "dlouhodobý kurz, do 26. 5. 2027"
+  },
+  {
+   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-03-05",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Jam",
+   "od": "2027-03-05T18:00",
+   "do": "2027-03-06T00:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:gote-breze-2027",
