@@ -4,12 +4,46 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { vazby, type Poukaz } from "@/data/poukazy";
 import type { Tip } from "./tipy";
+import { KURZIVA } from "./Lic";
 
 /* Tip k tématu pod mřížkou, vztažený k právě vybrané kartě (Jakub 5. 12. 2026). Jeden blok, ne text pod každou kartou.
    Akce, které teprve začnou, se vybírají až v prohlížeči (do té doby se blok akcí nevykreslí, hydratace sedí). */
 
-const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
 const NOVA = "(otevře se v nové záložce)";
+
+/* Nadpis „Když se <slovo> chytne“ s klíčovým slovem vybrané karty (Jakub 5. 12. 2026). U množného čísla „chytnou“,
+   u témat, kde by „chytne“ vyznělo opačně (žárlivost, LGBTQ+, hosté), zůstává obecné „téma“. */
+const NADPIS_TIPU: Record<string, { slovo: string; sloveso?: string }> = {
+  komunikace: { slovo: "mluvení o sexu" },
+  konsent: { slovo: "ptaní" },
+  enm: { slovo: "ENM" },
+  terapie: { slovo: "terapie" },
+  tantra: { slovo: "tantra" },
+  masaz: { slovo: "masáž" },
+  orgasmus: { slovo: "rozkoš" },
+  nahota: { slovo: "nahota" },
+  dirtytalk: { slovo: "dirty talk" },
+  pomucky: { slovo: "pomůcky", sloveso: "chytnou" },
+  shibari: { slovo: "shibari" },
+  bdsm: { slovo: "BDSM" },
+  dominance: { slovo: "dominance a submise", sloveso: "chytnou" },
+  spanking: { slovo: "spanking" },
+  stopka: { slovo: "hra se stopkou" },
+  latex: { slovo: "latex" },
+  dresscode: { slovo: "dresscode" },
+  swingers: { slovo: "swingování" },
+  clawdering: { slovo: "clawdering" },
+  randeni: { slovo: "randění" },
+  rozvod: { slovo: "nový začátek" },
+  mista: { slovo: "workshopy", sloveso: "chytnou" },
+  playparty: { slovo: "play party" },
+  feminismus: { slovo: "feminismus" },
+  abeceda: { slovo: "abeceda" },
+};
+const nadpisTipu = (slug: string) => {
+  const n = NADPIS_TIPU[slug];
+  return { slovo: n?.slovo ?? "téma", sloveso: n?.sloveso ?? "chytne" };
+};
 
 /* Čas prohlížeče pro výběr budoucích akcí: na serveru null (akce se nevykreslí), v prohlížeči jednou změřený okamžik. */
 let casKlienta: number | null = null;
@@ -31,6 +65,7 @@ export function TipKTematu({ p, tip }: { p: Poukaz; tip?: Tip }) {
 
   const lide = tip?.lide ?? [];
   const akce = ted === null ? [] : (tip?.akce ?? []).filter((a) => new Date(a.od).getTime() > ted).slice(0, 2);
+  const nadpis = nadpisTipu(p.slug);
   const cesta = p.url.replace(/^simrani\.cz/, "") || "/";
 
   return (
@@ -39,15 +74,11 @@ export function TipKTematu({ p, tip }: { p: Poukaz; tip?: Tip }) {
       className="rounded-[4px] border border-[var(--gold-10)] bg-[var(--wine-bg)] px-5 py-7 md:px-10 md:py-10 flex flex-col gap-7 md:gap-8"
     >
       <div className="flex flex-col gap-3 max-w-[720px]">
-        <div className={KICKER}>
-          Tip k tématu
-          {tip?.pojem && <span className="text-[var(--cream-60)] normal-case tracking-[0.5px]"> · {tip.pojem}</span>}
-        </div>
-        <h3 id="tip-k-tematu" className="m-0 font-headline font-normal text-[28px] md:text-[36px] leading-[1.1] text-[var(--cream)]">
-          Když se téma chytne
+        <h3 id="tip-k-tematu" className="m-0 font-headline font-normal text-[28px] md:text-[36px] leading-[1.15] text-[var(--cream)]">
+          Když se <span style={{ ...KURZIVA, color: "var(--gold)" }}>{nadpis.slovo}</span> {nadpis.sloveso}
         </h3>
         <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">
-          K dárkovému předplatnému můžeš připsat slib: když se téma chytne, zaplatíš i{" "}workshop, sezení nebo pomůcku.
+          K dárkovému předplatnému můžeš připsat slib, že zaplatíš i{"\u00A0"}workshop, sezení nebo pomůcku.
         </p>
       </div>
 
