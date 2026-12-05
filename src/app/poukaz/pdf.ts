@@ -7,6 +7,7 @@ import { PDFDocument } from "pdf-lib";
 import QRCode from "qrcode";
 import { DISKRETNI, kickerLice, mezeraPo, vazby, type Delka, type Poukaz } from "@/data/poukazy";
 import { BARVY, MIRY } from "./navrh";
+import { S_GLYF, S_SLEPOTISK } from "./sGlyf";
 
 const W = 2480;
 const H = 3508;
@@ -273,6 +274,23 @@ function kresliLic(ctx: Ctx, z: ZadaniPdf, pisma: Pisma, zrno: HTMLImageElement 
     [1, "rgba(61,15,31,0.85)"],
   ]);
 
+  // Velké vytlačené Š (varianta 32-1): stín vpravo dole, světlo vlevo nahoře, plocha navrch, pod zrnem
+  const S = S_SLEPOTISK;
+  const meritko = (S.vyska * u) / S_GLYF.h;
+  const glyf = new Path2D(S_GLYF.d);
+  const vrstva = (dx: number, dy: number, barva: string, alfa: number) => {
+    ctx.save();
+    ctx.translate(fx + (S.x + dx) * u, fy + (S.y + dy) * u);
+    ctx.scale(meritko, meritko);
+    ctx.globalAlpha = alfa;
+    ctx.fillStyle = barva;
+    ctx.fill(glyf);
+    ctx.restore();
+  };
+  vrstva(S.posun, S.posun, S.stin.barva, S.stin.alfa);
+  vrstva(-S.posun, -S.posun, S.svetlo.barva, S.svetlo.alfa);
+  vrstva(0, 0, S.plocha, 1);
+
   if (zrno) {
     // background-size: cover
     const k = Math.max(fw / zrno.width, fh / zrno.height);
@@ -282,16 +300,6 @@ function kresliLic(ctx: Ctx, z: ZadaniPdf, pisma: Pisma, zrno: HTMLImageElement 
     ctx.drawImage(zrno, fx + (fw - zw) / 2, fy + (fh - zh) / 2, zw, zh);
     ctx.globalAlpha = 1;
   }
-
-  // Velké Š tón v tónu (jako na webu: velikost 62, vpravo −9, nahoře −14, řádek 1)
-  const fontS = pf("italic", 400, MIRY.s * u, pisma.kurziva);
-  ctx.fillStyle = BARVY.zare;
-  ctx.globalAlpha = MIRY.sOpacita;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "alphabetic";
-  pis(ctx, fontS, "Š", fx + fw + 9 * u, fy - 14 * u + 0.86 * MIRY.s * u);
-  ctx.globalAlpha = 1;
-  ctx.textAlign = "left";
 
   const x = fx + MIRY.padX * u;
   const horni = fy + MIRY.padY * u;

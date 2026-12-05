@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { DISKRETNI, kickerLice, mezeraPo, vazby, headlineText, type Delka, type Poukaz } from "@/data/poukazy";
 import { BARVY, MIRY } from "./navrh";
+import { S_GLYF, S_SLEPOTISK } from "./sGlyf";
 
 /* Líc dárkového předplatného (210 × 99 mm). Škáluje se podle šířky: všechny míry jsou v cqw kontejneru.
    Zákazy (Jakub 5. 12. 2026): žádný stín pod textem, kovový přechod v písmu, zlaté ovály, pečeti ani mašle.
@@ -47,20 +48,35 @@ export function Lic({
       className={`@container relative block w-full aspect-[210/99] overflow-hidden select-none text-left ${className}`}
       style={{ background: POZADI_LICE }}
     >
+      {/* Velké vytlačené Š (varianta 32-1): stín vpravo dole, světlo vlevo nahoře, plocha navrch, ořízlé hranou */}
+      {[
+        { d: S_SLEPOTISK.posun, barva: S_SLEPOTISK.stin.barva, alfa: S_SLEPOTISK.stin.alfa },
+        { d: -S_SLEPOTISK.posun, barva: S_SLEPOTISK.svetlo.barva, alfa: S_SLEPOTISK.svetlo.alfa },
+        { d: 0, barva: S_SLEPOTISK.plocha, alfa: 1 },
+      ].map((v, i) => (
+        <svg
+          key={i}
+          aria-hidden
+          viewBox={`0 0 ${S_GLYF.w} ${S_GLYF.h}`}
+          preserveAspectRatio="none"
+          className="absolute pointer-events-none"
+          style={{
+            left: cqw(S_SLEPOTISK.x + v.d),
+            top: cqw(S_SLEPOTISK.y + v.d),
+            height: cqw(S_SLEPOTISK.vyska),
+            width: cqw((S_SLEPOTISK.vyska * S_GLYF.w) / S_GLYF.h),
+            opacity: v.alfa,
+          }}
+        >
+          <path d={S_GLYF.d} fill={v.barva} />
+        </svg>
+      ))}
       {/* Zrno papíru přes celé pole */}
       <span
         aria-hidden
         className="absolute inset-0 pointer-events-none"
         style={{ backgroundImage: "url(/poukaz/zrno-svetle.png)", backgroundSize: "cover", opacity: 0.35 }}
       />
-      {/* Velké Š tón v tónu, ořízlé pravou hranou */}
-      <span
-        aria-hidden
-        className="absolute leading-none pointer-events-none"
-        style={{ ...KURZIVA, fontSize: cqw(MIRY.s), right: cqw(-9), top: cqw(-14), color: BARVY.zare, opacity: MIRY.sOpacita }}
-      >
-        Š
-      </span>
 
       <span
         className="absolute flex flex-col justify-between"
