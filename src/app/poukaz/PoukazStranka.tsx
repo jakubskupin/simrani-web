@@ -5,7 +5,7 @@ import { frauncesKurziva, greatVibes } from "./fonty";
 import { KURZIVA } from "./Lic";
 import { HeroSmycka } from "./HeroSmycka";
 import { HeroFoto } from "./HeroFoto";
-import { HeroObal, HeroPlay } from "./HeroPrehravani";
+import { HeroObal, HeroPlay, HeroSipka } from "./HeroPrehravani";
 import { HeroVysvetleni } from "./HeroVysvetleni";
 import { TemataADarek } from "./TemataADarek";
 import { tipyKaret } from "./tipy";
@@ -232,20 +232,8 @@ export function PoukazStranka({
             )}
           </div>
         </div>
-        {/* Od 640 px místo odkazu „Vybrat grafiku s tématem“ šipka dolů k tématům (rám 50-5); na telefonu ne. Text od xl na středu
-            celé první obrazovky (pb o výšku hlavičky), pod ním tak zbývá místo pro šipku (Jakub 6. 12. večer). */}
-        {foto && (
-          <a
-            href="#temata"
-            className="hidden sm:flex absolute z-10 left-1/2 -translate-x-1/2 bottom-4 w-12 h-12 items-center justify-center text-[var(--cream-60)] hover:text-[var(--cream)] hover:translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
-          >
-            <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M12 5v14" />
-              <path d="m19 12-7 7-7-7" />
-            </svg>
-            <span className="sr-only">Vybrat grafiku s{NB}tématem</span>
-          </a>
-        )}
+        {/* Šipka dolů k tématům až po přehrání smyčky, i na telefonu (Jakub 6. 12. večer). */}
+        {foto && <HeroSipka />}
       </section>
       </HeroObal>
 

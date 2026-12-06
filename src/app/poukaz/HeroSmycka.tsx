@@ -28,7 +28,7 @@ type Heslo = { od: number; do: number; text: string; slova: { od: number; slovo:
 
 export const HESLA: Heslo[] = [
   { od: 0.15, do: 4.45, text: "Vyber téma", slova: [{ od: 0.15, slovo: "komunikace" }, { od: 1.5, slovo: "tantra" }, { od: 3.2, slovo: "masáž" }] },
-  { od: 4.8, do: 8.4, text: "Vepiš", slova: [{ od: 4.8, slovo: "věnování" }] },
+  { od: 4.8, do: 8.4, text: "Napiš", slova: [{ od: 4.8, slovo: "věnování" }] },
   { od: 8.6, do: 12.45, text: "Vytiskni a", slova: [{ od: 8.6, slovo: "přelož" }] },
   { od: 12.65, do: 13.45, text: "Hotovo, teď", slova: [{ od: 12.65, slovo: "daruj" }] },
 ];
@@ -153,7 +153,7 @@ export function HeroSmycka({
           <Popisek t={t} />
         </div>
       )}
-      {popisky && <p className="sr-only">Jak to funguje: vyber téma, vepiš věnování, vytiskni na A4, přelož a daruj.</p>}
+      {popisky && <p className="sr-only">Jak to funguje: vyber téma, napiš věnování, vytiskni na A4, přelož a daruj.</p>}
       <style>{`
         ${MASKA_MOBIL}
         .hero-smycka video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }

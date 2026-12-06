@@ -301,7 +301,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
               </div>
             </Krok>
 
-            <Krok n={2} nadpis="Vepiš jména a kód" className="lg:col-start-1 lg:row-start-2">
+            <Krok n={2} nadpis="Napiš jména a kód" className="lg:col-start-1 lg:row-start-2">
               <div className="grid sm:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className={LABEL}>Pro koho</span>

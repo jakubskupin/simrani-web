@@ -18,8 +18,8 @@ const STYL = `
 .hero-foto img { transition: opacity .5s ease; }
 .hero-video { position: absolute; left: 0; width: 100%; height: 75vw; top: calc((min(147vw, 68svh) - 75vw) / 2 - 20px); object-fit: cover; opacity: 0; transition: opacity .5s ease;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%); }
-[data-stav="hraje"] .hero-video, [data-stav="pauza"] .hero-video { opacity: 1; }
-[data-stav="hraje"] .hero-foto img, [data-stav="pauza"] .hero-foto img { opacity: 0; }
+[data-stav="hraje"] .hero-video, [data-stav="pauza"] .hero-video, [data-stav="dozniva"] .hero-video { opacity: 1; }
+[data-stav="hraje"] .hero-foto img, [data-stav="pauza"] .hero-foto img, [data-stav="dozniva"] .hero-foto img { opacity: 0; }
 @media (min-width: 640px) { .hero-video { top: 0; height: 100%; object-position: 75% 50%; -webkit-mask-image: none; mask-image: none; } }
 @media (min-width: 1280px) { .hero-video { width: max(100%, calc(113.6% - 23px)); max-width: none; object-position: 25% 50%; } }
 .hero-foto { height: min(147vw, 68svh); }

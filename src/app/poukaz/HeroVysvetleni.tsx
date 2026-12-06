@@ -14,7 +14,7 @@ type Krok = { od: number; text: string; slova: { od: number; slovo: string }[] }
 
 const KROKY: Krok[] = [
   { od: 0.15, text: "Vyber téma:", slova: [{ od: 0.15, slovo: "komunikace" }, { od: 1.5, slovo: "tantra" }, { od: 3.2, slovo: "masáž" }] },
-  { od: 4.8, text: "Vepiš", slova: [{ od: 4.8, slovo: "věnování" }] },
+  { od: 4.8, text: "Napiš", slova: [{ od: 4.8, slovo: "věnování" }] },
   { od: 8.6, text: "Vytiskni a", slova: [{ od: 8.6, slovo: "přelož" }] },
   { od: 12.65, text: "Hotovo. Teď", slova: [{ od: 12.65, slovo: "daruj" }] },
 ];

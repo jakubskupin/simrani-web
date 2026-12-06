@@ -10,10 +10,12 @@ import { KURZIVA } from "./Lic";
    hraje jednou s popisky kroků a na konci se vrátí fotka s „Přehrát znovu“. Žádné okno ani kinový režim.
    Video se stahuje až po kliknutí (preload none), načtení stránky se nemění. */
 
-type Stav = "klid" | "nacita" | "hraje" | "pauza" | "konec";
-/** Konec hesla „Hotovo, teď daruj“; dál smyčka už jen prolíná zpátky na začátek. */
-const KONEC = 13.45;
-const DELKA = "13 s";
+type Stav = "klid" | "nacita" | "hraje" | "pauza" | "dozniva" | "konec";
+/** Mašle je hotová kolem 13,8 s a drží do 15,2 s, pak smyčka prolíná na začátek (změřeno ze snímků 6. 12.; komentář
+    v HeroSmycka „prolnutí od 13,4 s“ nesedí). Hraje se do 15,2 s a na hotové mašli se ještě 0,8 s počká (Jakub: „nechat
+    sekundu dvě na mašli“), pak se vrátí fotka. */
+const KONEC = 15.2;
+const DOZNENI_MS = 800;
 const TELEFON = "(max-width: 639px)";
 
 type Kontext = { stav: Stav; setStav: (s: Stav) => void; video: RefObject<HTMLVideoElement | null> };
@@ -77,7 +79,7 @@ export function HeroPlay() {
       if (!v) return;
       if (v.currentTime >= KONEC || v.ended) {
         v.pause();
-        c.setStav("konec");
+        c.setStav("dozniva");
         return;
       }
       setT(v.currentTime);
@@ -85,6 +87,12 @@ export function HeroPlay() {
     };
     id = requestAnimationFrame(krok);
     return () => cancelAnimationFrame(id);
+  }, [c, c?.stav]);
+
+  useEffect(() => {
+    if (!c || c.stav !== "dozniva") return;
+    const id = window.setTimeout(() => c.setStav("konec"), DOZNENI_MS);
+    return () => window.clearTimeout(id);
   }, [c, c?.stav]);
 
   if (!c) return null;
@@ -109,7 +117,7 @@ export function HeroPlay() {
     v.play().then(() => c.setStav("hraje")).catch(() => c.setStav("klid"));
   };
 
-  const prehrava = stav === "hraje" || stav === "pauza";
+  const prehrava = stav === "hraje" || stav === "pauza" || stav === "dozniva";
   const h = [...HESLA].reverse().find((x) => t >= x.od) ?? HESLA[0];
   const slovo = [...h.slova].reverse().find((s) => t >= s.od) ?? h.slova[0];
   const popis = stav === "hraje" ? "Pozastavit" : stav === "pauza" ? "Pokračovat v přehrávání" : stav === "konec" ? "Přehrát znovu, jak dárek vznikne" : "Přehrát, jak dárek vznikne";
@@ -128,7 +136,7 @@ export function HeroPlay() {
           stav === "nacita" ? "animate-pulse" : ""
         }`}
       >
-        {stav === "hraje" ? <IkonaPauza /> : stav === "konec" ? <IkonaZnovu /> : <IkonaPlay />}
+        {stav === "hraje" ? <IkonaPauza /> : stav === "konec" || stav === "dozniva" ? <IkonaZnovu /> : <IkonaPlay />}
       </span>
       {prehrava ? (
         <span className="inline-flex items-baseline gap-2 min-w-[150px] xl:min-w-[190px]" aria-hidden>
@@ -143,11 +151,31 @@ export function HeroPlay() {
           />
         </span>
       ) : (
-        <span className="inline-flex items-baseline gap-2">
-          <span className="text-[15px] xl:text-[16px] text-[var(--cream)]">{stav === "konec" ? "Přehrát znovu" : "Přehraj si, jak dárek vznikne"}</span>
-          {stav !== "konec" && <span className="text-[12px] xl:text-[13px] text-[var(--cream-60)]">{DELKA}</span>}
-        </span>
+        <span className="text-[15px] xl:text-[16px] text-[var(--cream)]">{stav === "konec" ? "Přehrát znovu" : "Přehraj si, jak dárek vznikne"}</span>
       )}
     </button>
+  );
+}
+
+/** Šipka dolů k tématům: ukáže se až po přehrání smyčky, na desktopu i telefonu (Jakub 6. 12. večer).
+    Telefon vpravo v řádku tlačítka Darovat, od 640 px dole uprostřed. */
+export function HeroSipka() {
+  const c = useContext(Ctx);
+  const videt = c?.stav === "konec";
+  return (
+    <a
+      href="#temata"
+      aria-hidden={!videt}
+      tabIndex={videt ? 0 : -1}
+      className={`absolute z-20 right-5 bottom-7 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-4 flex w-12 h-12 items-center justify-center text-[var(--cream-60)] hover:text-[var(--cream)] hover:translate-y-0.5 transition-all duration-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)] ${
+        videt ? "opacity-100 visible" : "opacity-0 invisible"
+      }`}
+    >
+      <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </svg>
+      <span className="sr-only">Vybrat grafiku s tématem</span>
+    </a>
   );
 }
