@@ -4,6 +4,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { frauncesKurziva, greatVibes } from "./fonty";
 import { KURZIVA } from "./Lic";
 import { HeroSmycka } from "./HeroSmycka";
+import { HeroFoto } from "./HeroFoto";
 import { HeroVysvetleni } from "./HeroVysvetleni";
 import { TemataADarek } from "./TemataADarek";
 import { tipyKaret } from "./tipy";
@@ -97,7 +98,8 @@ function SipkaSkok({ nahoru = false }: { nahoru?: boolean }) {
    b = druhá hypotéza (/poukaz/cta-b): hlavní je výběr tématu na stránce, platba tichý odkaz. */
 export type VariantaCta = "a" | "b";
 
-function Cta({ varianta = "a", nahoru = false }: { varianta?: VariantaCta; nahoru?: boolean }) {
+/* jenDarovat: hero s fotkou (rám 50-5 a 50-4, Jakub 6. 12.) má jen pilulku; na desktopu místo odkazu šipka dolů, na telefonu nic. */
+function Cta({ varianta = "a", nahoru = false, jenDarovat = false }: { varianta?: VariantaCta; nahoru?: boolean; jenDarovat?: boolean }) {
   const darovat = (trida: string, text: string) => (
     <a href={FORENDORS_DAR} target="_blank" rel="noopener noreferrer" className={trida}>
       <Darek />
@@ -110,11 +112,13 @@ function Cta({ varianta = "a", nahoru = false }: { varianta?: VariantaCta; nahor
     <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-7">
       {varianta === "a" ? (
         <>
-          {darovat(PILULKA_ZLATA, "Darovat na Forendors")}
+          {darovat(PILULKA_ZLATA, "Darovat přes Forendors")}
+          {!jenDarovat && (
           <a href="#temata" className={ODKAZ_AKCE}>
             <SipkaSkok nahoru={nahoru} />
             Vybrat grafiku s{NB}tématem
           </a>
+          )}
         </>
       ) : (
         <>
@@ -122,7 +126,7 @@ function Cta({ varianta = "a", nahoru = false }: { varianta?: VariantaCta; nahor
             Vybrat téma
             <SipkaSkok nahoru={nahoru} />
           </a>
-          {darovat(ODKAZ_AKCE, "Rovnou darovat na Forendors")}
+          {darovat(ODKAZ_AKCE, "Rovnou darovat přes Forendors")}
         </>
       )}
     </div>
@@ -146,11 +150,8 @@ export function PoukazStranka({
     <div className="flex flex-col gap-5 md:gap-6">
       <div className="max-w-[460px]">
         <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-          {/* Pod 1280 px text z rámu 48-1 („Dárkové předplatné“ už je pod logem), desktop beze změny. */}
-          <span className="xl:hidden">Předplatné podcastu s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou.</span>
-          <span className="hidden xl:inline">
-            Dárkové předplatné s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou, vytiskneš ji i{NB}na Štědrý den.
-          </span>
+          {/* Text z rámu 48-1 na všech šířkách („Dárkové předplatné“ je pod logem), desktop podle rámu 50-5 (Jakub 6. 12.). */}
+          Předplatné podcastu s{NB}tématem, které{NB}pro{NB}ni{NB}vybereš. Grafiku{NB}máš{NB}hotovou.
         </p>
       </div>
       <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] md:text-[14px] text-[var(--cream-60)]">
@@ -166,17 +167,19 @@ export function PoukazStranka({
       </p>
     </div>
   );
+  /* Hero s fotkou (rámy 50-5 a 50-4, Jakub 6. 12. večer); varianty b2 až b4 a /poukaz/sd drží smyčku. */
+  const foto = varianta === "a" && !video;
   const textHeroa = (prostredek: React.ReactNode) => (
     <AnimatedSection className="flex flex-col gap-6 md:gap-7 max-w-[600px] xl:max-w-[520px]">
       {/* Nadpis nejvýš na 3 řádky, „Uvidí, že jí nasloucháš“ vždy celé na jednom (Jakub 6. 12.); velikost podle šířky okna. */}
       <h1 className="m-0 font-headline font-normal text-[clamp(28px,8vw,48px)] md:text-[48px] xl:text-[50px] leading-[1.06] text-[var(--cream)]">
-        Neuvidí dárek na{NB}poslední chvíli.
+        Neuvidí dárek na{NB}poslední{NB}chvíli.
         <span className="block whitespace-nowrap text-[var(--gold)]" style={KURZIVA}>
           Uvidí, že jí nasloucháš
         </span>
       </h1>
       {prostredek}
-      <Cta varianta={cta} />
+      <Cta varianta={cta} jenDarovat={foto && cta === "a"} />
     </AnimatedSection>
   );
   return (
@@ -184,30 +187,33 @@ export function PoukazStranka({
       {/* Mini hlavička */}
       {/* Mobilní hlavička podle rámu 48-1 v pen.dev (Jakub 6. 12. večer): pod 1280 px bez šipky zpět a pod logem
           šedé „Dárkové předplatné“; na telefonu leží přes horní okraj videa. Desktop beze změny. */}
+      {/* Fotka heroa leží i pod hlavičkou, proto společný obal. */}
+      <div className="relative">
+      {foto && <HeroFoto />}
+      {/* Hlavička bez šipky zpět a s „Dárkovým předplatným“ pod logem na všech šířkách (rám 50-5, Jakub 6. 12. večer). */}
       <header className="relative z-20 px-5 md:px-12 pt-[22px] sm:pt-6 md:pt-8">
         <div className="max-w-[1180px] mx-auto">
-          <Link href="/" className="group inline-flex items-center gap-2 font-headline text-[20px] leading-[1.3] md:text-[22px] xl:leading-normal text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
-            <svg viewBox="0 0 24 24" className="hidden xl:block w-4 h-4 text-[var(--gold)] transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
+          <Link href="/" className="inline-flex items-center font-headline text-[20px] leading-[1.3] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
             Šimrání
           </Link>
-          <p className="xl:hidden m-0 mt-[5px] text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
+          <p className="m-0 mt-[5px] text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
         </div>
       </header>
 
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
           Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
       {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
-      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-10 md:pb-12 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
+      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-10 md:pb-12 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-82px))]">
+        {!foto && (
         <div
           aria-hidden
           className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(107,26,51,0.55) 0%, rgba(26,10,20,0) 70%)" }}
         />
+        )}
         {/* Volné místo pod 1280 px se dělí nad a pod video: logo má prostor, video stojí mezi logem a textem. */}
         <div aria-hidden className="flex-1 xl:hidden" />
-        <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />
+        {!foto && <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />}
         {/* … a pod video, ať „Vybrat grafiku s tématem“ končí u přehybu (Jakub 6. 12. večer). */}
         <div aria-hidden className="flex-1 xl:hidden" />
         <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center">
@@ -219,7 +225,21 @@ export function PoukazStranka({
             )}
           </div>
         </div>
+        {/* Desktop: místo odkazu „Vybrat grafiku s tématem“ šipka dolů k tématům (rám 50-5). */}
+        {foto && (
+          <a
+            href="#temata"
+            className="hidden xl:flex absolute z-10 left-1/2 -translate-x-1/2 bottom-4 w-12 h-12 items-center justify-center text-[var(--cream-60)] hover:text-[var(--cream)] hover:translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+          >
+            <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+            <span className="sr-only">Vybrat grafiku s{NB}tématem</span>
+          </a>
+        )}
       </section>
+      </div>
 
       {/* 2. Pruh čísel */}
       <section aria-label="Šimrání v číslech" className="px-5 md:px-12">
