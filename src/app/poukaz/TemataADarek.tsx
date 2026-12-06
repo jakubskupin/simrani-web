@@ -24,7 +24,8 @@ const RODY: { id: Rod; label: string }[] = [
 ];
 const jeRod = (x: string | null): x is Rod => x === "ona" || x === "on";
 
-const FORENDORS = "https://www.forendors.cz/simrani.cz";
+/* Přímo dialog „Darovat předplatné Šimrání“, ne profil (zadání 45, 6. 12. večer; stejný odkaz dává Forendors jako tip na dárek). */
+const FORENDORS = "https://www.forendors.cz/darovat-predplatne?handle=simrani.cz";
 const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
 const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
 const LABEL = "text-[13px] text-[var(--cream-60)]";
@@ -225,7 +226,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-14 gap-y-12">
             <Krok n={1} nadpis="Zaplať na Forendors" className="lg:col-start-1 lg:row-start-1">
               <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">
-                Na profilu Šimrání klikni na Darovat předplatné a{"\u00A0"}vyber měsíc, půl roku, nebo rok. Kód ti přijde e-mailem.
+                Otevře se rovnou darování Šimrání. Vyber měsíc, půl roku, nebo rok, kód ti přijde e-mailem.
               </p>
               <div>
                 <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>

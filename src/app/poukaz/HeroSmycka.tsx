@@ -5,12 +5,16 @@ import { KURZIVA } from "./Lic";
 
 /* Smyčka z Blenderu (navrhy-poukazy/40-smycka, 14 s): list A4, výměna témat, věnování, složení, stuha.
    Je komponovaná pro text vlevo: dění leží v pravých 58 % obrazu. Od xl jde přes celou výšku heroa
-   zarovnaná vpravo, levý okraj se ztrácí do pozadí; pod xl je to blok nad textem s ořezem na pravou část.
+   zarovnaná vpravo, levý okraj se ztrácí do pozadí; pod xl je to blok nad textem s vlastním střihem (viz slot níže).
    Při prefers-reduced-motion zůstane jen první snímek a hesla se neukazují.
 
    Varianta s popisky (/poukaz/b2, Jakub 6. 12.: „psaná animace, heslovitě“): u videa se v rytmu smyčky
    píše krátké heslo. Časy odpovídají časové ose v smycka_blend.py (výměny 1,3 a 3,0 s, otočení 4,6 s,
    jména 6,1 až 8,3 s, skládání 8,5 až 12,5 s, stuha 12,6 s, prolnutí od 13,4 s). */
+
+/* Od sm je rámeček užší než okno: boky se ztrácí do pozadí stránky, spodek pod nadpis jako na telefonu. */
+const MASKA_BOKY =
+  "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent 100%)";
 
 const MASKA_XL =
   "linear-gradient(to right, transparent 0, #000 22%), linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%)";
@@ -74,16 +78,31 @@ function Popisek({ t }: { t: number }) {
 /** Událost s časem smyčky pro b3 (HeroVysvetleni čte, kdy skončí první průchod). */
 export const UDALOST_CASU = "simrani-smycka-cas";
 
+/* Slot na médium (Jakub 6. 12. večer, zadání 45): rámeček s pevným poměrem, do kterého jde vložit jakékoli
+   pozdější video. Od xl (1280 px) 16 : 9 vpravo přes výšku heroa jako dřív. Pod xl vlastní střih 4 : 3
+   s děním na středu (navrhy-poukazy/40-smycka/kamera_mobil.py: virtuální kamera nad bezztrátovými snímky,
+   záběr se podle fází přibližuje). Na telefonu přes celou šířku, výška nejvýš 36 % okna (na nízkých
+   telefonech se ořízne nahoře a dole, dění drží střední pás); od sm rámeček na střed se ztracenými boky.
+   Soubor vybírá prohlížeč podle <source media>, plakát je obrázek pod videem (<picture>), takže je
+   správný na obou šířkách i tehdy, když video nehraje. */
+const MEDIUM_DESKTOP = "(min-width: 1280px)";
+
 export function HeroSmycka({
   popisky = false,
   vysilat = false,
   video = "/poukaz/smycka-hero.mp4",
   poster = "/poukaz/smycka-hero-poster.jpg",
+  videoMobil = "/poukaz/smycka-hero-mobil.mp4",
+  posterMobil = "/poukaz/smycka-hero-mobil-poster.jpg",
 }: {
   popisky?: boolean;
   vysilat?: boolean;
+  /** Desktop od 1280 px, 16 : 9, dění vpravo (vlevo je text). */
   video?: string;
   poster?: string;
+  /** Pod 1280 px, 4 : 3, dění na středu. Když chybí, použije se desktopové video. */
+  videoMobil?: string | null;
+  posterMobil?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [t, setT] = useState(-1);
@@ -113,19 +132,16 @@ export function HeroSmycka({
     <div className="relative xl:static">
       <div
         aria-hidden
-        className="hero-smycka relative w-full h-[min(36svh,86vw)] sm:h-[min(38svh,50vw)] xl:aspect-auto xl:absolute xl:right-0 xl:top-1/2 xl:-translate-y-1/2 xl:h-[min(720px,100%,calc((100vw_-_610px)*0.97))] xl:w-auto overflow-hidden"
+        className="hero-smycka relative mx-auto w-full h-[min(75vw,36svh)] max-w-[calc(min(75vw,36svh)*1.6)] sm:h-[min(38svh,50vw)] sm:max-w-[calc(min(38svh,50vw)*1.6)] xl:mx-0 xl:max-w-none xl:absolute xl:right-0 xl:top-1/2 xl:-translate-y-1/2 xl:h-[min(720px,100%,calc((100vw_-_610px)*0.97))] xl:w-auto xl:aspect-video overflow-hidden"
       >
-        <video
-          ref={ref}
-          className="absolute inset-0 w-full h-full object-cover object-right xl:static xl:h-full xl:w-auto xl:max-w-none"
-          src={video}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
+        <picture>
+          <source media={MEDIUM_DESKTOP} srcSet={poster} />
+          <img src={videoMobil ? posterMobil : poster} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        </picture>
+        <video ref={ref} className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline preload="auto">
+          {videoMobil && <source src={video} media={MEDIUM_DESKTOP} type="video/mp4" />}
+          <source src={videoMobil ?? video} type="video/mp4" />
+        </video>
       </div>
       {popisky && !klid && t >= 0 && (
         <div className="absolute z-20 left-5 bottom-[24%] sm:left-12 sm:bottom-[20%] xl:left-auto xl:right-0 xl:bottom-14 xl:w-[717px] pointer-events-none">
@@ -134,7 +150,11 @@ export function HeroSmycka({
       )}
       {popisky && <p className="sr-only">Jak to funguje: vyber téma, vepiš věnování, vytiskni na A4, přelož a daruj.</p>}
       <style>{`
-        .hero-smycka { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+        .hero-smycka { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+        .hero-smycka video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+        @media (min-width: 640px) and (max-width: 1279.98px) {
+          .hero-smycka { -webkit-mask-image: ${MASKA_BOKY}; mask-image: ${MASKA_BOKY}; -webkit-mask-composite: source-in; mask-composite: intersect; }
+        }
         @media (min-width: 1280px) {
           .hero-smycka { -webkit-mask-image: ${MASKA_XL}; mask-image: ${MASKA_XL}; -webkit-mask-composite: source-in; mask-composite: intersect; }
         }

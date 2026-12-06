@@ -15,14 +15,18 @@ import { Uplatnit } from "./Uplatnit";
 
 /* Obsah stránky /poukaz. Varianty heroa k porovnání (Jakub 6. 12.): b2 = hesla v pilulce u smyčky, b3 = při prvním průchodu smyčky hesla místo textu vlevo, pak text heroa; b4 = kicker, H1 a CTA hned, kroky jen místo bloku Markéta a ceny. */
 
-const FORENDORS = "https://www.forendors.cz/simrani.cz";
+/* Přímo dialog „Darovat předplatné Šimrání“ (zjištěno 6. 12. večer v kódu Forendors: stejný odkaz kopíruje
+   jejich tlačítko „Pošlete blízkým odkaz jako tip na dárek“). Profil forendors.cz/simrani.cz ukazoval studenému
+   návštěvníkovi na mobilu nejdřív cookie lištu a tarif 248 Kč měsíčně pro sebe, tlačítko dárku až o 1,4 obrazovky níž. */
+const FORENDORS_DAR = "https://www.forendors.cz/darovat-predplatne?handle=simrani.cz";
 const NB = " ";
 const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
 const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
 const PILULKA_ZLATA =
   "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
-const PILULKA_OBRYS =
-  "inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[var(--gold-25)] text-[15px] font-medium text-[var(--cream)] hover:border-[var(--gold)] hover:text-[var(--gold)] hover:-translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
+/* Vedlejší akce jako odkaz, ne druhá pilulka (NN/g Command Links, Button States); dotykový cíl aspoň 48 px. */
+const ODKAZ_AKCE =
+  "inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-[6px] hover:text-[var(--cream)] hover:decoration-[var(--cream)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
 
 const CENY = [
   { delka: "Měsíc", cena: `248${NB}Kč` },
@@ -77,29 +81,62 @@ function Darek({ className = "w-[18px] h-[18px]" }: { className?: string }) {
   );
 }
 
-function Cta() {
+/** Šipka ve stránce (skok na výběr témat): dolů z heroa, nahoru ze závěru. */
+function SipkaSkok({ nahoru = false }: { nahoru?: boolean }) {
   return (
-    <div className="flex flex-wrap gap-3">
-      <a href="#temata" className={PILULKA_ZLATA}>
-        Vybrat téma
-      </a>
-      <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>
-        <Darek />
-        Darovat na Forendors
-        <Sipka />
-        <span className="sr-only">(otevře se v nové záložce)</span>
-      </a>
+    <svg viewBox="0 0 24 24" className={`w-4 h-4 shrink-0 ${nahoru ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 5v14" />
+      <path d="m19 12-7 7-7-7" />
+    </svg>
+  );
+}
+
+/* CTA (zadání 45, Jakub 6. 12. večer: „zjednodušit“). Jedna hlavní akce jako pilulka, druhá jako odkaz.
+   a = doporučeno: hlavní je darování (přímo dialog na Forendors), výběr grafiky s tématem odkaz se šipkou.
+   b = druhá hypotéza (/poukaz/cta-b): hlavní je výběr tématu na stránce, platba tichý odkaz. */
+export type VariantaCta = "a" | "b";
+
+function Cta({ varianta = "a", nahoru = false }: { varianta?: VariantaCta; nahoru?: boolean }) {
+  const darovat = (trida: string, text: string) => (
+    <a href={FORENDORS_DAR} target="_blank" rel="noopener noreferrer" className={trida}>
+      <Darek />
+      {text}
+      <Sipka />
+      <span className="sr-only">(otevře se v{NB}nové záložce)</span>
+    </a>
+  );
+  return (
+    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-7">
+      {varianta === "a" ? (
+        <>
+          {darovat(PILULKA_ZLATA, "Darovat na Forendors")}
+          <a href="#temata" className={ODKAZ_AKCE}>
+            <SipkaSkok nahoru={nahoru} />
+            Vybrat grafiku s{NB}tématem
+          </a>
+        </>
+      ) : (
+        <>
+          <a href="#temata" className={PILULKA_ZLATA}>
+            Vybrat téma
+            <SipkaSkok nahoru={nahoru} />
+          </a>
+          {darovat(ODKAZ_AKCE, "Rovnou darovat na Forendors")}
+        </>
+      )}
     </div>
   );
 }
 
 export function PoukazStranka({
   varianta = "a",
+  cta = "a",
   video,
   poster,
   citace = false,
 }: {
   varianta?: "a" | "b2" | "b3" | "b4";
+  cta?: VariantaCta;
   video?: string;
   poster?: string;
   citace?: boolean;
@@ -136,7 +173,7 @@ export function PoukazStranka({
         </span>
       </h1>
       {prostredek}
-      <Cta />
+      <Cta varianta={cta} />
     </AnimatedSection>
   );
   return (
@@ -162,8 +199,8 @@ export function PoukazStranka({
           className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(107,26,51,0.55) 0%, rgba(26,10,20,0) 70%)" }}
         />
-        <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} />
-        <div className="relative z-10 px-5 md:px-12 -mt-8 sm:-mt-14 xl:mt-0 xl:h-full xl:flex xl:items-center">
+        <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />
+        <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center">
           <div className="max-w-[1180px] w-full mx-auto">
             {varianta === "b3" ? (
               <HeroVysvetleni>{textHeroa(stred)}</HeroVysvetleni>
@@ -314,7 +351,7 @@ export function PoukazStranka({
             <h2 className="m-0 font-headline font-normal text-[40px] md:text-[56px] leading-[1.04] text-[var(--cream)]">
               Daruj <span className="block text-[var(--gold)]" style={KURZIVA}>začátek rozhovoru</span>
             </h2>
-            <Cta />
+            <Cta varianta={cta} nahoru />
           </AnimatedSection>
         </div>
       </section>
