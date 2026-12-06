@@ -61,7 +61,7 @@ const FAQ: { o: string; a: React.ReactNode }[] = [
   { o: "Musím mít účet na Forendors?", a: "Když dárek jen kupuješ, nemusíš. Obdarovaný se zaregistruje až při uplatnění kódu." },
   { o: "Jak dlouho kód platí?", a: "Aktivační kód není časově omezený." },
   { o: "Co když už obdarovaný Šimrání předplácí?", a: "Nepřijde o nic. Kód mu předplatné prodlouží." },
-  { o: "Na jakou tiskárnu?", a: `Na jakoukoli doma nebo v${NB}práci. Obyčejná A4 na výšku, měřítko 100${NB}%. Přelož podle čárek na okraji.` },
+  { o: "Na jakou tiskárnu?", a: `Na jakoukoli doma nebo v${NB}práci. Obyčejná A4 na výšku, měřítko 100${NB}%. Nejdřív přelož spodní třetinu dozadu, pak horní, podle čárek na okraji. Kartu pak otáčej jako stránku v${NB}knize.` },
   { o: "Neuvidí obdarovaný hned, o čem to je?", a: "Když zapneš diskrétní líc, téma bude až uvnitř přeloženého listu." },
   {
     o: "Dostanu fakturu?",

@@ -323,7 +323,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
                   {stav === "pracuji" ? "Chystám PDF…" : "Stáhnout PDF k tisku"}
                 </button>
               </div>
-              <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">Tiskni na A4 na výšku, měřítko 100{"\u00A0"}%. Přelož podle čárek na okraji.</p>
+              <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">Tiskni na A4 na výšku, měřítko 100{"\u00A0"}%. Nejdřív přelož spodní třetinu dozadu, pak horní, podle čárek na okraji.</p>
               <Skladani />
               {!kod && (
                 <p className="m-0 text-[13px] leading-[1.6] text-[var(--cream-35)] border-l-2 border-[var(--gold-25)] pl-3">

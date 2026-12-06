@@ -575,7 +575,7 @@ export async function vykreslitList(z: ZadaniPdf) {
   // Návod k tisku dole, nepřevrácený (čte ho ten, kdo tiskne)
   ctx.fillStyle = "#9A918A";
   ctx.textAlign = "center";
-  pis(ctx, pf("normal", 400, 28, pisma.bric), "Tiskni na A4 na výšku, měřítko 100 %. Přelož podle čárek.", W / 2, H - 170);
+  pis(ctx, pf("normal", 400, 28, pisma.bric), "Tiskni na A4 na výšku, měřítko 100 %. Nejdřív přelož spodní třetinu dozadu, pak horní.", W / 2, H - 170);
   ctx.textAlign = "left";
 
   return platno;
