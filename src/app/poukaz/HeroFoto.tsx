@@ -22,15 +22,15 @@ const STYL = `
 @media (min-width: 640px) {
   .hero-foto img { object-position: 89% 47%; }
 }
-/* Od xl drží fotka vztah k textovému sloupci (max 1180 px na středu), ne k oknu: na 1440 začíná u levého okraje,
-   na širších oknech se posune doprava, ať karta nevjede pod nadpis (na 2560 px by jinak ležel text přes kartu).
-   Levý okraj fotky je proto plně v barvě stránky a navazuje bez hrany. */
+/* Od xl fotka vyplní celou šířku a na širších oknech se přiblíží: šířka obrázku roste o 1,136 × okno − 23 px,
+   takže levý okraj karty (44 % šířky obrázku) zůstává vždy 60 px za koncem textového sloupce (max 1180 px na středu).
+   Posun fotky doprava nechával vlevo pruh holé barvy stránky (Jakub 6. 12. večer: „proč je vlevo tmavý pruh“). */
 @media (min-width: 1280px) {
-  .hero-foto { height: auto; bottom: 0; left: max(0px, calc((100% - 1180px) / 2 - 170px)); }
-  .hero-foto img { object-position: 25% 50%; }
+  .hero-foto { height: auto; bottom: 0; }
+  .hero-foto img { width: max(100%, calc(113.6% - 23px)); max-width: none; right: auto; object-position: 25% 50%; }
   .hero-foto-tma {
     background:
-      linear-gradient(to right, #1A0A14 0, rgba(26,10,20,0.85) 10%, rgba(26,10,20,0) 55%),
+      linear-gradient(to right, rgba(26,10,20,0.9) 0, rgba(26,10,20,0) 55%),
       linear-gradient(to bottom, rgba(26,10,20,0.7) 0, rgba(26,10,20,0) 16%),
       linear-gradient(to top, #1A0A14 0, rgba(26,10,20,0) 14%);
   }
@@ -44,12 +44,12 @@ export function HeroFoto() {
         <source media={TELEFON} type="image/avif" srcSet={sada("foto-mobil", SIRKY_MOBIL, "avif")} sizes="100vw" />
         <source media={TELEFON} type="image/webp" srcSet={sada("foto-mobil", SIRKY_MOBIL, "webp")} sizes="100vw" />
         <source media={TELEFON} srcSet={sada("foto-mobil", SIRKY_MOBIL, "jpg")} sizes="100vw" />
-        <source type="image/avif" srcSet={sada("foto", SIRKY, "avif")} sizes="(min-width: 1280px) max(100vw, 177.8vh), max(100vw, 121vh)" />
-        <source type="image/webp" srcSet={sada("foto", SIRKY, "webp")} sizes="(min-width: 1280px) max(100vw, 177.8vh), max(100vw, 121vh)" />
+        <source type="image/avif" srcSet={sada("foto", SIRKY, "avif")} sizes="(min-width: 1280px) max(113.6vw, 177.8vh), max(100vw, 121vh)" />
+        <source type="image/webp" srcSet={sada("foto", SIRKY, "webp")} sizes="(min-width: 1280px) max(113.6vw, 177.8vh), max(100vw, 121vh)" />
         <img
           src={`${CESTA}foto-1920.jpg`}
           srcSet={sada("foto", SIRKY, "jpg")}
-          sizes="(min-width: 1280px) max(100vw, 177.8vh), max(100vw, 121vh)"
+          sizes="(min-width: 1280px) max(113.6vw, 177.8vh), max(100vw, 121vh)"
           alt=""
           width={3840}
           height={2160}
