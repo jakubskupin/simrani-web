@@ -4,6 +4,8 @@
    Telefon stahuje vlastní výřez na výšku (scripts/poukaz/hero-foto.mjs), tablet a desktop celý záběr 16:9.
    Ztmavení jsou přechody do barvy stránky, ať fotka nikde nekončí hranou. Je to obrázek LCP: eager a fetchPriority high. */
 
+import { HeroVideo } from "./HeroPrehravani";
+
 const CESTA = "/poukaz/hero/";
 const SIRKY = [960, 1440, 1920, 2560, 3840];
 const SIRKY_MOBIL = [480, 720, 1080, 1440];
@@ -12,6 +14,14 @@ const TELEFON = "(max-width: 639px)";
 const sada = (jmeno: string, sirky: number[], pripona: string) => sirky.map((w) => `${CESTA}${jmeno}-${w}.${pripona} ${w}w`).join(", ");
 
 const STYL = `
+/* Smyčka po kliknutí na play (HeroPrehravani): telefon 4:3 mezi logem a nadpisem s rozplynutím, od 640 px přes celou plochu jako fotka. */
+.hero-foto img { transition: opacity .5s ease; }
+.hero-video { position: absolute; left: 0; width: 100%; height: 75vw; top: calc((min(147vw, 68svh) - 75vw) / 2 - 20px); object-fit: cover; opacity: 0; transition: opacity .5s ease;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 72%, transparent 100%); }
+[data-stav="hraje"] .hero-video, [data-stav="pauza"] .hero-video { opacity: 1; }
+[data-stav="hraje"] .hero-foto img, [data-stav="pauza"] .hero-foto img { opacity: 0; }
+@media (min-width: 640px) { .hero-video { top: 0; height: 100%; object-position: 75% 50%; -webkit-mask-image: none; mask-image: none; } }
+@media (min-width: 1280px) { .hero-video { width: max(100%, calc(113.6% - 23px)); max-width: none; object-position: 25% 50%; } }
 .hero-foto { height: min(147vw, 68svh); }
 .hero-foto img { object-position: 47% 47%; }
 .hero-foto-tma {
@@ -59,6 +69,7 @@ export function HeroFoto() {
           className="absolute inset-0 w-full h-full object-cover"
         />
       </picture>
+      <HeroVideo />
       <div className="hero-foto-tma absolute inset-0" />
     </div>
   );

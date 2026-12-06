@@ -5,6 +5,7 @@ import { frauncesKurziva, greatVibes } from "./fonty";
 import { KURZIVA } from "./Lic";
 import { HeroSmycka } from "./HeroSmycka";
 import { HeroFoto } from "./HeroFoto";
+import { HeroObal, HeroPlay } from "./HeroPrehravani";
 import { HeroVysvetleni } from "./HeroVysvetleni";
 import { TemataADarek } from "./TemataADarek";
 import { tipyKaret } from "./tipy";
@@ -188,7 +189,7 @@ export function PoukazStranka({
       {/* Mobilní hlavička podle rámu 48-1 v pen.dev (Jakub 6. 12. večer): pod 1280 px bez šipky zpět a pod logem
           šedé „Dárkové předplatné“; na telefonu leží přes horní okraj videa. Desktop beze změny. */}
       {/* Fotka heroa leží i pod hlavičkou, proto společný obal. */}
-      <div className="relative">
+      <HeroObal>
       {foto && <HeroFoto />}
       {/* Hlavička bez šipky zpět a s „Dárkovým předplatným“ pod logem na všech šířkách (rám 50-5, Jakub 6. 12. večer). */}
       <header className="relative z-20 px-5 md:px-12 pt-[22px] sm:pt-6 md:pt-8">
@@ -216,6 +217,12 @@ export function PoukazStranka({
         {!foto && <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />}
         {/* … a pod video, ať „Vybrat grafiku s tématem“ končí u přehybu (Jakub 6. 12. večer). */}
         <div aria-hidden className="flex-1 xl:hidden" />
+        {/* Play na fotce (rámy 51-1 a 51-4): telefon a tablet vpravo nad nadpisem, desktop vpravo dole u sloupce obsahu. */}
+        {foto && (
+          <div className="relative z-20 flex justify-end px-5 md:px-12 mb-10 sm:mb-12 xl:mb-0 xl:px-0 xl:absolute xl:bottom-16 xl:right-[max(48px,calc((100%-1180px)/2))]">
+            <HeroPlay />
+          </div>
+        )}
         <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center xl:pb-[82px]">
           <div className="max-w-[1180px] w-full mx-auto">
             {varianta === "b3" ? (
@@ -240,7 +247,7 @@ export function PoukazStranka({
           </a>
         )}
       </section>
-      </div>
+      </HeroObal>
 
       {/* 2. Pruh čísel */}
       <section aria-label="Šimrání v číslech" className="px-5 md:px-12">

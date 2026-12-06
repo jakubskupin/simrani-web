@@ -26,14 +26,14 @@ const MASKA_XL =
 
 type Heslo = { od: number; do: number; text: string; slova: { od: number; slovo: string }[] };
 
-const HESLA: Heslo[] = [
+export const HESLA: Heslo[] = [
   { od: 0.15, do: 4.45, text: "Vyber téma", slova: [{ od: 0.15, slovo: "komunikace" }, { od: 1.5, slovo: "tantra" }, { od: 3.2, slovo: "masáž" }] },
   { od: 4.8, do: 8.4, text: "Vepiš", slova: [{ od: 4.8, slovo: "věnování" }] },
   { od: 8.6, do: 12.45, text: "Vytiskni a", slova: [{ od: 8.6, slovo: "přelož" }] },
   { od: 12.65, do: 13.45, text: "Hotovo, teď", slova: [{ od: 12.65, slovo: "daruj" }] },
 ];
 
-const PSANI = 0.5; // s, za jak dlouho se dopíše celé slovo
+export const PSANI = 0.5; // s, za jak dlouho se dopíše celé slovo
 const ZMIZENI = 0.3; // s, zmizení na konci hesla
 
 /** Písmena se objevují postupně: průhlednost, posun a rozostření podle času od začátku psaní. */
