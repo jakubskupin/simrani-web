@@ -203,7 +203,7 @@ export function PoukazStranka({
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
           Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
       {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
-      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-10 md:pb-12 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-82px))]">
+      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-20 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-82px))]">
         {!foto && (
         <div
           aria-hidden
@@ -216,7 +216,7 @@ export function PoukazStranka({
         {!foto && <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />}
         {/* … a pod video, ať „Vybrat grafiku s tématem“ končí u přehybu (Jakub 6. 12. večer). */}
         <div aria-hidden className="flex-1 xl:hidden" />
-        <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center">
+        <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center xl:pb-[82px]">
           <div className="max-w-[1180px] w-full mx-auto">
             {varianta === "b3" ? (
               <HeroVysvetleni>{textHeroa(stred)}</HeroVysvetleni>
@@ -225,11 +225,12 @@ export function PoukazStranka({
             )}
           </div>
         </div>
-        {/* Desktop: místo odkazu „Vybrat grafiku s tématem“ šipka dolů k tématům (rám 50-5). */}
+        {/* Od 640 px místo odkazu „Vybrat grafiku s tématem“ šipka dolů k tématům (rám 50-5); na telefonu ne. Text od xl na středu
+            celé první obrazovky (pb o výšku hlavičky), pod ním tak zbývá místo pro šipku (Jakub 6. 12. večer). */}
         {foto && (
           <a
             href="#temata"
-            className="hidden xl:flex absolute z-10 left-1/2 -translate-x-1/2 bottom-4 w-12 h-12 items-center justify-center text-[var(--cream-60)] hover:text-[var(--cream)] hover:translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+            className="hidden sm:flex absolute z-10 left-1/2 -translate-x-1/2 bottom-4 w-12 h-12 items-center justify-center text-[var(--cream-60)] hover:text-[var(--cream)] hover:translate-y-0.5 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
           >
             <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M12 5v14" />
