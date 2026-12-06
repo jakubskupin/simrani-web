@@ -64,6 +64,18 @@ function Sipka({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+/** Dárek (lucide gift): stejný piktogram má darování na Forendors, slouží jako vodítko (Jakub 6. 12.). */
+function Darek({ className = "w-[18px] h-[18px]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13" />
+      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+    </svg>
+  );
+}
+
 function Cta() {
   return (
     <div className="flex flex-wrap gap-3">
@@ -71,6 +83,7 @@ function Cta() {
         Vybrat téma
       </a>
       <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>
+        <Darek />
         Darovat na Forendors
         <Sipka />
         <span className="sr-only">(otevře se v nové záložce)</span>
@@ -79,47 +92,46 @@ function Cta() {
   );
 }
 
-export function PoukazStranka({ varianta = "a" }: { varianta?: "a" | "b2" | "b3" | "b4" }) {
+export function PoukazStranka({
+  varianta = "a",
+  video,
+  poster,
+  citace = false,
+}: {
+  varianta?: "a" | "b2" | "b3" | "b4";
+  video?: string;
+  poster?: string;
+  citace?: boolean;
+}) {
+  /* Jakub 6. 12.: bez fotky i jména Markéty a bez kickeru nad H1, ceny jako drobný řádek, měsíc v heru ne
+     (dárek na měsíc je výjimka a kotví cenu dolů; v generátoru zůstává). */
   const stred = (
-    <div className="flex flex-col gap-6 md:gap-7">
-        <div className="flex items-center gap-4 md:gap-5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/poukaz/marketa-avatar.jpg"
-            alt="Markéta Fáberová"
-            width={96}
-            height={96}
-            className="w-[72px] h-[72px] md:w-[96px] md:h-[96px] rounded-full object-cover border-[1.5px] border-[var(--gold)] shrink-0"
-          />
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] md:text-[14px] font-medium tracking-[0.5px] text-[var(--gold)]">Markéta Fáberová, Šimrání</span>
-            <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-              Dárkové předplatné s{NB}tématem, které vybereš pro ni. Grafiku máš hotovou, vytiskneš ji i{NB}na Štědrý den.
-            </p>
-          </div>
-        </div>
-        <ul className="list-none m-0 p-0 grid grid-cols-3 gap-2.5 md:gap-3 max-w-[520px]">
-          {CENY.map((c) => (
-            <li
-              key={c.delka}
-              className={`flex flex-col gap-1 rounded-[4px] px-3.5 md:px-4 py-3 md:py-3.5 bg-[var(--wine-bg)] border ${
-                c.zvyraznit ? "border-[var(--gold)] shadow-[0_12px_34px_rgba(197,155,104,0.14)]" : "border-[var(--gold-10)]"
-              }`}
-            >
-              <span className="text-[12px] md:text-[13px] text-[var(--cream-60)]">{c.delka}</span>
-              <span className="font-headline text-[19px] md:text-[23px] leading-none text-[var(--cream)] whitespace-nowrap">{c.cena}</span>
-            </li>
-          ))}
-        </ul>
+    <div className="flex flex-col gap-5 md:gap-6">
+      <div className="max-w-[460px]">
+        <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
+          Dárkové předplatné s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou, vytiskneš ji i{NB}na Štědrý den.
+        </p>
+      </div>
+      <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] md:text-[14px] text-[var(--cream-60)]">
+        {CENY.filter((c) => c.delka !== "Měsíc").map((c, i) => (
+          <span key={c.delka} className="inline-flex items-baseline gap-2">
+            {i > 0 && <span aria-hidden className="text-[var(--gold-25)] mr-2">·</span>}
+            {c.delka}
+            <span className={`font-headline text-[18px] md:text-[20px] leading-none whitespace-nowrap ${c.zvyraznit ? "text-[var(--gold)]" : "text-[var(--cream)]"}`}>
+              {c.cena}
+            </span>
+          </span>
+        ))}
+      </p>
     </div>
   );
   const textHeroa = (prostredek: React.ReactNode) => (
-    <AnimatedSection className="flex flex-col gap-6 md:gap-7 max-w-[600px] xl:max-w-[460px]">
-      <div className={KICKER}>Dárkové předplatné podcastu</div>
-      <h1 className="m-0 font-headline font-normal text-[40px] sm:text-[48px] md:text-[56px] leading-[1.04] text-[var(--cream)]">
+    <AnimatedSection className="flex flex-col gap-6 md:gap-7 max-w-[600px] xl:max-w-[520px]">
+      {/* Nadpis nejvýš na 3 řádky, „Uvidí, že jí nasloucháš“ vždy celé na jednom (Jakub 6. 12.); velikost podle šířky okna. */}
+      <h1 className="m-0 font-headline font-normal text-[clamp(28px,8vw,48px)] md:text-[48px] xl:text-[50px] leading-[1.06] text-[var(--cream)]">
         Neuvidí dárek na{NB}poslední chvíli.
-        <span className="block text-[var(--gold)]" style={KURZIVA}>
-          Uvidí, že tě zajímá
+        <span className="block whitespace-nowrap text-[var(--gold)]" style={KURZIVA}>
+          Uvidí, že jí nasloucháš
         </span>
       </h1>
       {prostredek}
@@ -141,14 +153,15 @@ export function PoukazStranka({ varianta = "a" }: { varianta?: "a" | "b2" | "b3"
       </header>
 
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
-          Uvidí, že tě zajímá.“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
-      <section className="relative pb-16 md:pb-20 xl:pb-0 xl:h-[720px]">
+          Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
+      {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
+      <section className="relative pb-12 md:pb-16 xl:pb-0 min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-66px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
         <div
           aria-hidden
           className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(107,26,51,0.55) 0%, rgba(26,10,20,0) 70%)" }}
         />
-        <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} />
+        <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} />
         <div className="relative z-10 px-5 md:px-12 -mt-8 sm:-mt-14 xl:mt-0 xl:h-full xl:flex xl:items-center">
           <div className="max-w-[1180px] w-full mx-auto">
             {varianta === "b3" ? (
@@ -159,6 +172,43 @@ export function PoukazStranka({ varianta = "a" }: { varianta?: "a" | "b2" | "b3"
           </div>
         </div>
       </section>
+
+      {/* 1b. Citace Markéty pod hero (Jakub 6. 12.: „pod hero citaci od Markéty včetně fotky“). Doslova z přepisu
+          Infojeskyňka /05 [17:50] (x-2026-05-14-infojeskynka-05-6A_Q_fSEp84.txt), odkaz na přesný moment. */}
+      {citace && (
+        <section aria-label="Markéta Fáberová" className="px-5 md:px-12 py-14 md:py-20">
+          <AnimatedSection className="max-w-[1180px] mx-auto">
+            <figure className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 md:gap-9 max-w-[860px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/poukaz/marketa-avatar.jpg"
+                alt="Markéta Fáberová"
+                width={120}
+                height={120}
+                loading="lazy"
+                className="w-[76px] h-[76px] md:w-[120px] md:h-[120px] rounded-full object-cover border-[1.5px] border-[var(--gold)]"
+              />
+              <div className="flex flex-col gap-3 md:gap-4">
+                <blockquote className="m-0 font-headline text-[30px] sm:text-[38px] md:text-[48px] leading-[1.1] text-[var(--cream)]" style={KURZIVA}>
+                  <span className="text-[var(--gold)]">„</span>Vždyť nás to nikdo neučí.<span className="text-[var(--gold)]">“</span>
+                </blockquote>
+                <figcaption className="text-[13px] md:text-[14px] tracking-[0.5px] text-[var(--cream-60)]">
+                  Markéta Fáberová, autorka podcastu Šimrání,{" "}
+                  <a
+                    href="https://youtu.be/6A_Q_fSEp84?t=1070"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)]"
+                  >
+                    Infojeskyňka /05
+                    <span className="sr-only"> (otevře se v nové záložce)</span>
+                  </a>
+                </figcaption>
+              </div>
+            </figure>
+          </AnimatedSection>
+        </section>
+      )}
 
       {/* 2. Pruh čísel */}
       <section aria-label="Šimrání v číslech" className="px-5 md:px-12">

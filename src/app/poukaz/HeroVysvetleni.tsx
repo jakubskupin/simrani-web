@@ -64,7 +64,6 @@ export function HeroVysvetleni({ children, mala = false }: { children: React.Rea
         className={`[grid-area:1/1] flex flex-col transition-all duration-700 ${mala ? "self-start gap-1.5 md:gap-2" : "self-center gap-3 md:gap-4 max-w-[600px] xl:max-w-[480px]"}`}
         style={{ opacity: hotovo ? 0 : 1, transform: hotovo ? "translateY(-12px)" : "none", pointerEvents: "none" }}
       >
-        {!mala && <div className="text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] mb-2">Dárkové předplatné podcastu</div>}
         {KROKY.map((k, i) => {
           if (i > aktivni) return null;
           const slovo = [...k.slova].reverse().find((s) => t >= s.od) ?? k.slova[0];

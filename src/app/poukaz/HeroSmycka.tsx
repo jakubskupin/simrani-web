@@ -74,7 +74,17 @@ function Popisek({ t }: { t: number }) {
 /** Událost s časem smyčky pro b3 (HeroVysvetleni čte, kdy skončí první průchod). */
 export const UDALOST_CASU = "simrani-smycka-cas";
 
-export function HeroSmycka({ popisky = false, vysilat = false }: { popisky?: boolean; vysilat?: boolean }) {
+export function HeroSmycka({
+  popisky = false,
+  vysilat = false,
+  video = "/poukaz/smycka-hero.mp4",
+  poster = "/poukaz/smycka-hero-poster.jpg",
+}: {
+  popisky?: boolean;
+  vysilat?: boolean;
+  video?: string;
+  poster?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [t, setT] = useState(-1);
   const [klid, setKlid] = useState(false);
@@ -103,13 +113,13 @@ export function HeroSmycka({ popisky = false, vysilat = false }: { popisky?: boo
     <div className="relative xl:static">
       <div
         aria-hidden
-        className="hero-smycka relative w-full aspect-[6/5] sm:aspect-[2/1] xl:aspect-auto xl:absolute xl:inset-y-0 xl:right-0 xl:w-auto overflow-hidden"
+        className="hero-smycka relative w-full h-[min(36svh,86vw)] sm:h-[min(38svh,50vw)] xl:aspect-auto xl:absolute xl:right-0 xl:top-1/2 xl:-translate-y-1/2 xl:h-[min(720px,100%,calc((100vw_-_610px)*0.97))] xl:w-auto overflow-hidden"
       >
         <video
           ref={ref}
           className="absolute inset-0 w-full h-full object-cover object-right xl:static xl:h-full xl:w-auto xl:max-w-none"
-          src="/poukaz/smycka-hero.mp4"
-          poster="/poukaz/smycka-hero-poster.jpg"
+          src={video}
+          poster={poster}
           autoPlay
           muted
           loop
