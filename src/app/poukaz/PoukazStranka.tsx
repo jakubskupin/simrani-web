@@ -32,9 +32,9 @@ const CENY = [
 
 /* Pruh čísel s kontextem (Jakub 6. 12.). */
 const CISLA = [
-  { cislo: "300+", popis: `dílů, které vás obohatí` },
-  { cislo: "45", popis: `pojmů, které vám dají schopnost věci lépe pojmenovat` },
-  { cislo: "A4", popis: `stačí obyčejný papír z${NB}tiskárny, hodnota je v${NB}gestu` },
+  { cislo: "300+", popis: `dílů, které obohatí` },
+  { cislo: "45", popis: `pojmů, jak věci pojmenovat` },
+  { cislo: "A4", popis: `stačí obyčejný papír` },
   { cislo: `24.${NB}12.`, popis: `vytiskneš i${NB}na Štědrý den` },
 ];
 
