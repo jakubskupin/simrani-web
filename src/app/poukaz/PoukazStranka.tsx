@@ -147,7 +147,11 @@ export function PoukazStranka({
     <div className="flex flex-col gap-5 md:gap-6">
       <div className="max-w-[460px]">
         <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-          Dárkové předplatné s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou, vytiskneš ji i{NB}na Štědrý den.
+          {/* Pod 1280 px text z rámu 48-1 („Dárkové předplatné“ už je pod logem), desktop beze změny. */}
+          <span className="xl:hidden">Předplatné podcastu s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou.</span>
+          <span className="hidden xl:inline">
+            Dárkové předplatné s{NB}tématem, které pro ni vybereš. Grafiku máš hotovou, vytiskneš ji i{NB}na Štědrý den.
+          </span>
         </p>
       </div>
       <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] md:text-[14px] text-[var(--cream-60)]">
@@ -179,21 +183,24 @@ export function PoukazStranka({
   return (
     <main id="poukaz-stranka" className={`${frauncesKurziva.variable} ${greatVibes.variable} overflow-x-clip`}>
       {/* Mini hlavička */}
-      <header className="px-5 md:px-12 pt-6 md:pt-8">
+      {/* Mobilní hlavička podle rámu 48-1 v pen.dev (Jakub 6. 12. večer): pod 1280 px bez šipky zpět a pod logem
+          šedé „Dárkové předplatné“; na telefonu leží přes horní okraj videa. Desktop beze změny. */}
+      <header className="relative z-20 px-5 md:px-12 pt-[18px] sm:pt-6 md:pt-8">
         <div className="max-w-[1180px] mx-auto">
-          <Link href="/" className="group inline-flex items-center gap-2 font-headline text-[20px] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 text-[var(--gold)] transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <Link href="/" className="group inline-flex items-center gap-2 font-headline text-[20px] leading-[1.3] md:text-[22px] xl:leading-normal text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
+            <svg viewBox="0 0 24 24" className="hidden xl:block w-4 h-4 text-[var(--gold)] transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M15 18l-6-6 6-6" />
             </svg>
             Šimrání
           </Link>
+          <p className="xl:hidden m-0 text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
         </div>
       </header>
 
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
           Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
       {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
-      <section className="relative pb-12 md:pb-16 xl:pb-0 min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-66px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
+      <section className="relative -mt-[27px] sm:mt-0 pb-12 md:pb-16 xl:pb-0 min-h-[calc(100svh-34px)] sm:min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-66px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
         <div
           aria-hidden
           className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"

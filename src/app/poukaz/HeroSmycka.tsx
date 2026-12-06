@@ -12,6 +12,11 @@ import { KURZIVA } from "./Lic";
    píše krátké heslo. Časy odpovídají časové ose v smycka_blend.py (výměny 1,3 a 3,0 s, otočení 4,6 s,
    jména 6,1 až 8,3 s, skládání 8,5 až 12,5 s, stuha 12,6 s, prolnutí od 13,4 s). */
 
+/* Telefon (rám 48-1 v pen.dev): video začíná pod logem s „Dárkovým předplatným“, horní okraj se ztmaví, ať logo
+   zůstane čitelné i ve fázi s bílým listem A4; spodek se ztrácí pod nadpis. */
+const MASKA_MOBIL =
+  ".hero-smycka { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.2) 9%, #000 30%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.2) 9%, #000 30%, #000 72%, transparent 100%); }";
+
 /* Od sm je rámeček užší než okno: boky se ztrácí do pozadí stránky, spodek pod nadpis jako na telefonu. */
 const MASKA_BOKY =
   "linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, #000 72%, transparent 100%)";
@@ -150,7 +155,7 @@ export function HeroSmycka({
       )}
       {popisky && <p className="sr-only">Jak to funguje: vyber téma, vepiš věnování, vytiskni na A4, přelož a daruj.</p>}
       <style>{`
-        .hero-smycka { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+        ${MASKA_MOBIL}
         .hero-smycka video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
         @media (min-width: 640px) and (max-width: 1279.98px) {
           .hero-smycka { -webkit-mask-image: ${MASKA_BOKY}; mask-image: ${MASKA_BOKY}; -webkit-mask-composite: source-in; mask-composite: intersect; }
