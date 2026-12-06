@@ -185,7 +185,7 @@ export function PoukazStranka({
       {/* Mini hlavička */}
       {/* Mobilní hlavička podle rámu 48-1 v pen.dev (Jakub 6. 12. večer): pod 1280 px bez šipky zpět a pod logem
           šedé „Dárkové předplatné“; na telefonu leží přes horní okraj videa. Desktop beze změny. */}
-      <header className="relative z-20 px-5 md:px-12 pt-[18px] sm:pt-6 md:pt-8">
+      <header className="relative z-20 px-5 md:px-12 pt-[22px] sm:pt-6 md:pt-8">
         <div className="max-w-[1180px] mx-auto">
           <Link href="/" className="group inline-flex items-center gap-2 font-headline text-[20px] leading-[1.3] md:text-[22px] xl:leading-normal text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
             <svg viewBox="0 0 24 24" className="hidden xl:block w-4 h-4 text-[var(--gold)] transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -193,20 +193,24 @@ export function PoukazStranka({
             </svg>
             Šimrání
           </Link>
-          <p className="xl:hidden m-0 text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
+          <p className="xl:hidden m-0 mt-[5px] text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
         </div>
       </header>
 
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
           Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
       {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
-      <section className="relative -mt-[27px] sm:mt-0 pb-12 md:pb-16 xl:pb-0 min-h-[calc(100svh-34px)] sm:min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-66px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
+      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-10 md:pb-12 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
         <div
           aria-hidden
           className="pointer-events-none absolute right-[-200px] top-[-80px] w-[760px] h-[760px] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(107,26,51,0.55) 0%, rgba(26,10,20,0) 70%)" }}
         />
+        {/* Volné místo pod 1280 px se dělí nad a pod video: logo má prostor, video stojí mezi logem a textem. */}
+        <div aria-hidden className="flex-1 xl:hidden" />
         <HeroSmycka popisky={varianta === "b2"} vysilat={varianta === "b3" || varianta === "b4"} video={video} poster={poster} {...(video ? { videoMobil: null } : {})} />
+        {/* … a pod video, ať „Vybrat grafiku s tématem“ končí u přehybu (Jakub 6. 12. večer). */}
+        <div aria-hidden className="flex-1 xl:hidden" />
         <div className="relative z-10 px-5 md:px-12 -mt-4 sm:-mt-8 xl:mt-0 xl:h-full xl:flex xl:items-center">
           <div className="max-w-[1180px] w-full mx-auto">
             {varianta === "b3" ? (
