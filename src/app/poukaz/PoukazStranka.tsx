@@ -30,10 +30,11 @@ const CENY = [
   { delka: "Rok", cena: `2${NB}976${NB}Kč`, zvyraznit: true },
 ];
 
+/* Pruh čísel s kontextem (Jakub 6. 12.). */
 const CISLA = [
-  { cislo: `přes${NB}300`, popis: "dílů" },
-  { cislo: "45", popis: `pojmů od A${NB}do${NB}Ž` },
-  { cislo: "A4", popis: `obyčejný papír z${NB}tiskárny` },
+  { cislo: "300+", popis: `dílů, které vás obohatí` },
+  { cislo: "45", popis: `pojmů, které vám dají schopnost věci lépe pojmenovat` },
+  { cislo: "A4", popis: `stačí obyčejný papír z${NB}tiskárny, hodnota je v${NB}gestu` },
   { cislo: `24.${NB}12.`, popis: `vytiskneš i${NB}na Štědrý den` },
 ];
 
