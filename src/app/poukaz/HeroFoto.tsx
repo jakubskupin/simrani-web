@@ -22,12 +22,15 @@ const STYL = `
 @media (min-width: 640px) {
   .hero-foto img { object-position: 89% 47%; }
 }
+/* Od xl drží fotka vztah k textovému sloupci (max 1180 px na středu), ne k oknu: na 1440 začíná u levého okraje,
+   na širších oknech se posune doprava, ať karta nevjede pod nadpis (na 2560 px by jinak ležel text přes kartu).
+   Levý okraj fotky je proto plně v barvě stránky a navazuje bez hrany. */
 @media (min-width: 1280px) {
-  .hero-foto { height: auto; bottom: 0; }
+  .hero-foto { height: auto; bottom: 0; left: max(0px, calc((100% - 1180px) / 2 - 170px)); }
   .hero-foto img { object-position: 25% 50%; }
   .hero-foto-tma {
     background:
-      linear-gradient(to right, rgba(26,10,20,0.9) 0, rgba(26,10,20,0) 55%),
+      linear-gradient(to right, #1A0A14 0, rgba(26,10,20,0.85) 10%, rgba(26,10,20,0) 55%),
       linear-gradient(to bottom, rgba(26,10,20,0.7) 0, rgba(26,10,20,0) 16%),
       linear-gradient(to top, #1A0A14 0, rgba(26,10,20,0) 14%);
   }
