@@ -24,9 +24,10 @@ const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--
 const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
 const PILULKA_ZLATA =
   "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
-/* Vedlejší akce jako odkaz, ne druhá pilulka (NN/g Command Links, Button States); dotykový cíl aspoň 48 px. */
+/* Vedlejší akce jako odkaz, ne druhá pilulka (NN/g Command Links, Button States); dotykový cíl aspoň 48 px.
+   Šedě a upozaděně, ať hlavní je jen Darovat (Jakub 6. 12. večer). */
 const ODKAZ_AKCE =
-  "inline-flex items-center gap-2 min-h-[48px] text-[15px] font-medium text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-[6px] hover:text-[var(--cream)] hover:decoration-[var(--cream)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
+  "inline-flex items-center gap-2 min-h-[48px] text-[15px] font-normal text-[var(--cream-60)] underline decoration-[var(--cream-35)] underline-offset-[6px] hover:text-[var(--cream)] hover:decoration-[var(--cream)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
 
 const CENY = [
   { delka: "Měsíc", cena: `248${NB}Kč` },
@@ -133,13 +134,11 @@ export function PoukazStranka({
   cta = "a",
   video,
   poster,
-  citace = false,
 }: {
   varianta?: "a" | "b2" | "b3" | "b4";
   cta?: VariantaCta;
   video?: string;
   poster?: string;
-  citace?: boolean;
 }) {
   /* Jakub 6. 12.: bez fotky i jména Markéty a bez kickeru nad H1, ceny jako drobný řádek, měsíc v heru ne
      (dárek na měsíc je výjimka a kotví cenu dolů; v generátoru zůstává). */
@@ -221,43 +220,6 @@ export function PoukazStranka({
           </div>
         </div>
       </section>
-
-      {/* 1b. Citace Markéty pod hero (Jakub 6. 12.: „pod hero citaci od Markéty včetně fotky“). Doslova z přepisu
-          Infojeskyňka /05 [17:50] (x-2026-05-14-infojeskynka-05-6A_Q_fSEp84.txt), odkaz na přesný moment. */}
-      {citace && (
-        <section aria-label="Markéta Fáberová" className="px-5 md:px-12 py-14 md:py-20">
-          <AnimatedSection className="max-w-[1180px] mx-auto">
-            <figure className="m-0 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 md:gap-9 max-w-[860px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/poukaz/marketa-avatar.jpg"
-                alt="Markéta Fáberová"
-                width={120}
-                height={120}
-                loading="lazy"
-                className="w-[76px] h-[76px] md:w-[120px] md:h-[120px] rounded-full object-cover border-[1.5px] border-[var(--gold)]"
-              />
-              <div className="flex flex-col gap-3 md:gap-4">
-                <blockquote className="m-0 font-headline text-[30px] sm:text-[38px] md:text-[48px] leading-[1.1] text-[var(--cream)]" style={KURZIVA}>
-                  <span className="text-[var(--gold)]">„</span>Vždyť nás to nikdo neučí.<span className="text-[var(--gold)]">“</span>
-                </blockquote>
-                <figcaption className="text-[13px] md:text-[14px] tracking-[0.5px] text-[var(--cream-60)]">
-                  Markéta Fáberová, autorka podcastu Šimrání,{" "}
-                  <a
-                    href="https://youtu.be/6A_Q_fSEp84?t=1070"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)]"
-                  >
-                    Infojeskyňka /05
-                    <span className="sr-only"> (otevře se v nové záložce)</span>
-                  </a>
-                </figcaption>
-              </div>
-            </figure>
-          </AnimatedSection>
-        </section>
-      )}
 
       {/* 2. Pruh čísel */}
       <section aria-label="Šimrání v číslech" className="px-5 md:px-12">

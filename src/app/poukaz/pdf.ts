@@ -586,6 +586,10 @@ export async function vytvoritPdf(z: ZadaniPdf) {
   const jpeg = await new Promise<Blob>((ok, chyba) =>
     platno.toBlob((b) => (b ? ok(b) : chyba(new Error("JPEG se nepodařilo vytvořit"))), "image/jpeg", 0.92),
   );
+  // Safari na iPhonu plátno sám včas neuvolní: po dvou až třech PDF by narazil na strop paměti plátek
+  // a getContext vrátil null („Plátno není k dispozici“). Proto plátno hned vynulovat.
+  platno.width = 0;
+  platno.height = 0;
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Dárkové předplatné Šimrání: ${z.p.url}`);
   pdf.setAuthor("Šimrání");
@@ -601,14 +605,17 @@ export async function vytvoritPdf(z: ZadaniPdf) {
 /** Název nese id i slug (dvě karty mohou mít stejný slug). */
 export const nazevSouboru = (p: Poukaz) => `simrani-darkove-predplatne-${p.id}-${p.slug}.pdf`;
 
+/** Stáhne PDF a vrátí adresu souboru pro záložní odkaz (Safari na iPhonu stažení po čekání občas sám nespustí). */
 export async function stahnoutPdf(z: ZadaniPdf) {
   const blob = await vytvoritPdf(z);
   const url = URL.createObjectURL(blob);
+  const nazev = nazevSouboru(z.p);
   const a = document.createElement("a");
   a.href = url;
-  a.download = nazevSouboru(z.p);
+  a.download = nazev;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  setTimeout(() => URL.revokeObjectURL(url), 10 * 60_000);
+  return { url, nazev };
 }

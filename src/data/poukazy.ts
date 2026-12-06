@@ -6,7 +6,7 @@
 
 export type Oblast = "Péče o vztah" | "Rozkoš a tělo" | "Kink" | "Pro kamarády";
 
-/** Komu dárce text dává: Jí, nebo Jemu (přepínač v generátoru u karet s rodovou podobou). */
+/** Komu dárce text dává. Od 6. 12. 2026 večer (Jakub) jen pro ni: přepínač v generátoru zmizel, výchozí podoba „ona“. */
 export type Rod = "ona" | "on";
 type TextLice = { pred: string; tema: string; po: string; plain: string; bold: string };
 
@@ -28,8 +28,16 @@ export type Poukaz = TextLice & {
 
 export const OBLASTI: Oblast[] = ["Péče o vztah", "Rozkoš a tělo", "Kink", "Pro kamarády"];
 
-/** Výchozí téma bez ?tema v adrese. */
-export const VYCHOZI_TEMA = "06";
+/* Pořadí v mřížce podle Jeva (6. 12. 2026, `navrhy-poukazy/45-hero-mobil-cta/jev_grafiky.py`): nejuniverzálnější,
+   nejzajímavější a nejvtipnější pro muže, který kupuje dárek partnerce, minus „trapné“. Jedna redakční výměna:
+   03 žárlivost (riziko výčitky) dolů za vánoční 06 tantru. Prvních 6 se ukáže hned, zbytek za tlačítkem. */
+export const PORADI = ["02", "08", "09", "01", "10", "06", "03", "28", "04", "05", "22", "13", "11", "27", "29", "07", "18", "24", "12", "16", "14", "26", "20", "17", "15", "21", "19", "30", "23", "25"];
+export const PRVNICH = 6;
+const poradi = (id: string) => { const i = PORADI.indexOf(id); return i < 0 ? 999 : i; };
+export const podlePoradi = <T extends { id: string }>(a: T, b: T) => poradi(a.id) - poradi(b.id);
+
+/** Výchozí téma bez ?tema v adrese: první v pořadí, v mřížce je rovnou označené zlatě. */
+export const VYCHOZI_TEMA = PORADI[0];
 
 export const POUKAZY: Poukaz[] = [
   { id: "01", slug: "komunikace", oblast: "Péče o vztah", kdo: "partner, partnerka", pred: "Chci ti to umět", tema: "říct", po: "", plain: "Zatím si to poslechni.", bold: "Pak si povíme.", url: "simrani.cz/intimita/komunikace" },
@@ -48,7 +56,7 @@ export const POUKAZY: Poukaz[] = [
   { id: "11", slug: "dirtytalk", oblast: "Rozkoš a tělo", kdo: "partner, partnerka", pred: "", tema: "Dirty talk", po: ": chci tě slyšet", plain: "Klidně šeptem.", bold: "Začni tady.", url: "simrani.cz/intimita/dirtytalk" },
   {
     id: "12", slug: "dirtytalk", oblast: "Rozkoš a tělo", kdo: "pro něj, pro ni", pred: "", tema: "Dirty talk", po: ": chci, abys to v sobě probudil", plain: "Slova si najdeš tady.", bold: "Pak je řekni mně.", url: "simrani.cz/intimita/dirtytalk",
-    rod: { vychozi: "on", ona: { po: ": chci, abys to v sobě probudila" }, on: { po: ": chci, abys to v sobě probudil" } },
+    rod: { vychozi: "ona", ona: { po: ": chci, abys to v sobě probudila" }, on: { po: ": chci, abys to v sobě probudil" } },
   },
   { id: "13", slug: "pomucky", oblast: "Rozkoš a tělo", kdo: "pár s humorem", pred: "", tema: "Pomůcky", po: ": vyzkoušíme spolu?", plain: "Krabice v šuplíku.", bold: "Konečně s návodem.", url: "simrani.cz/intimita/pomucky" },
   { id: "14", slug: "shibari", oblast: "Kink", kdo: "zvědavý pár", pred: "Letos to zavážeme jinak:", tema: "shibari", po: "", plain: "Nejdřív slova.", bold: "Pak provazy.", url: "simrani.cz/intimita/shibari", vanoce: true },

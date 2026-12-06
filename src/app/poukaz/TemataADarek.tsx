@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DELKY, OBLASTI, POUKAZY, VYCHOZI_TEMA, headlineText, podobaPodleRodu, poukazPodleId, rodKarty, type Delka, type Oblast, type Rod } from "@/data/poukazy";
+import { DELKY, OBLASTI, POUKAZY, PRVNICH, VYCHOZI_TEMA, headlineText, podlePoradi, podobaPodleRodu, poukazPodleId, rodKarty, type Delka, type Oblast, type Rod } from "@/data/poukazy";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
 import { Lupa } from "./Lupa";
@@ -18,10 +18,11 @@ const FILTRY: { id: Filtr; label: string }[] = [
   ...OBLASTI.map((o) => ({ id: o, label: o })),
 ];
 
-const RODY: { id: Rod; label: string }[] = [
-  { id: "ona", label: "Jí" },
-  { id: "on", label: "Jemu" },
-];
+/* Délky na líci: měsíc nenabízíme, tlačíme půl roku a rok (Jakub 6. 12. večer). */
+const DELKY_NABIDKA = DELKY.filter((d) => d.id !== "mesic");
+
+/** Jméno na kartu: bez emoji a řídicích znaků (kaligrafické písmo je nemá), nejvýš 32 znaků. */
+const cistiJmeno = (t: string) => t.replace(/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f]/gu, "").slice(0, 32);
 const jeRod = (x: string | null): x is Rod => x === "ona" || x === "on";
 
 /* Přímo dialog „Darovat předplatné Šimrání“, ne profil (zadání 45, 6. 12. večer; stejný odkaz dává Forendors jako tip na dárek). */
@@ -98,6 +99,12 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
   const [delka, setDelka] = useState<Delka>("");
   const [diskretni, setDiskretni] = useState(false);
   const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
+  /** Hotové PDF pro záložní odkaz (Safari na iPhonu někdy samo stažení nespustí). */
+  const [pdf, setPdf] = useState<{ url: string; nazev: string } | null>(null);
+  /** Ukázat všech 30 témat (jinak prvních PRVNICH podle Jeva). */
+  const [vsechna, setVsechna] = useState(false);
+  /** Vybral téma sám (klik nebo ?tema v adrese); do té doby se tip k tématu neukazuje. */
+  const [zvoleno, setZvoleno] = useState(false);
   const nadpisDarek = useRef<HTMLHeadingElement>(null);
   const koren = useRef<HTMLDivElement>(null);
 
@@ -107,6 +114,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
     const t = poukazPodleId(q.get("tema"));
     if (!t) return;
     setVybrane(t.id);
+    setZvoleno(true);
     const r = q.get("rod");
     if (t.rod && jeRod(r)) setRodVolba(r);
   }, []);
@@ -123,10 +131,14 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
     if (hash) url.hash = hash;
     window.history.replaceState(null, "", url);
   };
-  const seznam = POUKAZY.filter((x) => (filtr === "vse" ? true : filtr === "vanoce" ? x.vanoce : x.oblast === filtr));
+  const seznam = POUKAZY.filter((x) => (filtr === "vse" ? true : filtr === "vanoce" ? x.vanoce : x.oblast === filtr)).sort(podlePoradi);
+  /** Ve „Vše“ jen prvních PRVNICH, pokud je vybrané téma mezi nimi (jinak vše, ať vybraná karta nezmizí). */
+  const zkratit = filtr === "vse" && !vsechna && seznam.slice(0, PRVNICH).some((x) => x.id === vybrane);
+  const viditelne = zkratit ? seznam.slice(0, PRVNICH) : seznam;
 
   const vyber = (id: string, zKlavesnice: boolean) => {
     setVybrane(id);
+    setZvoleno(true);
     setRodVolba(null);
     const nova = poukazPodleId(id);
     zapisAdresu(id, nova ? rodKarty(nova) : undefined, "darek");
@@ -138,9 +150,11 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
   const stahnout = async () => {
     if (!koren.current) return;
     setStav("pracuji");
+    setPdf(null);
     try {
       const { stahnoutPdf } = await import("./pdf");
-      await stahnoutPdf({ p: podobaPodleRodu(p, rod), pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
+      const hotovo = await stahnoutPdf({ p: podobaPodleRodu(p, rod), pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
+      setPdf(hotovo);
       setStav("");
     } catch (e) {
       console.error(e);
@@ -154,9 +168,10 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
       <section id="temata" className="scroll-mt-4 px-5 md:px-12 py-16 md:py-[110px]">
         <div className="max-w-[1180px] mx-auto flex flex-col gap-8 md:gap-10">
           <AnimatedSection className="flex flex-col gap-4">
-            <div className={KICKER}>Vyber téma</div>
+            <div className={KICKER}>30 témat</div>
+            {/* Nadpis odpovídá odkazu „Vybrat grafiku s tématem“ v heroi (skok na stránce, NN/g In-Page Links). */}
             <h2 className={H2}>
-              Co chceš <span className="text-[var(--gold)]" style={KURZIVA}>darovat?</span>
+              Vyber grafiku <span className="text-[var(--gold)]" style={KURZIVA}>s{"\u00A0"}tématem</span>
             </h2>
             <p className="m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]">
               Každý začíná jinde. <strong className="font-semibold text-[var(--cream)]">Ty víš kde.</strong>
@@ -184,7 +199,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
           </div>
 
           <ul className="list-none m-0 p-0 grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
-            {seznam.map((x) => {
+            {viditelne.map((x) => {
               const aktivni = x.id === vybrane;
               return (
                 <li key={x.id}>
@@ -204,12 +219,24 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
             })}
           </ul>
 
-          <TipKTematu p={p} tip={tipy[p.slug]} />
+          {zkratit && (
+            <div>
+              <button type="button" onClick={() => setVsechna(true)} className={PILULKA_OBRYS}>
+                Ukázat dalších {seznam.length - PRVNICH} témat
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+          )}
+
+          {/* Tip k tématu až po vlastním výběru, ať výchozí karta nezabírá místo (Jakub 6. 12. večer). */}
+          {zvoleno && <TipKTematu p={p} tip={tipy[p.slug]} />}
         </div>
       </section>
 
       {/* 4. Generátor */}
-      <section id="darek" className="scroll-mt-4 relative px-5 md:px-12 py-16 md:py-[110px] bg-[var(--wine-bg)] overflow-hidden">
+      <section id="darek" className="scroll-mt-4 relative px-5 md:px-12 py-16 md:py-[110px] bg-[var(--wine-bg)] overflow-x-clip">
         <div
           aria-hidden
           className="pointer-events-none absolute -left-48 -top-24 w-[640px] h-[640px] rounded-full"
@@ -223,10 +250,24 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
             </h2>
           </AnimatedSection>
 
+          {/* Na telefonu drží vybraná grafika nahoře, dokud vyplňuješ (Jakub 6. 12. večer: „vybral jsem kartu a pak ji neviděl“). */}
+          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-5 -my-4 py-2.5 flex items-center gap-3 bg-[rgba(42,15,38,0.94)] backdrop-blur-md border-b border-[var(--gold-10)]">
+            <div className="w-[104px] shrink-0 rounded-[2px] overflow-hidden shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
+              <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="m-0 text-[10px] tracking-[2px] uppercase text-[var(--gold)]">Tvoje grafika</p>
+              <p className="m-0 text-[13px] leading-[1.35] text-[var(--cream)] line-clamp-2">{headlineText(podobaPodleRodu(p, rod))}</p>
+            </div>
+            <a href="#temata" className="shrink-0 min-h-[44px] inline-flex items-center text-[13px] text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
+              Změnit
+            </a>
+          </div>
+
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-14 gap-y-12">
             <Krok n={1} nadpis="Zaplať na Forendors" className="lg:col-start-1 lg:row-start-1">
               <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">
-                Otevře se rovnou darování Šimrání. Vyber měsíc, půl roku, nebo rok, kód ti přijde e-mailem.
+                Otevře se rovnou darování Šimrání. Vyber půl roku, nebo rok, kód ti přijde e-mailem.
               </p>
               <div>
                 <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS}>
@@ -241,44 +282,21 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
             </Krok>
 
             <Krok n={2} nadpis="Vepiš jména a kód" className="lg:col-start-1 lg:row-start-2">
-              {p.rod && rod && (
-                <fieldset className="m-0 p-0 border-0 flex flex-col gap-2">
-                  <legend className={`${LABEL} mb-1.5`}>Komu to dáváš</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {RODY.map((r) => (
-                      <label key={r.id} className={VOLBA}>
-                        <input
-                          type="radio"
-                          name="rod"
-                          value={r.id}
-                          checked={rod === r.id}
-                          onChange={() => {
-                            setRodVolba(r.id);
-                            zapisAdresu(p.id, r.id);
-                          }}
-                          className="sr-only"
-                        />
-                        {r.label}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              )}
               <div className="grid sm:grid-cols-2 gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className={LABEL}>Pro koho</span>
-                  <input value={pro} onChange={(e) => setPro(e.target.value)} placeholder="Jana" maxLength={40} autoComplete="off" className={INPUT} />
+                  <input value={pro} onChange={(e) => setPro(cistiJmeno(e.target.value))} placeholder="Jana" maxLength={32} autoComplete="off" className={INPUT} />
                 </label>
                 <label className="flex flex-col gap-1.5">
                   <span className={LABEL}>Od koho</span>
-                  <input value={od} onChange={(e) => setOd(e.target.value)} placeholder="Petr" maxLength={40} autoComplete="off" className={INPUT} />
+                  <input value={od} onChange={(e) => setOd(cistiJmeno(e.target.value))} placeholder="Petr" maxLength={32} autoComplete="off" className={INPUT} />
                 </label>
               </div>
               <label className="flex flex-col gap-1.5">
                 <span className={LABEL}>Aktivační kód</span>
                 <input
                   value={kod}
-                  onChange={(e) => setKod(e.target.value.replace(/\s+/g, "").toUpperCase())}
+                  onChange={(e) => setKod(e.target.value.replace(/[^0-9A-Za-z]/g, "").toUpperCase())}
                   placeholder="HVUEU5"
                   maxLength={24}
                   autoComplete="off"
@@ -290,7 +308,7 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
               <fieldset className="m-0 p-0 border-0 flex flex-col gap-2">
                 <legend className={`${LABEL} mb-1.5`}>Délka na líci</legend>
                 <div className="flex flex-wrap gap-2">
-                  {DELKY.map((d) => (
+                  {DELKY_NABIDKA.map((d) => (
                     <label key={d.id || "nic"} className={VOLBA}>
                       <input type="radio" name="delka" value={d.id} checked={delka === d.id} onChange={() => setDelka(d.id)} className="sr-only" />
                       {d.label}
@@ -329,6 +347,15 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
               {!kod && (
                 <p className="m-0 text-[13px] leading-[1.6] text-[var(--cream-35)] border-l-2 border-[var(--gold-25)] pl-3">
                   Kód zatím nemáš? Nevadí. Na listu zůstane prázdný rámeček, kód do něj dopíšeš rukou.
+                </p>
+              )}
+              {pdf && stav === "" && (
+                <p className="m-0 text-[13px] leading-[1.6] text-[var(--cream-60)]">
+                  PDF je hotové. Když se nestáhlo samo,{" "}
+                  <a href={pdf.url} download={pdf.nazev} className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
+                    otevři ho tady
+                  </a>
+                  .
                 </p>
               )}
               <p role="status" aria-live="polite" className={`m-0 text-[13px] text-[#F0A496] ${stav === "chyba" ? "" : "sr-only"}`}>
