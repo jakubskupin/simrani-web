@@ -30,9 +30,12 @@ export const OBLASTI: Oblast[] = ["Péče o vztah", "Rozkoš a tělo", "Kink", "
 
 /* Pořadí v mřížce podle Jeva (6. 12. 2026, `navrhy-poukazy/45-hero-mobil-cta/jev_grafiky.py`): nejuniverzálnější,
    nejzajímavější a nejvtipnější pro muže, který kupuje dárek partnerce, minus „trapné“. Jedna redakční výměna:
-   03 žárlivost (riziko výčitky) dolů za vánoční 06 tantru. Prvních 6 se ukáže hned, zbytek za tlačítkem. */
-export const PORADI = ["02", "08", "09", "01", "10", "06", "03", "28", "04", "05", "22", "13", "11", "27", "29", "07", "18", "24", "12", "16", "14", "26", "20", "17", "15", "21", "19", "30", "23", "25"];
+   03 žárlivost (riziko výčitky) dolů za vánoční 06 tantru. Prvních 6 se ukáže hned, zbytek za tlačítkem.
+   Jakub 6. 12. večer: 06 tantra první (stejná karta jako na fotce v heroi), je tím i výchozí vybraná grafika.
+   Telefon ukáže PRVNICH_MOBIL, pak polovinu zbytku, pak zbytek. */
+export const PORADI = ["06", "02", "08", "09", "01", "10", "03", "28", "04", "05", "22", "13", "11", "27", "29", "07", "18", "24", "12", "16", "14", "26", "20", "17", "15", "21", "19", "30", "23", "25"];
 export const PRVNICH = 6;
+export const PRVNICH_MOBIL = 4;
 const poradi = (id: string) => { const i = PORADI.indexOf(id); return i < 0 ? 999 : i; };
 export const podlePoradi = <T extends { id: string }>(a: T, b: T) => poradi(a.id) - poradi(b.id);
 

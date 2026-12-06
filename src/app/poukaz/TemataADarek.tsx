@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DELKY, OBLASTI, POUKAZY, PRVNICH, VYCHOZI_TEMA, headlineText, podlePoradi, podobaPodleRodu, poukazPodleId, rodKarty, type Delka, type Oblast, type Rod } from "@/data/poukazy";
+import { DELKY, OBLASTI, POUKAZY, PRVNICH, PRVNICH_MOBIL, VYCHOZI_TEMA, headlineText, podlePoradi, podobaPodleRodu, poukazPodleId, rodKarty, type Delka, type Oblast, type Rod } from "@/data/poukazy";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
 import { Lupa } from "./Lupa";
@@ -88,6 +88,11 @@ function Skladani() {
   );
 }
 
+/** „další 3 témata“, „dalších 13 témat“; „zbylá 3 témata“, „zbylých 13 témat“. */
+const temat = (n: number) => (n === 1 ? "téma" : n <= 4 ? "témata" : "témat");
+const dalsich = (n: number) => `${n <= 4 ? "další" : "dalších"} ${n} ${temat(n)}`;
+const zbylych = (n: number) => (n === 1 ? "zbylé téma" : `${n <= 4 ? "zbylá" : "zbylých"} ${n} ${temat(n)}`);
+
 export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
   const [filtr, setFiltr] = useState<Filtr>("vse");
   const [vybrane, setVybrane] = useState(VYCHOZI_TEMA);
@@ -101,8 +106,8 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
   const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
   /** Hotové PDF pro záložní odkaz (Safari na iPhonu někdy samo stažení nespustí). */
   const [pdf, setPdf] = useState<{ url: string; nazev: string } | null>(null);
-  /** Ukázat všech 30 témat (jinak prvních PRVNICH podle Jeva). */
-  const [vsechna, setVsechna] = useState(false);
+  /** Odkrývání mřížky ve „Vše“: 0 = první várka (desktop PRVNICH, telefon PRVNICH_MOBIL), 1 = telefon s polovinou zbytku, 2 = vše. */
+  const [krok, setKrok] = useState<0 | 1 | 2>(0);
   /** Vybral téma sám (klik nebo ?tema v adrese); do té doby se tip k tématu neukazuje. */
   const [zvoleno, setZvoleno] = useState(false);
   const nadpisDarek = useRef<HTMLHeadingElement>(null);
@@ -132,9 +137,13 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
     window.history.replaceState(null, "", url);
   };
   const seznam = POUKAZY.filter((x) => (filtr === "vse" ? true : filtr === "vanoce" ? x.vanoce : x.oblast === filtr)).sort(podlePoradi);
-  /** Ve „Vše“ jen prvních PRVNICH, pokud je vybrané téma mezi nimi (jinak vše, ať vybraná karta nezmizí). */
-  const zkratit = filtr === "vse" && !vsechna && seznam.slice(0, PRVNICH).some((x) => x.id === vybrane);
-  const viditelne = zkratit ? seznam.slice(0, PRVNICH) : seznam;
+  /** Ve „Vše“ postupně (Jakub 6. 12. večer): desktop prvních PRVNICH a pak vše; telefon PRVNICH_MOBIL, pak polovina zbytku, pak zbytek.
+      Zkracuje se jen, když je vybrané téma mezi ukázanými (jinak vše, ať vybraná karta nezmizí). Telefon skrývá karty nad PRVNICH_MOBIL
+      jen třídou, bez zjišťování šířky v JS, ať mřížka po načtení neposkočí. */
+  const polovina = PRVNICH_MOBIL + Math.ceil((seznam.length - PRVNICH_MOBIL) / 2);
+  const limit = krok === 0 ? PRVNICH : krok === 1 ? polovina : seznam.length;
+  const zkratit = filtr === "vse" && krok < 2 && seznam.slice(0, limit).some((x) => x.id === vybrane);
+  const viditelne = zkratit ? seznam.slice(0, limit) : seznam;
 
   const vyber = (id: string, zKlavesnice: boolean) => {
     setVybrane(id);
@@ -173,9 +182,6 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
             <h2 className={H2}>
               Vyber grafiku <span className="text-[var(--gold)]" style={KURZIVA}>s{"\u00A0"}tématem</span>
             </h2>
-            <p className="m-0 font-headline text-[20px] md:text-[24px] text-[var(--cream-60)]">
-              Každý začíná jinde. <strong className="font-semibold text-[var(--cream)]">Ty víš kde.</strong>
-            </p>
           </AnimatedSection>
 
           <div className="-mx-5 md:mx-0 overflow-x-auto scrollbar-hide">
@@ -199,10 +205,10 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
           </div>
 
           <ul className="list-none m-0 p-0 grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
-            {viditelne.map((x) => {
+            {viditelne.map((x, i) => {
               const aktivni = x.id === vybrane;
               return (
-                <li key={x.id}>
+                <li key={x.id} className={zkratit && krok === 0 && i >= PRVNICH_MOBIL && !aktivni ? "hidden md:block" : undefined}>
                   <button
                     type="button"
                     aria-pressed={aktivni}
@@ -221,12 +227,24 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
 
           {zkratit && (
             <div>
-              <button type="button" onClick={() => setVsechna(true)} className={PILULKA_OBRYS}>
-                Ukázat dalších {seznam.length - PRVNICH} témat
-                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              {krok === 0 && (
+                <div className="hidden md:block">
+                  <button type="button" onClick={() => setKrok(2)} className={PILULKA_OBRYS}>
+                    Ukázat {dalsich(seznam.length - PRVNICH)}
+                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="m6 9 6 6 6-6" />
                 </svg>
-              </button>
+                  </button>
+                </div>
+              )}
+              <div className="md:hidden">
+                <button type="button" onClick={() => setKrok(krok === 0 ? 1 : 2)} className={PILULKA_OBRYS}>
+                  Ukázat {krok === 0 ? dalsich(polovina - PRVNICH_MOBIL) : zbylych(seznam.length - polovina)}
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+                </button>
+              </div>
             </div>
           )}
 
@@ -251,13 +269,15 @@ export function TemataADarek({ tipy }: { tipy: Record<string, Tip> }) {
           </AnimatedSection>
 
           {/* Na telefonu drží vybraná grafika nahoře, dokud vyplňuješ (Jakub 6. 12. večer: „vybral jsem kartu a pak ji neviděl“). */}
-          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-5 -my-4 py-2.5 flex items-center gap-3 bg-[rgba(42,15,38,0.94)] backdrop-blur-md border-b border-[var(--gold-10)]">
-            <div className="w-[104px] shrink-0 rounded-[2px] overflow-hidden shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
+          {/* Bez backdrop-blur: rozmazání pod přilepenou lištou se na telefonu přepočítávalo každý snímek scrollu a lišta se sekala
+              (Jakub 6. 12. večer). Pevné pozadí a vlastní kompoziční vrstva (translateZ, contain), náhled větší (104 → 140 px). */}
+          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-5 -my-4 py-2.5 flex items-center gap-3 bg-[rgb(42,15,38)] border-b border-[var(--gold-10)] [transform:translateZ(0)] [will-change:transform] [contain:layout_paint]">
+            <div className="w-[140px] shrink-0 rounded-[2px] overflow-hidden shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
               <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="m-0 text-[10px] tracking-[2px] uppercase text-[var(--gold)]">Tvoje grafika</p>
-              <p className="m-0 text-[13px] leading-[1.35] text-[var(--cream)] line-clamp-2">{headlineText(podobaPodleRodu(p, rod))}</p>
+              <p className="m-0 text-[11px] tracking-[2px] uppercase text-[var(--gold)]">Tvoje grafika</p>
+              <p className="m-0 text-[14px] leading-[1.35] text-[var(--cream)] line-clamp-3">{headlineText(podobaPodleRodu(p, rod))}</p>
             </div>
             <a href="#temata" className="shrink-0 min-h-[44px] inline-flex items-center text-[13px] text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
               Změnit
