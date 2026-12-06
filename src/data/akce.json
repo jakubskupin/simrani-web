@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-05T13:13",
+ "aktualizovano": "2026-12-06T13:10",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 59
+   "pocet": 58
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 70
+   "pocet": 69
   },
   {
    "id": "dianavera",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 18
+   "pocet": 17
   },
   {
    "id": "tartaros",
@@ -54,7 +54,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 9
+   "pocet": 7
   },
   {
    "id": "hellevents",
