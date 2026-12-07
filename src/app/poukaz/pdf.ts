@@ -598,16 +598,31 @@ export async function vytvoritPdf(z: ZadaniPdf) {
 export const nazevSouboru = (p: Poukaz) => `simrani-darkove-predplatne-${p.id}-${p.slug}.pdf`;
 
 /** Stáhne PDF a vrátí adresu souboru pro záložní odkaz (Safari na iPhonu stažení po čekání občas sám nespustí). */
-export async function stahnoutPdf(z: ZadaniPdf) {
+/** okno: záložka otevřená už při klepnutí (iPhone, iPad), PDF se načte do ní a stránka zůstane. Bez okna klasické stažení. */
+export async function stahnoutPdf(z: ZadaniPdf, okno?: Window | null) {
   const blob = await vytvoritPdf(z);
   const url = URL.createObjectURL(blob);
   const nazev = nazevSouboru(z.p);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = nazev;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  if (okno && !okno.closed) {
+    if (/CriOS/.test(navigator.userAgent)) {
+      // Chrome na iOS blob z jiné záložky neotevře, data URL ano (stejný obchvat jako FileSaver.js)
+      okno.location.href = await new Promise<string>((ok, chyba) => {
+        const r = new FileReader();
+        r.onload = () => ok(String(r.result));
+        r.onerror = () => chyba(r.error);
+        r.readAsDataURL(blob);
+      });
+    } else {
+      okno.location.href = url;
+    }
+  } else {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nazev;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
   setTimeout(() => URL.revokeObjectURL(url), 10 * 60_000);
   return { url, nazev };
 }

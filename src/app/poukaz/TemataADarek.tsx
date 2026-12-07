@@ -24,6 +24,9 @@ const DELKY_KARTY: { id: Delka; label: string; cena: string; veta: string; dopor
   { id: "rok", label: "Rok", cena: "2\u00A0976\u00A0Kč", veta: "Rok spolu, ve vlnách", doporuceno: true },
 ];
 
+/** iPhone a iPad (iPadOS se hlásí jako Mac s dotykem). */
+const jeIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
 /** Jméno na kartu: bez emoji a řídicích znaků (kaligrafické písmo je nemá), nejvýš 32 znaků. */
 const cistiJmeno = (t: string) => t.replace(/[\p{Extended_Pictographic}\p{Cc}\u200d\ufe0f]/gu, "").slice(0, 32);
 const jeRod = (x: string | null): x is Rod => x === "ona" || x === "on";
@@ -120,6 +123,11 @@ export function TemataADarek() {
     setStrana(s);
     if (s !== "lic") setZadni(s);
   };
+  /** Diskrétní líc mění přední stranu, proto se karta otočí na ni (Jakub 7. 12.). */
+  const prepniDiskretni = (v: boolean) => {
+    setDiskretni(v);
+    otoc("lic");
+  };
   const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
   /** Hotové PDF pro záložní odkaz (Safari na iPhonu někdy samo stažení nespustí). */
   const [pdf, setPdf] = useState<{ url: string; nazev: string } | null>(null);
@@ -171,15 +179,23 @@ export function TemataADarek() {
 
   const stahnout = async () => {
     if (!koren.current) return;
+    // iPhone a iPad: PDF do nové záložky, ať se stránka nezavře (Jakub 7. 12.). Záložka se musí otevřít hned při klepnutí,
+    // po čekání na PDF by ji Safari zablokoval; než je PDF hotové, ukazuje „Chystám PDF…“.
+    const okno = jeIos() ? window.open("", "_blank") : null;
+    if (okno) {
+      okno.document.title = "Chystám PDF…";
+      okno.document.body.innerHTML = '<p style="font:17px -apple-system,system-ui,sans-serif;padding:28px;color:#6B1A33">Chystám PDF…</p>';
+    }
     setStav("pracuji");
     setPdf(null);
     try {
       const { stahnoutPdf } = await import("./pdf");
-      const hotovo = await stahnoutPdf({ p: podobaPodleRodu(p, rod), pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current });
+      const hotovo = await stahnoutPdf({ p: podobaPodleRodu(p, rod), pro: pro.trim(), od: od.trim(), kod, delka, diskretni, koren: koren.current }, okno);
       setPdf(hotovo);
       setStav("");
     } catch (e) {
       console.error(e);
+      okno?.close();
       setStav("chyba");
     }
   };
@@ -355,7 +371,7 @@ export function TemataADarek() {
               <Krok n={3} nadpis="Stáhni, vytiskni a přelož">
                 <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">Obyčejná A4 na výšku. Spodní třetinu dozadu, pak horní.</p>
                 <div className="lg:hidden">
-                  <Diskretni zapnuto={diskretni} zmena={setDiskretni} />
+                  <Diskretni zapnuto={diskretni} zmena={prepniDiskretni} />
                 </div>
                 <div>
                   <button type="button" onClick={stahnout} disabled={stav === "pracuji"} className={PILULKA_ZLATA}>
@@ -365,7 +381,7 @@ export function TemataADarek() {
                 {pdf && stav === "" && (
                   <p className="m-0 text-[13px] leading-[1.6] text-[var(--cream-60)]">
                     PDF je hotové. Když se nestáhlo samo,{" "}
-                    <a href={pdf.url} download={pdf.nazev} className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
+                    <a href={pdf.url} download={pdf.nazev} target="_blank" rel="noopener" className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
                       otevři ho tady
                     </a>
                     .
@@ -394,10 +410,31 @@ export function TemataADarek() {
               </div>
               <div className="flex flex-col gap-4">
                 <Otocit strana={strana} zadni={zadni} otoc={otoc} />
-                <Diskretni zapnuto={diskretni} zmena={setDiskretni} />
+                <Diskretni zapnuto={diskretni} zmena={prepniDiskretni} />
               </div>
             </div>
           </div>
+
+          {/* Kam se obrátit, když něco nejde (Jakub 7. 12.): Markétin osobní Instagram, @simrani_podcast je od 29. 11. zablokovaný.
+              ig.me/m otevře rovnou konverzaci v aplikaci Instagram. */}
+          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--gold-10)] pt-6 text-[14px] leading-[1.5] text-[var(--cream-60)]">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-[var(--gold)]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <path d="M17.5 6.5h.01" />
+            </svg>
+            <span>
+              Něco nefunguje? Napiš mi přímo DM na Instagramu{" "}
+              <a
+                href="https://ig.me/m/marketa_faberova"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors"
+              >
+                @marketa_faberova
+              </a>
+            </span>
+          </p>
         </div>
       </section>
     </div>
