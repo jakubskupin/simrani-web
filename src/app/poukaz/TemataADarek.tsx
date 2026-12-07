@@ -139,25 +139,41 @@ export function TemataADarek() {
   const koren = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLDivElement>(null);
   const forendors = useRef<HTMLAnchorElement>(null);
+  /** Pole kroku 2 (jména a kód): když je v nich kurzor, karta se při scrollu nahoru neotočí na líc. */
+  const psani = useRef<HTMLDivElement>(null);
 
-  // Telefon (Jakub 7. 12.): jakmile tlačítko Otevřít Forendors dojede ke spodní hraně přilepeného náhledu, karta se otočí
-  // na rub, protože další krok jsou jména. Jen při scrollu dolů a jen z přední strany; zpátky nahoru se nic neotáčí,
-  // ať karta při posouvání kolem hranice neposkakuje.
+  // Telefon (Jakub 7. 12.): karta sleduje, kde na stránce člověk je. Jakmile tlačítko Otevřít Forendors zajede pod spodní hranu
+  // přilepeného náhledu, karta se otočí na rub (další krok jsou jména). Při návratu nahoru se vrátí na líc, ať vidí téma a délku.
+  // Mezi oběma hranami je pásmo, ať karta na hranici neposkakuje. Kdo zrovna píše jména nebo kód, musí vidět zadní stranu:
+  // zpětné otočení se pak odloží a proběhne při prvním scrollu po dopsání, pokud je člověk pořád nahoře.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
+    const PASMO = 40;
     const odstup = () => {
       if (desktop.matches || !lista.current || !forendors.current) return null;
       return forendors.current.getBoundingClientRect().top - lista.current.getBoundingClientRect().bottom;
     };
-    let predtim = odstup();
+    const zacatek = odstup();
+    let pod = zacatek !== null && zacatek <= 0;
+    let dluh = false;
     let ramec = 0;
+    const pise = () => document.activeElement instanceof HTMLElement && !!psani.current?.contains(document.activeElement);
     const kontrola = () => {
       ramec = 0;
       const ted = odstup();
-      if (ted !== null && predtim !== null && predtim > 0 && ted <= 0) {
+      if (ted === null) return;
+      if (!pod && ted <= 0) {
+        pod = true;
+        dluh = false;
         setKarta((k) => (k.strana === "lic" ? { strana: "rub", zadni: "rub" } : k));
+      } else if (pod && ted > PASMO) {
+        pod = false;
+        dluh = true;
       }
-      predtim = ted;
+      if (dluh && !pod && !pise()) {
+        dluh = false;
+        setKarta((k) => (k.strana === "lic" ? k : { ...k, strana: "lic" }));
+      }
     };
     const naScroll = () => {
       if (!ramec) ramec = requestAnimationFrame(kontrola);
@@ -384,7 +400,7 @@ export function TemataADarek() {
               </Krok>
 
               <Krok n={2} nadpis="Napiš jména a kód">
-                <div className="flex flex-col gap-3 max-w-[480px]">
+                <div ref={psani} className="flex flex-col gap-3 max-w-[480px]">
                   <input aria-label="Pro koho" onFocus={() => otoc("rub")} value={pro} onChange={(e) => setPro(cistiJmeno(e.target.value))} placeholder="Pro koho" maxLength={32} autoComplete="off" className={INPUT} />
                   <input aria-label="Od koho" onFocus={() => otoc("rub")} value={od} onChange={(e) => setOd(cistiJmeno(e.target.value))} placeholder="Od koho" maxLength={32} autoComplete="off" className={INPUT} />
                   <input

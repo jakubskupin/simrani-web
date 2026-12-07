@@ -71,11 +71,11 @@ const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; lab
         <Link href="/intimita" className={ODKAZ_V_TEXTU}>
           Abecedu intimity
         </Link>
-        , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. K{NB}tématu najde i{NB}
+        , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. Najde i{NB}
         <Link href="/host" className={ODKAZ_V_TEXTU}>
           hosty z{NB}praxe
         </Link>{" "}
-        a{NB}často{" "}
+        a{NB}
         <Link href="/akce" className={ODKAZ_V_TEXTU}>
           akce
         </Link>
@@ -87,7 +87,7 @@ const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; lab
     nadpis: "Témata na rozhovor",
     text: (
       <>
-        Poslouchá ona, mluvíte oba. Díly vám dají <strong className={TUCNE}>společnou mapu pojmů</strong> pro věci, o{NB}kterých se doma těžko začíná. Líp si pak rozumíte.
+        Díly vám dají <strong className={TUCNE}>společnou mapu pojmů</strong> pro věci, o{NB}kterých se doma těžko začíná. Líp si pak rozumíte.
       </>
     ),
     pojmy: [
