@@ -104,6 +104,17 @@ export const DELKY: { id: Delka; label: string; kicker: string }[] = [
   { id: "rok", label: "Rok", kicker: "na rok" },
 ];
 
+/** Ceny dárkového předplatného na Forendors v Kč (stejné jako na stránce /poukaz), pro strukturovaná data a llms.txt. */
+export const CENY_KC: { id: Exclude<Delka, "">; nazev: string; kc: number }[] = [
+  { id: "mesic", nazev: "na měsíc", kc: 248 },
+  { id: "pulrok", nazev: "na půl roku", kc: 1488 },
+  { id: "rok", nazev: "na rok", kc: 2976 },
+];
+/** Přímo dialog darování na Forendors (stejný odkaz jako tlačítko na stránce). */
+export const FORENDORS_DAR = "https://www.forendors.cz/darovat-predplatne?handle=simrani.cz";
+/** Celý headline karty včetně akcentu, pro vyhledávače a agenty. */
+export const nazevTematu = (p: Poukaz) => headlineText(p) + (p.akcent ? ` ${p.akcent}` : "");
+
 export const KICKER_LIC = "Dárkové předplatné podcastu";
 export const kickerLice = (delka: Delka) => {
   const d = DELKY.find((x) => x.id === delka)?.kicker;

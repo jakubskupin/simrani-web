@@ -219,7 +219,7 @@ export function PoukazStranka({
     <AnimatedSection className="flex flex-col gap-6 md:gap-7 max-w-[600px] xl:max-w-[520px]">
       {/* Nadpis nejvýš na 3 řádky, „Uvidí, že jí nasloucháš“ vždy celé na jednom (Jakub 6. 12.); velikost podle šířky okna. */}
       <h1 className="m-0 font-headline font-normal text-[clamp(28px,8vw,48px)] md:text-[48px] xl:text-[50px] leading-[1.06] text-[var(--cream)]">
-        Neuvidí dárek na{NB}poslední{NB}chvíli.
+        Neuvidí dárek na{NB}poslední{NB}chvíli.{" "}
         <span className="block whitespace-nowrap text-[var(--gold)]" style={KURZIVA}>
           Uvidí, že jí nasloucháš
         </span>

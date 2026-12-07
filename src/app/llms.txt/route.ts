@@ -1,10 +1,14 @@
 import { pocetDilu } from "@/lib/strukturovana";
 import data from "@/data/archiv.json";
 import akce from "@/data/akce.json";
+import { CENY_KC, FORENDORS_DAR, POUKAZY, nazevTematu, podlePoradi } from "@/data/poukazy";
 
 export const dynamic = "force-static";
 
 /** Mapa obsahu pro AI agenty (llms.txt): Abeceda intimity a hosté podcastu Šimrání. */
+/** Tisíce oddělené mezerou: 2976 → „2 976“. */
+const kc = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
 export function GET() {
   const B = "https://simrani.cz";
   const hacky = data.hacky as { slug: string; nazev: string; pocet: number }[];
@@ -14,7 +18,15 @@ export function GET() {
   const lines = [
     "# Šimrání",
     "",
-    "> Český podcast Markéty Fáberové o intimitě, sexu a vztazích. Od roku 2021 přes 250 dílů. Abeceda intimity je rozcestník po pojmech s doslovnými citacemi z dílů a odkazem na moment v dílu.",
+    `> Český podcast Markéty Fáberové o intimitě, sexu a vztazích. Od roku 2021 přes ${Math.floor(data.epizody.length / 100) * 100} dílů. Abeceda intimity je rozcestník po pojmech s doslovnými citacemi z dílů a odkazem na moment v dílu.`,
+    "",
+    "## Dárkové předplatné",
+    "",
+    `- [Dárkové předplatné Šimrání](${B}/poukaz): dárek s tématem pro partnerku, partnera nebo kamarády. Zaplatíš předplatné na Forendors (${CENY_KC.map((c) => `${c.nazev} ${kc(c.kc)} Kč`).join(", ")}; kód přijde e-mailem, účet nepotřebuješ). Na stránce vybereš jedno z ${POUKAZY.length} témat, vepíšeš jména a kód a stáhneš PDF, které se vytiskne na obyčejnou A4 a přeloží na kartu. Jde to i na Štědrý den.`,
+    `- [Zaplatit dárkové předplatné na Forendors](${FORENDORS_DAR}): přímo dialog darování`,
+    `- [Máš dárkové předplatné?](${B}/poukaz/mam): pro obdarované, jak uplatnit kód z karty; kód se uplatní na https://www.forendors.cz/mamkod`,
+    "- Témata karet (každé vede na pojem v Abecedě intimity):",
+    ...[...POUKAZY].sort(podlePoradi).map((p) => `  - [${nazevTematu(p)}](https://${p.url}) (${p.oblast})`),
     "",
     "## Abeceda intimity",
     "",
