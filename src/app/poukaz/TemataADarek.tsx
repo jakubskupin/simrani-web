@@ -417,14 +417,11 @@ export function TemataADarek() {
 
           {/* Kam se obrátit, když něco nejde (Jakub 7. 12.): Markétin osobní Instagram, @simrani_podcast je od 29. 11. zablokovaný.
               ig.me/m otevře rovnou konverzaci v aplikaci Instagram. */}
-          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--gold-10)] pt-6 text-[14px] leading-[1.5] text-[var(--cream-60)]">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-[var(--gold)]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-              <path d="M17.5 6.5h.01" />
-            </svg>
+          {/* Bez ikony; na telefonu „Něco nefunguje?“ na vlastním řádku, na desktopu jedna věta (Jakub 7. 12.). */}
+          <p className="m-0 border-t border-[var(--gold-10)] pt-6 text-[14px] leading-[1.6] text-[var(--cream-60)]">
+            <span className="block md:inline">Něco{"\u00A0"}nefunguje?</span>{" "}
             <span>
-              Něco nefunguje? Napiš mi přímo DM na Instagramu{" "}
+              Napiš mi přímo DM na{"\u00A0"}
               <a
                 href="https://ig.me/m/marketa_faberova"
                 target="_blank"
