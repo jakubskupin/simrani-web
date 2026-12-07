@@ -12,6 +12,7 @@ import { CTAMarquee } from "@/components/CTAMarquee";
 import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { ArchivTeaser } from "@/components/ArchivTeaser";
+import { DarekSekce } from "@/components/DarekSekce";
 
 export default function Home() {
   return (
@@ -21,6 +22,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        {/* Dárkové předplatné hned pod heroem, barvou navazuje na jeho spodní hranu (Jakub 7. 12. 2026, rám 58 A) */}
+        <DarekSekce />
         <AnimatedSection>
           <Suspense fallback={null}>
             <YouTube />

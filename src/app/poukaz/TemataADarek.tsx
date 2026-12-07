@@ -291,11 +291,18 @@ export function TemataADarek() {
                     aria-pressed={aktivni}
                     aria-label={`Vybrat téma: ${headlineText(x)}${x.akcent ? " " + x.akcent : ""}${x.id === FAVORIT ? ", favorit Šimrání" : ""}`}
                     onClick={(e) => vyber(x.id, e.detail === 0)}
-                    className={`relative block w-full p-0 border-0 bg-transparent cursor-pointer rounded-[2px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(107,26,51,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--cream)] ${
+                    className={`group relative block w-full p-0 border-0 bg-transparent cursor-pointer rounded-[2px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(107,26,51,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--cream)] ${
                       aktivni ? "ring-2 ring-[var(--gold)] ring-offset-[5px] ring-offset-[var(--deep)]" : ""
                     }`}
                   >
                     <Lic p={x} />
+                    {/* Easter egg (Jakub 7. 12. 2026, rám 57 A3): při najetí myší se favorit prolne do divoké černé grafiky.
+                        Jen na zařízeních s myší (Tailwind 4 obaluje hover do @media (hover: hover)), na telefonu nic. */}
+                    {x.id === FAVORIT && (
+                      <span aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
+                        <Lic p={x} divoka />
+                      </span>
+                    )}
                     {x.id === FAVORIT && (
                       <span aria-hidden className="absolute top-2.5 right-2.5 px-2.5 py-1.5 rounded-[2px] bg-[var(--gold)] text-[10px] leading-none font-semibold tracking-[1.5px] uppercase text-[var(--deep)]">
                         Favorit Šimrání

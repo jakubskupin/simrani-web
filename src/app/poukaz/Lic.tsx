@@ -18,6 +18,9 @@ export const POZADI_LICE = [
   BARVY.claret,
 ].join(", ");
 
+/** Divoká grafika clawderingu (rám 57 A3). */
+const DIVOKA = { pozadi: "#050405", fotka: "/poukaz/clawdering-drapy-ze-tmy.jpg" } as const;
+
 export function ArrowUpRight({ className = "", style }: { className?: string; style?: CSSProperties }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className} style={style}>
@@ -32,6 +35,7 @@ export function Lic({
   delka = "",
   diskretni = false,
   rod,
+  divoka = false,
   className = "",
 }: {
   p: Poukaz;
@@ -39,6 +43,9 @@ export function Lic({
   diskretni?: boolean;
   /** Rodová podoba textu (jen u karet s rod); bez ní výchozí podoba. */
   rod?: Rod;
+  /** Divoká grafika clawderingu (rám 57, varianta A3 „Víc tmy“): černé pole, rukavice s baňkou vpravo, zlatý znak.
+      Zatím jen jako náhled při najetí myší na favorit v mřížce (Jakub 7. 12. 2026), PDF dál tiskne klasickou. */
+  divoka?: boolean;
   className?: string;
 }) {
   const p = podobaPodleRodu(karta, rod);
@@ -51,10 +58,10 @@ export function Lic({
   return (
     <span
       className={`@container relative block w-full aspect-[210/99] overflow-hidden select-none text-left ${className}`}
-      style={{ background: POZADI_LICE }}
+      style={{ background: divoka ? DIVOKA.pozadi : POZADI_LICE }}
     >
       {/* Velké vytlačené Š (varianta 32-1): stín vpravo dole, světlo vlevo nahoře, plocha navrch, ořízlé hranou */}
-      {[
+      {!divoka && [
         { d: S_SLEPOTISK.posun, barva: S_SLEPOTISK.stin.barva, alfa: S_SLEPOTISK.stin.alfa },
         { d: -S_SLEPOTISK.posun, barva: S_SLEPOTISK.svetlo.barva, alfa: S_SLEPOTISK.svetlo.alfa },
         { d: 0, barva: S_SLEPOTISK.plocha, alfa: 1 },
@@ -76,18 +83,28 @@ export function Lic({
           <path d={S_GLYF.d} fill={v.barva} />
         </svg>
       ))}
+      {divoka && (
+        <>
+          {/* Fotka vpravo (39 % zleva až k okraji), lehce zesvětlená, prolnutá doleva do černé; záře vlevo nahoře přes všechno,
+              ať na hraně fotky není šev (stejné vrstvy jako v pen.dev) */}
+          <span aria-hidden className="absolute pointer-events-none" style={{ left: "39.29%", top: 0, bottom: 0, right: 0, backgroundImage: `url(${DIVOKA.fotka})`, backgroundSize: "cover", backgroundPosition: "center" }} />
+          <span aria-hidden className="absolute pointer-events-none" style={{ left: "39.29%", top: 0, bottom: 0, right: 0, background: "rgba(255,255,255,0.12)", mixBlendMode: "overlay" }} />
+          <span aria-hidden className="absolute pointer-events-none" style={{ left: "39.05%", top: 0, bottom: 0, width: "35.71%", background: `linear-gradient(to right, ${DIVOKA.pozadi}, rgba(5,4,5,0))` }} />
+          <span aria-hidden className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 90% at 12% 8%, #22161A 0%, rgba(34,22,26,0.5) 35%, rgba(34,22,26,0) 70%)" }} />
+        </>
+      )}
       {/* Zrno papíru přes celé pole */}
       <span
         aria-hidden
         className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "url(/poukaz/zrno-svetle.png)", backgroundSize: "cover", opacity: 0.35 }}
+        style={{ backgroundImage: "url(/poukaz/zrno-svetle.png)", backgroundSize: "cover", opacity: divoka ? 0.2 : 0.35 }}
       />
 
       <span
         className="absolute flex flex-col justify-between"
         style={{ left: cqw(MIRY.padX), top: cqw(MIRY.padY), bottom: cqw(MIRY.padY), width: cqw(MIRY.sirkaTextu + 10) }}
       >
-        <span className="block font-headline leading-none" style={{ fontSize: cqw(MIRY.wordmark), color: BARVY.ivory }}>
+        <span className="block font-headline leading-none" style={{ fontSize: cqw(MIRY.wordmark), color: divoka ? BARVY.zlata : BARVY.ivory }}>
           Šimrání
         </span>
 
