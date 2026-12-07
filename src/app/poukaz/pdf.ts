@@ -6,7 +6,7 @@
 import { PDFDocument } from "pdf-lib";
 import QRCode from "qrcode";
 import { DISKRETNI, kickerLice, mezeraPo, vazby, type Delka, type Poukaz } from "@/data/poukazy";
-import { BARVY, MIRY } from "./navrh";
+import { BARVY, MIRY, POZNAMKY_KODU, krokySkryte, obsahQr as obsahQrKodu } from "./navrh";
 import { S_GLYF, S_SLEPOTISK } from "./sGlyf";
 
 const W = 2480;
@@ -16,8 +16,6 @@ const LOM2 = 2339;
 /** Vínové pole líce v bílé paspartě (asi 8 mm od boků i lomů). */
 const POLE = { x: 94, y: 1263, w: 2386 - 94, h: 2245 - 1263 };
 const QR_PX = 331;
-const QR_ZAKLAD = "https://www.forendors.cz/darovat-predplatne?code=";
-const QR_BEZ_KODU = "https://simrani.cz/poukaz/mam";
 
 export type ZadaniPdf = {
   /** Karta už v rodové podobě zvolené v generátoru (podobaPodleRodu). */
@@ -428,7 +426,7 @@ function kresliRub(ctx: Ctx, z: ZadaniPdf, pisma: Pisma) {
 /* ---------- skrytý panel (dolní pás, otočený) ---------- */
 
 async function kresliSkryty(ctx: Ctx, z: ZadaniPdf, pisma: Pisma) {
-  const obsahQr = z.kod ? QR_ZAKLAD + encodeURIComponent(z.kod) : QR_BEZ_KODU;
+  const obsahQr = obsahQrKodu(z.kod);
   const qr = QRCode.create(obsahQr, { errorCorrectionLevel: "M" });
 
   otocenyPas(ctx, LOM2, H, () => {
@@ -500,18 +498,12 @@ async function kresliSkryty(ctx: Ctx, z: ZadaniPdf, pisma: Pisma) {
     }
     ctx.fillStyle = BARVY.claret;
     ctx.globalAlpha = 0.78;
-    pis(ctx, pf("normal", 400, 28, pisma.bric), "Kód nemá datum spotřeby.", L, Y(radaY + 60 + 170 + 56));
-    pis(ctx, pf("normal", 400, 28, pisma.bric), "Běžící předplatné prodlouží.", L, Y(radaY + 60 + 170 + 94));
+    pis(ctx, pf("normal", 400, 28, pisma.bric), POZNAMKY_KODU[0], L, Y(radaY + 60 + 170 + 56));
+    pis(ctx, pf("normal", 400, 28, pisma.bric), POZNAMKY_KODU[1], L, Y(radaY + 60 + 170 + 94));
     ctx.globalAlpha = 1;
 
     // Tři kroky
-    const kroky = [
-      z.kod
-        ? "Naskenuj QR, kód se vyplní sám. Nebo otevři forendors.cz/mamkod."
-        : "Naskenuj QR, ukáže ti, jak kód uplatnit. Nebo otevři forendors.cz/mamkod.",
-      "Přihlas se na Forendors a kód odešli.",
-      "Pusť si první díl a začni u svého tématu.",
-    ];
+    const kroky = krokySkryte(z.kod);
     const kx = 930;
     const kmax = 1830 - (kx + 76);
     let ky = radaY + 30;

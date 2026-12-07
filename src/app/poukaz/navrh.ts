@@ -42,3 +42,16 @@ export const MIRY = {
   s: 62,
   sOpacita: 0.5,
 } as const;
+
+/* Obsah QR a texty skrytého panelu: sdílí PDF (pdf.ts) i náhled rubu na webu (Karta.tsx). */
+export const QR_ZAKLAD = "https://www.forendors.cz/darovat-predplatne?code=";
+export const QR_BEZ_KODU = "https://simrani.cz/poukaz/mam";
+export const obsahQr = (kod: string) => (kod ? QR_ZAKLAD + encodeURIComponent(kod) : QR_BEZ_KODU);
+export const krokySkryte = (kod: string) => [
+  kod
+    ? "Naskenuj QR, kód se vyplní sám. Nebo otevři forendors.cz/mamkod."
+    : "Naskenuj QR, ukáže ti, jak kód uplatnit. Nebo otevři forendors.cz/mamkod.",
+  "Přihlas se na Forendors a kód odešli.",
+  "Pusť si první díl a začni u svého tématu.",
+];
+export const POZNAMKY_KODU = ["Kód nemá datum spotřeby.", "Běžící předplatné prodlouží."];

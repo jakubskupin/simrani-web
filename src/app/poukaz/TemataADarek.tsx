@@ -5,6 +5,7 @@ import { FAVORIT, OBLASTI, POUKAZY, PRVNICH, PRVNICH_MOBIL, VYCHOZI_TEMA, headli
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
 import { Lupa } from "./Lupa";
+import { OtocnaKarta, Otocit, type Strana } from "./Karta";
 
 /* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=06, u karet s rodovou
    podobou i &rod=ona), aby šel sdílet. PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
@@ -112,6 +113,13 @@ export function TemataADarek() {
   const [kod, setKod] = useState("");
   const [delka, setDelka] = useState<Delka>("rok");
   const [diskretni, setDiskretni] = useState(false);
+  /** Strana karty v náhledu: při psaní jmen rub, při psaní kódu vnitřek; tlačítko Otočit přepíná přední a poslední zadní. */
+  const [strana, setStrana] = useState<Strana>("lic");
+  const [zadni, setZadni] = useState<Strana>("rub");
+  const otoc = (s: Strana) => {
+    setStrana(s);
+    if (s !== "lic") setZadni(s);
+  };
   const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
   /** Hotové PDF pro záložní odkaz (Safari na iPhonu někdy samo stažení nespustí). */
   const [pdf, setPdf] = useState<{ url: string; nazev: string } | null>(null);
@@ -271,17 +279,18 @@ export function TemataADarek() {
           {/* Na telefonu drží vybraná grafika nahoře, dokud vyplňuješ (Jakub 6. 12. večer: „vybral jsem kartu a pak ji neviděl“). */}
           {/* Bez backdrop-blur: rozmazání pod přilepenou lištou se na telefonu přepočítávalo každý snímek scrollu a lišta se sekala
               (Jakub 6. 12. večer). Pevné pozadí a vlastní kompoziční vrstva (translateZ, contain), náhled větší (104 → 140 px). */}
-          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-5 -my-4 py-2.5 flex items-center gap-3 bg-[rgb(26,10,20)] border-b border-[var(--gold-10)] [transform:translateZ(0)] [will-change:transform] [contain:layout_paint]">
-            <div className="w-[140px] shrink-0 rounded-[2px] overflow-hidden shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
-              <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
+          {/* Jakub 7. 12.: na telefonu přilepený náhled přes celou šířku, pod ním Otočit a Změnit. Karta se při psaní jmen
+              otočí na rub a při psaní kódu ukáže vnitřek. */}
+          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-4 -my-4 pt-3 pb-1.5 flex flex-col gap-1.5 bg-[rgb(26,10,20)] border-b border-[var(--gold-10)] [transform:translateZ(0)] [will-change:transform] [contain:layout_paint]">
+            <div className="w-full rounded-[2px] shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
+              <OtocnaKarta strana={strana} p={p} delka={delka} diskretni={diskretni} rod={rod} pro={pro} od={od} kod={kod} />
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="m-0 text-[11px] tracking-[2px] uppercase text-[var(--gold)]">Tvoje grafika</p>
-              <p className="m-0 text-[14px] leading-[1.35] text-[var(--cream)] line-clamp-3">{headlineText(podobaPodleRodu(p, rod))}</p>
+            <div className="flex items-center justify-between gap-3">
+              <Otocit strana={strana} zadni={zadni} otoc={otoc} />
+              <a href="#temata" className="shrink-0 min-h-[40px] inline-flex items-center text-[14px] text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
+                Změnit
+              </a>
             </div>
-            <a href="#temata" className="shrink-0 min-h-[44px] inline-flex items-center text-[13px] text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4">
-              Změnit
-            </a>
           </div>
 
           <div className="grid lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] gap-x-16 gap-y-12">
@@ -326,10 +335,11 @@ export function TemataADarek() {
 
               <Krok n={2} nadpis="Napiš jména a kód">
                 <div className="flex flex-col gap-3 max-w-[480px]">
-                  <input aria-label="Pro koho" value={pro} onChange={(e) => setPro(cistiJmeno(e.target.value))} placeholder="Pro koho" maxLength={32} autoComplete="off" className={INPUT} />
-                  <input aria-label="Od koho" value={od} onChange={(e) => setOd(cistiJmeno(e.target.value))} placeholder="Od koho" maxLength={32} autoComplete="off" className={INPUT} />
+                  <input aria-label="Pro koho" onFocus={() => otoc("rub")} value={pro} onChange={(e) => setPro(cistiJmeno(e.target.value))} placeholder="Pro koho" maxLength={32} autoComplete="off" className={INPUT} />
+                  <input aria-label="Od koho" onFocus={() => otoc("rub")} value={od} onChange={(e) => setOd(cistiJmeno(e.target.value))} placeholder="Od koho" maxLength={32} autoComplete="off" className={INPUT} />
                   <input
                     aria-label="Kód z e-mailu"
+                    onFocus={() => otoc("uvnitr")}
                     value={kod}
                     onChange={(e) => setKod(e.target.value.replace(/[^0-9A-Za-z]/g, "").toUpperCase())}
                     placeholder="Kód z e-mailu"
@@ -378,11 +388,14 @@ export function TemataADarek() {
                 </span>
                 <div className="w-[300px] xl:w-[330px] shrink-0 rounded-[2px] shadow-[0_30px_80px_rgba(10,2,8,0.6)]">
                   <Lupa>
-                    <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
+                    <OtocnaKarta strana={strana} p={p} delka={delka} diskretni={diskretni} rod={rod} pro={pro} od={od} kod={kod} />
                   </Lupa>
                 </div>
               </div>
-              <Diskretni zapnuto={diskretni} zmena={setDiskretni} />
+              <div className="flex flex-col gap-4">
+                <Otocit strana={strana} zadni={zadni} otoc={otoc} />
+                <Diskretni zapnuto={diskretni} zmena={setDiskretni} />
+              </div>
             </div>
           </div>
         </div>
