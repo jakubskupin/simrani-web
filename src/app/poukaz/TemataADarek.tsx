@@ -303,8 +303,12 @@ export function TemataADarek() {
                     {/* Easter egg (Jakub 7. 12. 2026, rám 57 A3): při najetí myší se favorit prolne do divoké černé grafiky.
                         Jen na zařízeních s myší (Tailwind 4 obaluje hover do @media (hover: hover)), na telefonu nic. */}
                     {x.id === FAVORIT && (
-                      <span aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
+                      <span aria-hidden className="@container absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
                         <Lic p={x} divoka />
+                        {/* Hláška ve volném místě pod znakem Šimrání (Jakub 7. 12.), ať je jasné, že po kliknutí něco prozradíme */}
+                        <span className="absolute left-[4.6cqw] top-[8cqw] text-[2.5cqw] leading-none text-[var(--gold)]" style={KURZIVA}>
+                          Psst! Klikni, jen jestli máš odvahu.
+                        </span>
                       </span>
                     )}
                     {x.id === FAVORIT && (
