@@ -295,7 +295,7 @@ export function TemataADarek() {
                     aria-pressed={aktivni}
                     aria-label={`Vybrat téma: ${headlineText(x)}${x.akcent ? " " + x.akcent : ""}${x.id === FAVORIT ? ", favorit Šimrání" : ""}`}
                     onClick={(e) => vyber(x.id, e.detail === 0)}
-                    className={`group relative block w-full p-0 border-0 bg-transparent cursor-pointer rounded-[2px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(107,26,51,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--cream)] ${
+                    className={`group relative hover:z-20 block w-full p-0 border-0 bg-transparent cursor-pointer rounded-[2px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(107,26,51,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[var(--cream)] ${
                       aktivni ? "ring-2 ring-[var(--gold)] ring-offset-[5px] ring-offset-[var(--deep)]" : ""
                     }`}
                   >
@@ -303,12 +303,19 @@ export function TemataADarek() {
                     {/* Easter egg (Jakub 7. 12. 2026, rám 57 A3): při najetí myší se favorit prolne do divoké černé grafiky.
                         Jen na zařízeních s myší (Tailwind 4 obaluje hover do @media (hover: hover)), na telefonu nic. */}
                     {x.id === FAVORIT && (
-                      <span aria-hidden className="@container absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
+                      <span aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">
                         <Lic p={x} divoka />
-                        {/* Hláška ve volném místě pod znakem Šimrání (Jakub 7. 12.), ať je jasné, že po kliknutí něco prozradíme */}
-                        <span className="absolute left-[4.6cqw] top-[8cqw] text-[2.5cqw] leading-none text-[var(--gold)]" style={KURZIVA}>
-                          Psst! Klikni, jen jestli máš odvahu.
-                        </span>
+                      </span>
+                    )}
+                    {/* Hláška jako bublina pod kartou (Jakub 7. 12.: uvnitř karty nebyla vidět), ať je jasné, že po kliknutí
+                        něco prozradíme. Vyjede při najetí myší a leží přes sousední karty. */}
+                    {x.id === FAVORIT && (
+                      <span
+                        aria-hidden
+                        className="absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-[4px] border border-[var(--gold-25)] bg-[#0C090A] px-5 py-3 text-[18px] leading-none text-[var(--gold)] opacity-0 shadow-[0_14px_40px_rgba(10,2,8,0.6)] transition-all duration-300 pointer-events-none group-hover:translate-y-0 group-hover:opacity-100"
+                        style={KURZIVA}
+                      >
+                        Psst! Klikni, jen jestli máš odvahu.
                       </span>
                     )}
                     {x.id === FAVORIT && (
