@@ -30,7 +30,8 @@ export function ClawderingPribeh({ zavrit }: { zavrit: () => void }) {
       </button>
 
       {/* Koláž 420 × 560: dárek vlevo nahoře, záda vpravo dole přes něj, tmavý okraj dělá mezeru */}
-      <div className="relative w-full max-w-[420px] aspect-[420/560] shrink-0 mx-auto lg:mx-0">
+      {/* Obyčejný popisek prohlížeče při najetí myší (Jakub 7. 12. 2026) */}
+      <div title="Maká to. Na zádech i zahrádce." className="relative w-full max-w-[420px] aspect-[420/560] shrink-0 mx-auto lg:mx-0">
         <div className="absolute left-0 top-0 w-[85.7%] h-[85.7%]">
           <Image src="/poukaz/clawdering-darek.jpg" alt="Zahradnická rukavice s drápy v dárkové krabičce" fill sizes="(min-width: 1024px) 360px, 80vw" className="object-cover" />
         </div>
