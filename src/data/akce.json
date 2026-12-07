@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-06T13:10",
+ "aktualizovano": "2026-12-07T14:47",
  "zdroje": [
   {
    "id": "subspace",
@@ -15,7 +15,7 @@
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 69
+   "pocet": 68
   },
   {
    "id": "dianavera",
@@ -39,7 +39,7 @@
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
    "stav": "ok",
-   "pocet": 29
+   "pocet": 27
   },
   {
    "id": "bdsmklub",
@@ -1021,6 +1021,20 @@
     "shibari"
    ],
    "cena": "1800 Kč"
+  },
+  {
+   "id": "akd:6e7po1de98ebiooh01j1vtfgie@google.com-2026-12-06",
+   "zdroj": "akd",
+   "nazev": "Thure - Hashira",
+   "od": "2026-12-06T11:00",
+   "do": "2026-12-06T18:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "ardent:2026-12-07-Prásknu tě! – Dlouhý bič v BDSM",
@@ -3994,6 +4008,20 @@
     "bdsm"
    ],
    "pozn": "vícedenní kurz"
+  },
+  {
+   "id": "subspace:89773-1859",
+   "zdroj": "subspace",
+   "nazev": "Hashira workshop with Kinbaku Luxuria",
+   "od": "2027-12-04T10:00",
+   "do": "2027-12-05T18:00",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-12-04-hashira-workshop/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   }
  ]
 }
