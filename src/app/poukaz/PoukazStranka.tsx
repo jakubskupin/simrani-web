@@ -51,7 +51,8 @@ const CISLA = [
 /* Sekce Proč téma (rám 55-A2 v pen.dev, Jakub 7. 12. 2026). FAQ, sekce pro obdarované a citát na konci pryč. */
 const ODKAZ_V_TEXTU =
   "text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors";
-/* Texty Markétiným hlasem a v každém sloupci jeden tučný payoff (Jakub 7. 12. 2026). Pod druhým sloupcem namátkou tři pojmy. */
+/* Texty Markétiným hlasem a v každém sloupci jeden tučný payoff (Jakub 7. 12. 2026, rám 55-A4). Druhý sloupec ukazuje,
+   co je kolem dílů (hosté, akce); namátkou tři pojmy pod třetím sloupcem, u „společné mapy pojmů“. */
 const TUCNE = "font-semibold text-[var(--cream)]";
 const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; label: string }[] }[] = [
   {
@@ -70,14 +71,17 @@ const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; lab
         <Link href="/intimita" className={ODKAZ_V_TEXTU}>
           Abecedu intimity
         </Link>
-        , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. Ke svému se vrátí kdykoli a{NB}pozná, jak hluboko sahá.
+        , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. K{NB}tématu najde i{NB}
+        <Link href="/host" className={ODKAZ_V_TEXTU}>
+          hosty z{NB}praxe
+        </Link>{" "}
+        a{NB}často{" "}
+        <Link href="/akce" className={ODKAZ_V_TEXTU}>
+          akce
+        </Link>
+        , kam vyrazit.
       </>
     ),
-    pojmy: [
-      { slug: "enm", label: "ENM" },
-      { slug: "bdsm", label: "BDSM" },
-      { slug: "shibari", label: "shibari" },
-    ],
   },
   {
     nadpis: "Témata na rozhovor",
@@ -86,6 +90,11 @@ const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; lab
         Poslouchá ona, mluvíte oba. Díly vám dají <strong className={TUCNE}>společnou mapu pojmů</strong> pro věci, o{NB}kterých se doma těžko začíná. Líp si pak rozumíte.
       </>
     ),
+    pojmy: [
+      { slug: "enm", label: "ENM" },
+      { slug: "bdsm", label: "BDSM" },
+      { slug: "zarlivost", label: "žárlivost" },
+    ],
   },
 ];
 
@@ -298,6 +307,10 @@ export function PoukazStranka({
             <h2 id="proc-tema" className={H2}>
               Nedáváš jí podcast. <span className="block text-[var(--gold)]" style={KURZIVA}>Dáváš jí téma</span>
             </h2>
+            {/* Kicker a tučný pivot (rám 55-A4): první věta doslova z Markétina vzkazu, na telefonu pivot na vlastním řádku. */}
+            <p className="m-0 mt-5 md:mt-6 text-[17px] md:text-[21px] leading-[1.5] text-[var(--cream-60)]">
+              Vztahy a{NB}intimitu naši generaci moc neučili. <strong className={`block md:inline ${TUCNE}`}>Doučíte se to spolu.</strong>
+            </p>
           </AnimatedSection>
           <ul className="list-none m-0 p-0 grid md:grid-cols-3 gap-10 md:gap-12">
             {PROC.map((x, i) => (
