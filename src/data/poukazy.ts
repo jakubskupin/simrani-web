@@ -104,9 +104,9 @@ export const DELKY: { id: Delka; label: string; kicker: string }[] = [
   { id: "rok", label: "Rok", kicker: "na rok" },
 ];
 
-/** Ceny dárkového předplatného na Forendors v Kč (stejné jako na stránce /poukaz), pro strukturovaná data a llms.txt. */
+/** Ceny dárkového předplatného na Forendors v Kč (stejné jako na stránce /poukaz), pro strukturovaná data a llms.txt.
+    Měsíční dárek nenabízíme (Jakub 7. 12. 2026), proto jen půl roku a rok. */
 export const CENY_KC: { id: Exclude<Delka, "">; nazev: string; kc: number }[] = [
-  { id: "mesic", nazev: "na měsíc", kc: 248 },
   { id: "pulrok", nazev: "na půl roku", kc: 1488 },
   { id: "rok", nazev: "na rok", kc: 2976 },
 ];
