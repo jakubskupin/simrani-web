@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoZpet, ZkusebniProvoz } from "@/components/ZkusebniProvoz";
 import data from "@/data/archiv.json";
 
 export type Host = {
@@ -24,11 +25,11 @@ export const STRANKY_POJMU = new Set((data.hacky as { slug: string }[]).map((h) 
 
 export function HostBar({ slug }: { slug?: string }) {
   return (
+    <>
+    <ZkusebniProvoz />
     <header className="sticky top-0 z-50 bg-[var(--deep)]/90 backdrop-blur-lg border-b border-[var(--gold-06)]">
       <div className="max-w-[1280px] mx-auto flex items-center gap-3 md:gap-4 px-5 md:px-12 py-4">
-        <Link href="/" className="font-headline text-[20px] md:text-[22px] text-[var(--cream)]" style={{ fontVariationSettings: "'WONK' 1, 'SOFT' 50, 'opsz' 144" }}>
-          Šimrání
-        </Link>
+        <LogoZpet />
         <span className="text-[var(--cream-35)]">/</span>
         <Link href="/host" className={`text-[13px] tracking-[1px] ${slug ? "text-[var(--cream-60)] hover:text-[var(--gold)]" : "text-[var(--gold)]"}`}>
           host
@@ -49,6 +50,7 @@ export function HostBar({ slug }: { slug?: string }) {
         </a>
       </div>
     </header>
+    </>
   );
 }
 
