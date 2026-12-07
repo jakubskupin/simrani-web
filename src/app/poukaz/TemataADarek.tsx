@@ -6,6 +6,7 @@ import { AnimatedSection } from "@/components/AnimatedSection";
 import { KURZIVA, Lic } from "./Lic";
 import { Lupa } from "./Lupa";
 import { OtocnaKarta, Otocit, type Strana } from "./Karta";
+import { ClawderingPribeh } from "./ClawderingPribeh";
 
 /* Sekce Témata (#temata) a generátor (#darek). Výběr líce drží i adresa (?tema=06, u karet s rodovou
    podobou i &rod=ona), aby šel sdílet. PDF vzniká jen v prohlížeči (pdf.ts se načte až po kliknutí). */
@@ -126,6 +127,8 @@ export function TemataADarek() {
     setDiskretni(v);
     otoc("lic");
   };
+  /** Příběh ke clawderingu jde zavřít křížkem; při novém výběru tématu se zase ukáže. */
+  const [pribehZavren, setPribehZavren] = useState(false);
   const prepniDelku = (d: Delka) => {
     setDelka(d);
     otoc("lic");
@@ -219,6 +222,7 @@ export function TemataADarek() {
   const vyber = (id: string, zKlavesnice: boolean) => {
     setVybrane(id);
     setRodVolba(null);
+    setPribehZavren(false);
     otoc("lic"); // nové téma je na přední straně, ať ho po návratu ke kartě hned vidí
     const nova = poukazPodleId(id);
     zapisAdresu(id, nova ? rodKarty(nova) : undefined, "darek");
@@ -365,6 +369,13 @@ export function TemataADarek() {
               </a>
             </div>
           </div>
+
+          {/* Easter egg (Jakub 7. 12. 2026, rám 57 E3): u clawderingu se rozbalí psaníčko s fórkem a tipem z dílu 109 */}
+          {p.slug === "clawdering" && !pribehZavren && (
+            <AnimatedSection>
+              <ClawderingPribeh zavrit={() => setPribehZavren(true)} />
+            </AnimatedSection>
+          )}
 
           <div className="grid lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] gap-x-16 gap-y-12">
             <div className="flex flex-col gap-9 md:gap-10 min-w-0">
