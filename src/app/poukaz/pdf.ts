@@ -17,7 +17,7 @@ const LOM2 = 2339;
 const POLE = { x: 94, y: 1263, w: 2386 - 94, h: 2245 - 1263 };
 const QR_PX = 331;
 const QR_ZAKLAD = "https://www.forendors.cz/darovat-predplatne?code=";
-const QR_BEZ_KODU = "https://simrani.cz/poukaz#mam-predplatne";
+const QR_BEZ_KODU = "https://simrani.cz/poukaz/mam";
 
 export type ZadaniPdf = {
   /** Karta už v rodové podobě zvolené v generátoru (podobaPodleRodu). */

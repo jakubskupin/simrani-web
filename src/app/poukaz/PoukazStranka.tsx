@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { frauncesKurziva, greatVibes } from "./fonty";
@@ -8,8 +9,7 @@ import { HeroFoto } from "./HeroFoto";
 import { HeroObal, HeroPlay, HeroSipka } from "./HeroPrehravani";
 import { HeroVysvetleni } from "./HeroVysvetleni";
 import { TemataADarek } from "./TemataADarek";
-import { tipyKaret } from "./tipy";
-import { Uplatnit } from "./Uplatnit";
+import { PresmerovaniMam } from "./PresmerovaniMam";
 
 /* Dárkové předplatné Šimrání (zadání 5. 12. 2026). Platí se jen na Forendors, tady se vybírá téma,
    vepíšou jména a kód a stáhne PDF k tisku na A4 (přeloží se na třetiny). V textech nikdy slovo z adresy,
@@ -45,22 +45,23 @@ const CISLA = [
   { cislo: `24.${NB}12.`, popis: `vytiskneš i${NB}na Štědrý den` },
 ];
 
-const FAQ: { o: string; a: React.ReactNode }[] = [
-  { o: "Musím mít účet na Forendors?", a: "Když dárek jen kupuješ, nemusíš. Obdarovaný se zaregistruje až při uplatnění kódu." },
-  { o: "Jak dlouho kód platí?", a: "Aktivační kód není časově omezený." },
-  { o: "Co když už obdarovaný Šimrání předplácí?", a: "Nepřijde o nic. Kód mu předplatné prodlouží." },
-  { o: "Na jakou tiskárnu?", a: `Na jakoukoli doma nebo v${NB}práci. Obyčejná A4 na výšku, měřítko 100${NB}%. Nejdřív přelož spodní třetinu dozadu, pak horní, podle čárek na okraji. Kartu pak otáčej jako stránku v${NB}knize.` },
-  { o: "Neuvidí obdarovaný hned, o čem to je?", a: "Když zapneš diskrétní líc, téma bude až uvnitř přeloženého listu." },
+/* Sekce Proč téma (rám 55-A2 v pen.dev, Jakub 7. 12. 2026). FAQ, sekce pro obdarované a citát na konci pryč. */
+const ODKAZ_V_TEXTU =
+  "text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors";
+const PROC: { nadpis: string; text: React.ReactNode }[] = [
+  { nadpis: "Gesto", text: `Konkrétní téma říká: naslouchám ti a${NB}nebojím se o${NB}tom mluvit. U${NB}intimity je to velký krok.` },
   {
-    o: "Dostanu fakturu?",
-    a: (
+    nadpis: "Studijní téma, ne playlist",
+    text: (
       <>
-        Při objednávce na Forendors zaškrtni <span className="text-[var(--cream)] font-normal">Chci vystavit daňový doklad</span>.
+        <Link href="/intimita" className={ODKAZ_V_TEXTU}>
+          Abeceda intimity
+        </Link>{" "}
+        řadí přes 300 dílů podle 45 pojmů. Ke svému tématu se dostane hned a{NB}vrátí se k{NB}němu, kdy bude chtít.
       </>
     ),
   },
-  { o: "Můžu darovat víc předplatných naráz?", a: `Ano, v${NB}objednávce nastavíš, pro kolik předplatitelů kupuješ. Pro každý kód si stáhni vlastní PDF.` },
-  { o: "Jak zaplatím?", a: "Kartou, převodem, nebo přes Google Pay, vše přímo na Forendors." },
+  { nadpis: "Témata na rozhovor", text: `Poslouchá ona, mluvíte oba. Díly dávají slova věcem, o${NB}kterých se doma těžko začíná.` },
 ];
 
 function Sipka({ className = "w-4 h-4" }: { className?: string }) {
@@ -100,7 +101,17 @@ function SipkaSkok({ nahoru = false }: { nahoru?: boolean }) {
 export type VariantaCta = "a" | "b";
 
 /* jenDarovat: hero s fotkou (rám 50-5 a 50-4, Jakub 6. 12.) má jen pilulku; na desktopu místo odkazu šipka dolů, na telefonu nic. */
-function Cta({ varianta = "a", nahoru = false, jenDarovat = false }: { varianta?: VariantaCta; nahoru?: boolean; jenDarovat?: boolean }) {
+function Cta({
+  varianta = "a",
+  nahoru = false,
+  jenDarovat = false,
+  odkaz = `Vybrat grafiku s${NB}tématem`,
+}: {
+  varianta?: VariantaCta;
+  nahoru?: boolean;
+  jenDarovat?: boolean;
+  odkaz?: string;
+}) {
   const darovat = (trida: string, text: string) => (
     <a href={FORENDORS_DAR} target="_blank" rel="noopener noreferrer" className={trida}>
       <Darek />
@@ -117,7 +128,7 @@ function Cta({ varianta = "a", nahoru = false, jenDarovat = false }: { varianta?
           {!jenDarovat && (
           <a href="#temata" className={ODKAZ_AKCE}>
             <SipkaSkok nahoru={nahoru} />
-            Vybrat grafiku s{NB}tématem
+            {odkaz}
           </a>
           )}
         </>
@@ -185,6 +196,7 @@ export function PoukazStranka({
   );
   return (
     <main id="poukaz-stranka" className={`${frauncesKurziva.variable} ${greatVibes.variable} overflow-x-clip`}>
+      <PresmerovaniMam />
       {/* Mini hlavička */}
       {/* Mobilní hlavička podle rámu 48-1 v pen.dev (Jakub 6. 12. večer): pod 1280 px bez šipky zpět a pod logem
           šedé „Dárkové předplatné“; na telefonu leží přes horní okraj videa. Desktop beze změny. */}
@@ -254,93 +266,58 @@ export function PoukazStranka({
         </AnimatedSection>
       </section>
 
-      {/* 3. Témata a 4. generátor */}
-      <TemataADarek tipy={tipyKaret()} />
-
-      {/* 5. Máš dárkové předplatné? */}
-      <section id="mam-predplatne" className="scroll-mt-4 px-5 md:px-12 py-16 md:py-[110px]">
-        <div className="max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
-          <AnimatedSection className="flex flex-col gap-4">
-            <div className={KICKER}>Pro obdarované</div>
-            <h2 className={H2}>
-              Máš dárkové <span className="block text-[var(--gold)]" style={KURZIVA}>předplatné?</span>
+      {/* 3. Proč téma (rám 55-A2) */}
+      <section aria-labelledby="proc-tema" className="px-5 md:px-12 py-16 md:py-[110px]">
+        <div className="max-w-[1180px] mx-auto flex flex-col gap-10">
+          <AnimatedSection>
+            <h2 id="proc-tema" className={H2}>
+              Nedáváš jí podcast. <span className="block text-[var(--gold)]" style={KURZIVA}>Dáváš jí téma</span>
             </h2>
           </AnimatedSection>
-          <AnimatedSection delay={0.1} className="flex flex-col gap-8">
-            <ol className="list-none m-0 p-0 flex flex-col gap-5">
-              {[
-                <>
-                  Naskenuj QR, kód se vyplní sám. Nebo otevři{" "}
-                  <a href="https://www.forendors.cz/mamkod" target="_blank" rel="noopener noreferrer" className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)]">
-                    forendors.cz/mamkod
-                  </a>
-                  .
-                </>,
-                <>Přihlas se na Forendors a{NB}kód odešli.</>,
-                <>Pusť si první díl a{NB}začni u{NB}svého tématu.</>,
-              ].map((t, i) => (
-                <li key={i} className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-3 items-baseline">
-                  <span aria-hidden className="font-headline text-[34px] leading-none text-[var(--gold)]" style={KURZIVA}>
-                    {i + 1}
-                  </span>
-                  <span className="text-[16px] md:text-[18px] leading-[1.55] text-[var(--cream)]">{t}</span>
-                </li>
-              ))}
-            </ol>
-            <Uplatnit />
-            <Link href="/intimita" className="inline-flex items-center gap-2 text-[15px] font-medium text-[var(--gold)] hover:text-[var(--cream)] transition-colors self-start">
-              Otevřít Abecedu intimity
-              <span aria-hidden>→</span>
-            </Link>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* 6. Časté otázky */}
-      <section className="px-5 md:px-12 pb-16 md:pb-[110px]">
-        <div className="max-w-[860px] mx-auto flex flex-col gap-8">
-          <AnimatedSection>
-            <h2 className="m-0 font-headline font-normal text-[32px] md:text-[44px] leading-[1.1] text-[var(--cream)]">Časté otázky</h2>
-          </AnimatedSection>
-          <div className="border-t border-[var(--gold-10)]">
-            {FAQ.map((f, i) => (
-              <details key={f.o} open={i === 0} className="group border-b border-[var(--gold-10)]">
-                <summary className="flex items-center justify-between gap-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-headline text-[19px] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]">
-                  {f.o}
-                  <span aria-hidden className="shrink-0 w-7 h-7 rounded-full border border-[var(--gold-25)] flex items-center justify-center text-[var(--gold)] transition-transform duration-300 group-open:rotate-45">
-                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="m-0 pb-6 pr-12 text-[15px] md:text-[16px] leading-[1.65] text-[var(--cream-60)]">{f.a}</p>
-              </details>
+          <ul className="list-none m-0 p-0 grid md:grid-cols-3 gap-10 md:gap-12">
+            {PROC.map((x, i) => (
+              <li key={x.nadpis}>
+                <AnimatedSection delay={i * 0.08} className="flex flex-col gap-3.5">
+                  <span aria-hidden className="block w-12 h-px bg-[var(--gold)] mb-3.5" />
+                  <h3 className="m-0 font-headline font-normal text-[26px] md:text-[30px] leading-[1.15] text-[var(--cream)]">{x.nadpis}</h3>
+                  <p className="m-0 text-[16px] md:text-[17px] leading-[1.6] text-[var(--cream-60)]">{x.text}</p>
+                </AnimatedSection>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* 7. Závěr */}
-      <section className="relative px-5 md:px-12 py-16 md:py-[120px] bg-[var(--wine-bg)] overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 bottom-[-160px] w-[620px] h-[620px] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(107,26,51,0.5) 0%, rgba(42,15,38,0) 70%)" }}
-        />
-        <div className="relative max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-end">
-          <AnimatedSection>
-            <figure className="m-0 flex flex-col gap-5">
-              <blockquote className="m-0 font-headline text-[30px] sm:text-[38px] md:text-[52px] leading-[1.12] text-[var(--cream)]" style={KURZIVA}>
-                <span className="text-[var(--gold)]">„</span>…když se o{NB}tom nedokážete pobavit, tak se toho moc nestane.<span className="text-[var(--gold)]">“</span>
-              </blockquote>
-              <figcaption className="text-[13px] md:text-[14px] tracking-[0.5px] text-[var(--cream-60)]">Markéta Fáberová, Infojeskyňka /02</figcaption>
-            </figure>
+      {/* 4. Témata a 5. generátor */}
+      <TemataADarek />
+
+      {/* 6. Markéta děkuje (rám 55-A2, fotka 02-J52 z Infojeskyňky /02). Nahrazuje citát a „Daruj začátek rozhovoru“. */}
+      <section aria-labelledby="marketa-dekuje" className="px-5 md:px-12 py-16 md:py-[110px] bg-[#3D0F1F]">
+        <div className="max-w-[1180px] mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-14 lg:gap-20 lg:pl-[60px]">
+          <AnimatedSection className="shrink-0">
+            <Image
+              src="/poukaz/marketa-dekuje.jpg"
+              alt="Markéta Fáberová"
+              width={260}
+              height={260}
+              sizes="(min-width: 1024px) 260px, (min-width: 768px) 220px, 150px"
+              className="w-[150px] h-[150px] md:w-[220px] md:h-[220px] lg:w-[260px] lg:h-[260px] rounded-full border border-[var(--gold-25)] object-cover"
+            />
           </AnimatedSection>
-          <AnimatedSection delay={0.1} className="flex flex-col gap-7">
-            <h2 className="m-0 font-headline font-normal text-[40px] md:text-[56px] leading-[1.04] text-[var(--cream)]">
-              Daruj <span className="block text-[var(--gold)]" style={KURZIVA}>začátek rozhovoru</span>
+          <AnimatedSection delay={0.1} className="flex flex-col gap-5 md:gap-[22px] max-w-[660px]">
+            <p className={`m-0 ${KICKER}`}>Markéta děkuje</p>
+            <h2 id="marketa-dekuje" className="m-0 font-headline font-normal text-[38px] md:text-[56px] leading-[1.06] text-[var(--cream)]">
+              Podpoříš vás dva. <span className="block text-[var(--gold)]" style={KURZIVA}>A taky mě</span>
             </h2>
-            <Cta varianta={cta} nahoru />
+            <p className="m-0 font-headline text-[19px] md:text-[24px] leading-[1.45] text-[var(--cream)]">
+              Každé dárkové předplatné podpoří i{NB}Šimrání, abych mohla dál zvát hosty a{NB}mluvit nahlas o{NB}tom, o{NB}čem se jinde šeptá. Děkuji, že do toho jdeš. Pro vás dva i{NB}pro{NB}mě.
+            </p>
+            <p className="m-0 text-[52px] md:text-[64px] leading-none text-[var(--gold)]" style={{ fontFamily: "var(--font-great-vibes)" }}>
+              Markéta
+            </p>
+            <div className="pt-2">
+              <Cta varianta={cta} nahoru odkaz="Vybrat téma" />
+            </div>
           </AnimatedSection>
         </div>
       </section>
