@@ -10,6 +10,7 @@ import { HeroObal, HeroPlay, HeroSipka } from "./HeroPrehravani";
 import { HeroVysvetleni } from "./HeroVysvetleni";
 import { TemataADarek } from "./TemataADarek";
 import { PresmerovaniMam } from "./PresmerovaniMam";
+import archiv from "@/data/archiv.json";
 
 /* Dárkové předplatné Šimrání (zadání 5. 12. 2026). Platí se jen na Forendors, tady se vybírá téma,
    vepíšou jména a kód a stáhne PDF k tisku na A4 (přeloží se na třetiny). V textech nikdy slovo z adresy,
@@ -22,7 +23,6 @@ import { PresmerovaniMam } from "./PresmerovaniMam";
    návštěvníkovi na mobilu nejdřív cookie lištu a tarif 248 Kč měsíčně pro sebe, tlačítko dárku až o 1,4 obrazovky níž. */
 const FORENDORS_DAR = "https://www.forendors.cz/darovat-predplatne?handle=simrani.cz";
 const NB = " ";
-const KICKER = "text-[11px] md:text-[12px] tracking-[3px] uppercase text-[var(--gold)] font-normal";
 const H2 = "m-0 font-headline font-normal text-[40px] md:text-[64px] leading-[1.04] text-[var(--cream)]";
 const PILULKA_ZLATA =
   "inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[var(--gold)] text-[15px] font-semibold text-[var(--deep)] hover:bg-[var(--cream)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(197,155,104,0.28)] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)]";
@@ -37,10 +37,13 @@ const CENY = [
   { delka: "Rok", cena: `2${NB}976${NB}Kč`, zvyraznit: true },
 ];
 
-/* Pruh čísel s kontextem (Jakub 6. 12.). */
+/* Pruh čísel s kontextem (Jakub 6. 12.). Počty z dat Abecedy intimity: díly zaokrouhlené dolů na stovky,
+   pojmy jen ty z panelu Abecedy (33 k 7. 12. 2026). Dřív tu bylo 45, to byly i staré široké okruhy bez místa v panelu. */
+const POCET_DILU = `${Math.floor(archiv.epizody.length / 100) * 100}+`;
+const POCET_POJMU = archiv.oblasti.reduce((n, o) => n + o.pojmy.length, 0);
 const CISLA = [
-  { cislo: "300+", popis: `dílů, které obohatí` },
-  { cislo: "45", popis: `pojmů, jak věci pojmenovat` },
+  { cislo: POCET_DILU, popis: `dílů, které obohatí` },
+  { cislo: String(POCET_POJMU), popis: `pojmů, jak věci pojmenovat` },
   { cislo: "A4", popis: `stačí obyčejný papír` },
   { cislo: `24.${NB}12.`, popis: `vytiskneš i${NB}na Štědrý den` },
 ];
@@ -48,20 +51,42 @@ const CISLA = [
 /* Sekce Proč téma (rám 55-A2 v pen.dev, Jakub 7. 12. 2026). FAQ, sekce pro obdarované a citát na konci pryč. */
 const ODKAZ_V_TEXTU =
   "text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors";
-const PROC: { nadpis: string; text: React.ReactNode }[] = [
-  { nadpis: "Gesto", text: `Konkrétní téma říká: naslouchám ti a${NB}nebojím se o${NB}tom mluvit. U${NB}intimity je to velký krok.` },
+/* Texty Markétiným hlasem a v každém sloupci jeden tučný payoff (Jakub 7. 12. 2026). Pod druhým sloupcem namátkou tři pojmy. */
+const TUCNE = "font-semibold text-[var(--cream)]";
+const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; label: string }[] }[] = [
+  {
+    nadpis: "Gesto",
+    text: (
+      <>
+        Konkrétní <strong className={TUCNE}>téma říká: naslouchám ti</strong> a{NB}nebojím se o{NB}tom mluvit. U{NB}intimity je to velký krok.
+      </>
+    ),
+  },
   {
     nadpis: "Studijní téma, ne playlist",
     text: (
       <>
+        Vytvořila jsem{" "}
         <Link href="/intimita" className={ODKAZ_V_TEXTU}>
-          Abeceda intimity
-        </Link>{" "}
-        řadí přes 300 dílů podle 45 pojmů. Ke svému tématu se dostane hned a{NB}vrátí se k{NB}němu, kdy bude chtít.
+          Abecedu intimity
+        </Link>
+        , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. Ke svému se vrátí kdykoli a{NB}pozná, jak hluboko sahá.
+      </>
+    ),
+    pojmy: [
+      { slug: "enm", label: "ENM" },
+      { slug: "bdsm", label: "BDSM" },
+      { slug: "shibari", label: "shibari" },
+    ],
+  },
+  {
+    nadpis: "Témata na rozhovor",
+    text: (
+      <>
+        Poslouchá ona, mluvíte oba. Díly vám dají <strong className={TUCNE}>společnou mapu pojmů</strong> pro věci, o{NB}kterých se doma těžko začíná. Líp si pak rozumíte.
       </>
     ),
   },
-  { nadpis: "Témata na rozhovor", text: `Poslouchá ona, mluvíte oba. Díly dávají slova věcem, o${NB}kterých se doma těžko začíná.` },
 ];
 
 function Sipka({ className = "w-4 h-4" }: { className?: string }) {
@@ -281,6 +306,17 @@ export function PoukazStranka({
                   <span aria-hidden className="block w-12 h-px bg-[var(--gold)] mb-3.5" />
                   <h3 className="m-0 font-headline font-normal text-[26px] md:text-[30px] leading-[1.15] text-[var(--cream)]">{x.nadpis}</h3>
                   <p className="m-0 text-[16px] md:text-[17px] leading-[1.6] text-[var(--cream-60)]">{x.text}</p>
+                  {x.pojmy && (
+                    <ul aria-label="Pojmy z Abecedy intimity, namátkou" className="list-none m-0 mt-2 p-0 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+                      {x.pojmy.map((pj) => (
+                        <li key={pj.slug}>
+                          <Link href={`/intimita/${pj.slug}`} className={ODKAZ_V_TEXTU}>
+                            {pj.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </AnimatedSection>
               </li>
             ))}
@@ -305,7 +341,6 @@ export function PoukazStranka({
             />
           </AnimatedSection>
           <AnimatedSection delay={0.1} className="flex flex-col gap-5 md:gap-[22px] max-w-[660px]">
-            <p className={`m-0 ${KICKER}`}>Markéta děkuje</p>
             <h2 id="marketa-dekuje" className="m-0 font-headline font-normal text-[38px] md:text-[56px] leading-[1.06] text-[var(--cream)]">
               Podpoříš vás dva. <span className="block text-[var(--gold)]" style={KURZIVA}>A taky mě</span>
             </h2>

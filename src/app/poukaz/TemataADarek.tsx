@@ -117,15 +117,17 @@ export function TemataADarek() {
   const [delka, setDelka] = useState<Delka>("rok");
   const [diskretni, setDiskretni] = useState(false);
   /** Strana karty v náhledu: při psaní jmen rub, při psaní kódu vnitřek; tlačítko Otočit přepíná přední a poslední zadní. */
-  const [strana, setStrana] = useState<Strana>("lic");
-  const [zadni, setZadni] = useState<Strana>("rub");
-  const otoc = (s: Strana) => {
-    setStrana(s);
-    if (s !== "lic") setZadni(s);
-  };
-  /** Diskrétní líc mění přední stranu, proto se karta otočí na ni (Jakub 7. 12.). */
+  /** Strana karty v náhledu a poslední zadní strana (rub, nebo vnitřek po psaní kódu), kam vede tlačítko Otočit. */
+  const [karta, setKarta] = useState<{ strana: Strana; zadni: Strana }>({ strana: "lic", zadni: "rub" });
+  const { strana, zadni } = karta;
+  const otoc = (s: Strana) => setKarta((k) => ({ strana: s, zadni: s === "lic" ? k.zadni : s }));
+  /** Diskrétní líc i délka mění přední stranu, proto se karta otočí na ni (Jakub 7. 12.). */
   const prepniDiskretni = (v: boolean) => {
     setDiskretni(v);
+    otoc("lic");
+  };
+  const prepniDelku = (d: Delka) => {
+    setDelka(d);
     otoc("lic");
   };
   const [stav, setStav] = useState<"" | "pracuji" | "chyba">("");
@@ -135,6 +137,37 @@ export function TemataADarek() {
   const [krok, setKrok] = useState<0 | 1 | 2>(0);
   const nadpisDarek = useRef<HTMLHeadingElement>(null);
   const koren = useRef<HTMLDivElement>(null);
+  const lista = useRef<HTMLDivElement>(null);
+  const forendors = useRef<HTMLAnchorElement>(null);
+
+  // Telefon (Jakub 7. 12.): jakmile tlačítko Otevřít Forendors dojede ke spodní hraně přilepeného náhledu, karta se otočí
+  // na rub, protože další krok jsou jména. Jen při scrollu dolů a jen z přední strany; zpátky nahoru se nic neotáčí,
+  // ať karta při posouvání kolem hranice neposkakuje.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const odstup = () => {
+      if (desktop.matches || !lista.current || !forendors.current) return null;
+      return forendors.current.getBoundingClientRect().top - lista.current.getBoundingClientRect().bottom;
+    };
+    let predtim = odstup();
+    let ramec = 0;
+    const kontrola = () => {
+      ramec = 0;
+      const ted = odstup();
+      if (ted !== null && predtim !== null && predtim > 0 && ted <= 0) {
+        setKarta((k) => (k.strana === "lic" ? { strana: "rub", zadni: "rub" } : k));
+      }
+      predtim = ted;
+    };
+    const naScroll = () => {
+      if (!ramec) ramec = requestAnimationFrame(kontrola);
+    };
+    window.addEventListener("scroll", naScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", naScroll);
+      cancelAnimationFrame(ramec);
+    };
+  }, []);
 
   // Sdílený odkaz ?tema=12&rod=ona předvybere líc i podobu textu (adresu čteme až v prohlížeči).
   useEffect(() => {
@@ -170,6 +203,7 @@ export function TemataADarek() {
   const vyber = (id: string, zKlavesnice: boolean) => {
     setVybrane(id);
     setRodVolba(null);
+    otoc("lic"); // nové téma je na přední straně, ať ho po návratu ke kartě hned vidí
     const nova = poukazPodleId(id);
     zapisAdresu(id, nova ? rodKarty(nova) : undefined, "darek");
     const plynule = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -288,7 +322,7 @@ export function TemataADarek() {
         <div className="relative max-w-[1180px] mx-auto flex flex-col gap-10 md:gap-14">
           <AnimatedSection>
             <h2 ref={nadpisDarek} tabIndex={-1} className={`${H2} outline-none`}>
-              Nic nebalíš. <span className="block text-[var(--gold)]" style={KURZIVA}>Stačí přeložit</span>
+              Nic nebalíš. <span className="block text-[var(--gold)]" style={KURZIVA}>Jen přeložíš</span>
             </h2>
           </AnimatedSection>
 
@@ -297,7 +331,7 @@ export function TemataADarek() {
               (Jakub 6. 12. večer). Pevné pozadí a vlastní kompoziční vrstva (translateZ, contain), náhled větší (104 → 140 px). */}
           {/* Jakub 7. 12.: na telefonu přilepený náhled přes celou šířku, pod ním Otočit a Změnit. Karta se při psaní jmen
               otočí na rub a při psaní kódu ukáže vnitřek. */}
-          <div className="lg:hidden sticky top-0 z-30 -mx-5 px-4 -my-4 pt-3 pb-1.5 flex flex-col gap-1.5 bg-[rgb(26,10,20)] border-b border-[var(--gold-10)] [transform:translateZ(0)] [will-change:transform] [contain:layout_paint]">
+          <div ref={lista} className="lg:hidden sticky top-0 z-30 -mx-5 px-4 -my-4 pt-3 pb-1.5 flex flex-col gap-1.5 bg-[rgb(26,10,20)] border-b border-[var(--gold-10)] [transform:translateZ(0)] [will-change:transform] [contain:layout_paint]">
             <div className="w-full rounded-[2px] shadow-[0_6px_18px_rgba(10,2,8,0.5)]">
               <OtocnaKarta strana={strana} p={p} delka={delka} diskretni={diskretni} rod={rod} pro={pro} od={od} kod={kod} />
             </div>
@@ -324,7 +358,7 @@ export function TemataADarek() {
                             zvolena ? "bg-[#3D0F1F] border-[var(--gold)]" : "border-[var(--gold-25)] hover:border-[var(--gold)]"
                           }`}
                         >
-                          <input type="radio" name="delka" value={d.id} checked={zvolena} onChange={() => setDelka(d.id)} className="sr-only" />
+                          <input type="radio" name="delka" value={d.id} checked={zvolena} onChange={() => prepniDelku(d.id)} className="sr-only" />
                           {d.doporuceno && <span className="text-[10px] leading-[1.3] tracking-[2px] uppercase text-[var(--gold)]">Markéta doporučuje</span>}
                           <span className="text-[14px] text-[var(--cream-60)]">{d.label}</span>
                           <span className={`font-headline text-[26px] md:text-[30px] leading-[1.1] whitespace-nowrap ${zvolena ? "text-[var(--gold)]" : "text-[var(--cream)]"}`}>{d.cena}</span>
@@ -338,7 +372,7 @@ export function TemataADarek() {
                 </fieldset>
                 <p className="m-0 text-[15px] md:text-[16px] leading-[1.6] text-[var(--cream-60)]">Kód ti přijde e-mailem. Účet nepotřebuješ.</p>
                 <div>
-                  <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS_ZLATA}>
+                  <a ref={forendors} href={FORENDORS} target="_blank" rel="noopener noreferrer" className={PILULKA_OBRYS_ZLATA}>
                     Otevřít Forendors
                     <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d="M7 17 17 7" />
@@ -394,7 +428,7 @@ export function TemataADarek() {
             </div>
 
             {/* Náhled: list A4 a líc vybraného tématu (rám 55-A2). Na telefonu ho zastoupí přilepená lišta nahoře. */}
-            <div className="hidden lg:flex flex-col gap-6 pt-5 lg:sticky lg:top-8 lg:self-start">
+            <div className="hidden lg:flex flex-col gap-6 pt-5 lg:sticky lg:top-8 lg:self-start lg:justify-self-start">
               <div className="flex items-center gap-5">
                 <MiniA4>
                   <Lic p={p} delka={delka} diskretni={diskretni} rod={rod} />
@@ -409,7 +443,13 @@ export function TemataADarek() {
                 </div>
               </div>
               <div className="flex flex-col gap-4">
-                <Otocit strana={strana} zadni={zadni} otoc={otoc} />
+                {/* Změnit téma vpravo pod kartou, jak bylo před rámem 55-A2 (Jakub 7. 12.). */}
+                <div className="flex items-center justify-between gap-6">
+                  <Otocit strana={strana} zadni={zadni} otoc={otoc} />
+                  <a href="#temata" className="shrink-0 min-h-[40px] inline-flex items-center text-[14px] text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors">
+                    Změnit téma
+                  </a>
+                </div>
                 <Diskretni zapnuto={diskretni} zmena={prepniDiskretni} />
               </div>
             </div>
