@@ -81,8 +81,8 @@ export default function AkcePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <ZkusebniProvoz />
       <header className="sticky top-0 z-50 bg-[var(--deep)]/90 backdrop-blur-lg border-b border-[var(--gold-06)]">
+        <ZkusebniProvoz />
         <div className="max-w-[1280px] mx-auto flex items-center gap-3 md:gap-4 px-5 md:px-12 py-4">
           <LogoZpet />
           <span className="text-[var(--cream-35)]">/</span>
@@ -98,7 +98,7 @@ export default function AkcePage() {
         </div>
       </header>
       <main className="max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
-        <aside className="min-w-0 md:sticky md:top-24 md:self-start md:max-h-[calc(100vh-120px)] md:overflow-y-auto scrollbar-hide">
+        <aside className="min-w-0 md:sticky md:top-[128px] md:self-start md:max-h-[calc(100vh-150px)] md:overflow-y-auto scrollbar-hide">
           <AbecedaPanel aktivni="akce" />
         </aside>
         <div className="flex flex-col gap-10 min-w-0">

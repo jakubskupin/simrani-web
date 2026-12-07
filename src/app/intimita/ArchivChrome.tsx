@@ -6,9 +6,8 @@ import { AKCE, dnesPraha, posledniDen } from "@/lib/akce";
 
 export function ArchivBar({ aktivni }: { aktivni?: string }) {
   return (
-    <>
-    <ZkusebniProvoz />
     <header className="sticky top-0 z-50 bg-[var(--deep)]/90 backdrop-blur-lg border-b border-[var(--gold-06)]">
+      <ZkusebniProvoz />
       <div className="max-w-[1280px] mx-auto flex items-center gap-4 px-5 md:px-12 py-4">
         <LogoZpet />
         <span className="text-[var(--cream-35)]">/</span>
@@ -25,7 +24,6 @@ export function ArchivBar({ aktivni }: { aktivni?: string }) {
         </a>
       </div>
     </header>
-    </>
   );
 }
 

@@ -258,7 +258,7 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
       </section>
 
       {/* Seznam */}
-      <section ref={seznamRef} aria-label="Seznam akcí" className="flex flex-col gap-6 scroll-mt-24">
+      <section ref={seznamRef} aria-label="Seznam akcí" className="flex flex-col gap-6 scroll-mt-[136px]">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <div className="text-[10px] md:text-[11px] tracking-[3px] uppercase text-[var(--gold)]">
             {den ? `${DNY_CELE[denTydne(den)]} ${datum(den)}` : `${MESICE[+mesic.slice(5, 7) - 1]} · ${vMesici} ${akci(vMesici)}`}

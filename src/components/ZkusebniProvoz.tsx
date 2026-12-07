@@ -3,15 +3,16 @@ import Link from "next/link";
 /* Abeceda intimity, hosté a akce jsou ve zkušebním provozu (Jakub 7. 12. 2026): proužek nad hlavičkou všech podstránek
    s odkazem rovnou do zpráv na Markétině Instagramu (@simrani_podcast je od 29. 11. zablokovaný). */
 export function ZkusebniProvoz() {
+  // Barvy jako oznámení na homepage (víno, zlatá, víno), ať je proužek na očích; leží uvnitř připnuté hlavičky.
   return (
-    <div className="bg-[#140910] border-b border-[var(--gold-06)]">
-      <p className="m-0 max-w-[1280px] mx-auto px-5 md:px-12 py-2.5 text-center text-[12.5px] md:text-[13px] leading-[1.5] text-[var(--cream-60)]">
-        <span className="font-semibold text-[var(--cream)]">Zkušební provoz.</span> Něco nesedí? Napište mi na{" "}Instagram{" "}
+    <div className="bg-gradient-to-r from-[var(--wine)] via-[var(--gold)] to-[var(--wine)]">
+      <p className="m-0 max-w-[1280px] mx-auto px-3 md:px-12 py-2 text-center text-[11.5px] md:text-[13px] leading-[1.4] font-medium text-[var(--deep)]">
+        <span className="font-bold">Zkušební provoz.</span> Něco nesedí? Napište mi<span className="hidden sm:inline"> na{"\u00A0"}Instagram</span>{" "}
         <a
           href="https://ig.me/m/marketa_faberova"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors"
+          className="font-semibold underline underline-offset-2 decoration-[var(--deep)] hover:decoration-transparent transition-all"
         >
           @marketa_faberova
         </a>

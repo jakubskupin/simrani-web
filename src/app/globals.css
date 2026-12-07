@@ -15,8 +15,12 @@
 }
 
 @layer base {
-  html, body {
+  /* body jen min. výška: s pevnou výškou 100 % přestaly připnuté hlavičky (sticky) držet po první obrazovce (7. 12. 2026) */
+  html {
     height: 100%;
+  }
+  body {
+    min-height: 100%;
   }
 
   /* Font utilities — reference Next.js font loader variables */

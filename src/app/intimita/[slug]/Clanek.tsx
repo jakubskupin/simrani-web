@@ -209,7 +209,7 @@ export function ClanekTelo({ cl, slug }: { cl: Clanek; slug: string }) {
     <>
       {cl.sekce.map((s, i) => (
         <AnimatedSection key={s.h2}>
-          <section id={`sekce-${i + 1}`} className="flex flex-col gap-5 scroll-mt-28">
+          <section id={`sekce-${i + 1}`} className="flex flex-col gap-5 scroll-mt-[136px]">
             <h2 className="m-0 font-headline font-normal text-[28px] md:text-[36px] leading-[1.15] text-[var(--cream)]">{s.h2}</h2>
             {s.bloky.map((b, j) => {
               if (b.typ === "p") return <Odstavec key={j} casti={b.casti} opory={cl.opory} slug={slug} />;
@@ -270,7 +270,7 @@ export function ClanekDily({ cl, dily, slug, nazev }: { cl: Clanek; dily: Epizod
   const roky = [...new Set(hl.map((e) => e.r))];
   const zbytek = dily.length - hl.length;
   return (
-    <section id="dily" className="flex flex-col gap-6 scroll-mt-28">
+    <section id="dily" className="flex flex-col gap-6 scroll-mt-[136px]">
       <div className="flex flex-col gap-2">
         <h2 className="m-0 font-headline font-normal text-[28px] md:text-[36px] leading-[1.15] text-[var(--cream)]">
           Díly, které jsou hlavně o #{nazev}
@@ -282,7 +282,7 @@ export function ClanekDily({ cl, dily, slug, nazev }: { cl: Clanek; dily: Epizod
       <div className="flex flex-col">
         {roky.map((y) => (
           <div key={y} className="grid grid-cols-[56px_minmax(0,1fr)] md:grid-cols-[88px_minmax(0,1fr)] gap-3 md:gap-6 py-5 border-t border-[var(--gold-10)]">
-            <div className="font-headline text-[24px] md:text-[32px] leading-none text-[var(--cream)] md:sticky md:top-24 md:self-start">{y}</div>
+            <div className="font-headline text-[24px] md:text-[32px] leading-none text-[var(--cream)] md:sticky md:top-[128px] md:self-start">{y}</div>
             <ul className="list-none p-0 m-0 flex flex-col gap-2.5">
               {hl.filter((e) => e.r === y).map((e) => (
                 <li key={e.t} className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 text-[14px] md:text-[15px] leading-[1.45]">

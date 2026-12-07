@@ -129,7 +129,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
         return (
           <AnimatedSection key={y}>
             <div className="grid md:grid-cols-[110px_minmax(0,1fr)] gap-4 md:gap-8 pt-6 border-t border-[var(--gold-10)]">
-              <div className="md:sticky md:top-24 md:self-start">
+              <div className="md:sticky md:top-[128px] md:self-start">
                 <div className="font-headline text-[40px] leading-none text-[var(--cream)]">{y}</div>
                 <div className="mt-2 text-[12px] text-[var(--cream-35)]">
                   {cc.length ? `${cc.length} ${cc.length === 1 ? "citace" : cc.length < 5 ? "citace" : "citací"} · ` : ""}
@@ -202,7 +202,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <ArchivBar aktivni={slug} />
       <main className="max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
-        <aside className="min-w-0 md:sticky md:top-24 md:self-start md:max-h-[calc(100vh-120px)] md:overflow-y-auto scrollbar-hide">
+        <aside className="min-w-0 md:sticky md:top-[128px] md:self-start md:max-h-[calc(100vh-150px)] md:overflow-y-auto scrollbar-hide">
           <AbecedaPanel aktivni={slug} />
         </aside>
 

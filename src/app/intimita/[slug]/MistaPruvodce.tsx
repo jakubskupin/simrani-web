@@ -52,7 +52,7 @@ export function MistaPruvodce({ mista, dalsi }: { mista: MistoView[]; dalsi: Mis
       </div>
       <ul className="list-none p-0 m-0 grid md:grid-cols-2 gap-3.5">
         {vidim.map((m) => (
-          <li key={m.id} id={m.id} className="scroll-mt-28 flex flex-col gap-2.5 px-5 md:px-6 py-5 bg-[var(--wine-bg)] rounded-[4px] target:outline target:outline-1 target:outline-[var(--gold)]">
+          <li key={m.id} id={m.id} className="scroll-mt-[136px] flex flex-col gap-2.5 px-5 md:px-6 py-5 bg-[var(--wine-bg)] rounded-[4px] target:outline target:outline-1 target:outline-[var(--gold)]">
             <span className="text-[10px] tracking-[2px] uppercase text-[var(--gold)]">{[NAZEV_TYPU[m.typ || ""], m.mesto].filter(Boolean).join(" · ")}</span>
             <h2 className="m-0 font-headline font-normal text-[24px] md:text-[26px] leading-[1.15] text-[var(--cream)]">{m.nazev}</h2>
             {m.co && <p className="m-0 text-[14px] leading-[1.55] text-[var(--cream-60)]">{m.co}</p>}
@@ -84,7 +84,7 @@ export function MistaPruvodce({ mista, dalsi }: { mista: MistoView[]; dalsi: Mis
           <h2 className="m-0 text-[10px] tracking-[3px] uppercase text-[var(--gold)] font-normal">Další místa z podcastu</h2>
           <ul className="list-none p-0 m-0 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
             {dalsi.map((m) => (
-              <li key={m.id} id={m.id} className="scroll-mt-28 text-[var(--cream)]">
+              <li key={m.id} id={m.id} className="scroll-mt-[136px] text-[var(--cream)]">
                 {m.nazev}{" "}
                 {m.dily.map((d) => (d.fo ? (<a key={d.t} href={d.fo} target="_blank" rel="noopener noreferrer" title={d.t} className={`${odkaz} text-[13px] mr-2`}>{dilKratce(d)} ▸</a>) : null))}
               </li>
