@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { ArchivBar, ForendorsBox } from "./ArchivChrome";
 import { IntimitaPrototyp } from "./IntimitaPrototyp";
+import { DarekSkin } from "@/components/darek-skin/DarekSkin";
 import { AKCE, dnesPraha, posledniDen } from "@/lib/akce";
 import data from "@/data/archiv.json";
 import { EPIZODY, HACKY } from "@/lib/archiv";
@@ -40,8 +41,9 @@ export default function IntimitaPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
       <ArchivBar />
+      <DarekSkin />
       <IntimitaPrototyp pocetAkci={AKCE.filter((a) => posledniDen(a) >= dnesPraha()).length} />
-      <div className="max-w-[1280px] mx-auto px-5 md:px-12 pb-20">
+      <div className="skin-obsah max-w-[1280px] mx-auto px-5 md:px-12 pb-20">
         <ForendorsBox />
       </div>
       <Footer />

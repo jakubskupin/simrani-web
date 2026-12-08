@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
+import { DarekSkin, DarekSkinCtverec } from "@/components/darek-skin/DarekSkin";
 import { ArchivBar, AbecedaPanel, ForendorsBox } from "../ArchivChrome";
 import { HACKY, DETAIL, ROKY, HOSTE_LITE, NAHLED, hacek, dilyHacku, stitekDilu, vazby, hostPodleJmena } from "@/lib/archiv";
 import { HostOdkaz } from "@/components/HostAvatar";
@@ -201,7 +202,8 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <ArchivBar aktivni={slug} />
-      <main className="max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
+      <DarekSkin pojem={slug} />
+      <main className="skin-obsah max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
         <aside className="min-w-0 md:sticky md:top-[128px] md:self-start md:max-h-[calc(100vh-150px)] md:overflow-y-auto scrollbar-hide">
           <AbecedaPanel aktivni={slug} />
         </aside>
@@ -218,6 +220,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
                 <p className="m-0 font-headline text-[20px] md:text-[24px] leading-[1.4] text-[var(--cream)] max-w-[760px]">{pr.perex}</p>
               </header>
               <MistaPruvodce mista={mistaView(pr.mista)} dalsi={mistaView(pr.dalsi)} />
+              <div className="lg:hidden"><DarekSkinCtverec pojem={slug} /></div>
               {rokPoRoku}
               <ForendorsBox pojem={kratkyNazev(slug, h.nazev)} pocet={dily.length} />
             </article>
@@ -235,6 +238,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
               />
               <ClanekTelo cl={cl} slug={slug} />
               <ClanekKam kam={cl.kam || []} nazev={kratkyNazev(slug, h.nazev)} />
+              <div className="lg:hidden"><DarekSkinCtverec pojem={slug} /></div>
               <ClanekLideASouvisi lide={d?.lide || []} dily={dily} slug={slug} vynech={(cl.kam || []).map((k) => k.slug)} />
               <ClanekDily cl={cl} dily={dily} slug={slug} nazev={kratkyNazev(slug, h.nazev)} />
               <NejblizsiAkce akce={akceTematu(slug)} kalendar={`/akce?tema=${slug}`} nadpis={`Nejbližší akce · #${kratkyNazev(slug, h.nazev)}`} />
@@ -320,10 +324,12 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
               </AnimatedSection>
             )}
 
-            {slug === "masaz" && (
+            {slug === "masaz" ? (
               <AnimatedSection>
                 <SchoolPassBanner varianta="vysimrany" />
               </AnimatedSection>
+            ) : (
+              <div className="lg:hidden"><DarekSkinCtverec pojem={slug} /></div>
             )}
 
             {rokPoRoku}

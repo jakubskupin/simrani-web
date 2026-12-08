@@ -6,6 +6,7 @@ import { ForendorsBox } from "../../intimita/ArchivChrome";
 import { HOSTE, HostBar, Foto, POJMY_LABEL, STRANKY_POJMU } from "../hoste";
 import { prolinkuj, hrefPojmu } from "@/lib/prolinkovani";
 import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
+import { DarekSkin, DarekSkinCtverec } from "@/components/darek-skin/DarekSkin";
 import { NejblizsiAkce } from "@/components/NejblizsiAkce";
 import { akceHosta, datumKratce, prvniDen } from "@/lib/akce";
 
@@ -56,7 +57,8 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
         }}
       />
       <HostBar slug={h.slug} />
-      <main className="max-w-[1280px] mx-auto px-5 md:px-12 pt-10 md:pt-16 pb-20 flex flex-col gap-14 md:gap-20">
+      <DarekSkin />
+      <main className="skin-obsah max-w-[1280px] mx-auto px-5 md:px-12 pt-10 md:pt-16 pb-20 flex flex-col gap-14 md:gap-20">
         <section className="flex flex-col md:flex-row gap-8 md:gap-16 items-start md:items-center">
           <span className="self-center md:self-auto shrink-0">
             <Foto h={h} size={320} />
@@ -110,7 +112,7 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        {h.slug === "pavline-kan" && <SchoolPassBanner varianta="pavline" />}
+        {h.slug === "pavline-kan" ? <SchoolPassBanner varianta="pavline" /> : <div className="lg:hidden"><DarekSkinCtverec /></div>}
 
         {h.citace.length > 0 && (
           <section className="flex flex-col gap-5">

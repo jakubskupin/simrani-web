@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { HOSTE, HostBar, POJMY_LABEL } from "./hoste";
 import { HosteFiltr } from "./HosteFiltr";
 import { AbecedaPanel } from "../intimita/ArchivChrome";
+import { DarekSkin } from "@/components/darek-skin/DarekSkin";
 import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
 
 const LD = ldJson([
@@ -29,7 +30,8 @@ export default function HostePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
       <HostBar />
-      <main className="max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
+      <DarekSkin />
+      <main className="skin-obsah max-w-[1280px] mx-auto px-5 md:px-12 pt-6 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-12">
         <aside className="min-w-0 md:sticky md:top-[128px] md:self-start md:max-h-[calc(100vh-150px)] md:overflow-y-auto scrollbar-hide">
           <AbecedaPanel aktivni="hoste" />
         </aside>

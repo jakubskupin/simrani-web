@@ -155,7 +155,7 @@ export function IntimitaPrototyp({ pocetAkci }: { pocetAkci: number }) {
   );
 
   return (
-    <div className="max-w-[1280px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[230px_minmax(0,1fr)] gap-8 md:gap-14">
+    <div className="skin-obsah max-w-[1280px] mx-auto px-5 md:px-12 pt-8 md:pt-12 pb-20 grid grid-cols-[minmax(0,1fr)] md:grid-cols-[230px_minmax(0,1fr)] gap-8 md:gap-14">
       {/* Panel pojmů po oblastech (na mobilu vodorovný pás) */}
       <aside className="hidden md:block min-w-0 md:sticky md:top-[128px] md:self-start md:max-h-[calc(100vh-150px)] md:overflow-y-auto scrollbar-hide">
         {panel}
