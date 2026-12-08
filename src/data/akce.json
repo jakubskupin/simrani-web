@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-07T14:47",
+ "aktualizovano": "2026-12-08T15:38",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 58
+   "pocet": 56
   },
   {
    "id": "akd",
@@ -23,7 +23,7 @@
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
    "stav": "ok",
-   "pocet": 12
+   "pocet": 11
   },
   {
    "id": "ardent",
@@ -31,7 +31,7 @@
    "web": "https://www.ardentshibari.com/kalendar-akci/",
    "host": "ardent",
    "stav": "ok",
-   "pocet": 2
+   "pocet": 1
   },
   {
    "id": "umenimilovani",
@@ -39,7 +39,7 @@
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
    "stav": "ok",
-   "pocet": 27
+   "pocet": 26
   },
   {
    "id": "bdsmklub",
@@ -77,8 +77,8 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "ok",
-   "pocet": 1
+   "stav": "prazdno",
+   "pocet": 0
   },
   {
    "id": "pisklata",
@@ -1895,7 +1895,7 @@
   {
    "id": "subspace:86825-1650",
    "zdroj": "subspace",
-   "nazev": "Workshop Rough Body Play",
+   "nazev": "Workshop Rough Body Play (obsazeno]",
    "od": "2027-01-02T11:00",
    "do": "2027-01-03T18:00",
    "misto": "Subspace studio",
@@ -3046,6 +3046,20 @@
    "cena": "1800 Kč"
   },
   {
+   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-03-08",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Jam - (Choze)",
+   "od": "2027-03-08T20:00",
+   "do": "2027-03-08T23:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "akd:658v4gaqt21b7jr1js59fa5mgr@google.com-2027-03-11",
    "zdroj": "akd",
    "nazev": "Seznamovací večer",
@@ -3407,18 +3421,19 @@
    ]
   },
   {
-   "id": "akd:0fdo6b896i7icgsps6l96b8lca@google.com-2027-04-15",
+   "id": "akd:neck-rope-kontrola-dechu-a-vedomi-na-zemi-duben-2027",
    "zdroj": "akd",
-   "nazev": "Večerní WS - Neck Rope +",
+   "nazev": "Neck rope + kontrola dechu a vědomi - na zemi",
    "od": "2027-04-15T20:00",
    "do": "2027-04-15T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/neck-rope-kontrola-dechu-a-vedomi-na-zemi-duben-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "subspace:88891-1821",
