@@ -15,7 +15,8 @@ const LABEL: Record<string, string> = Object.fromEntries(
 /** Krátký název pojmu z panelu (ENM), ne dlouhý název tématu (ENM a otevřené vztahy). */
 export const kratkyNazev = (slug: string, fallback: string) => LABEL[slug] ?? fallback;
 const dilText = (d: number | string) => (typeof d === "number" ? `${d}. díl` : d);
-const MARKETA_FOTO = "/market-foto/market-velkyusmev-square.png";
+/* 176 px WebP místo 3,8 MB PNG, na stránce je 44 px (scripts/optimalizace-fotek.mjs). */
+const MARKETA_FOTO = "/market-foto/marketa-usmev-176.webp";
 
 /** Kdo mluví: Markéta je autorka (ne host), ostatní se párují na medailonek podle jména a dílu. */
 export function mluvci(c: Pick<Citace, "mluvci" | "dil"> & { kdo?: string }) {

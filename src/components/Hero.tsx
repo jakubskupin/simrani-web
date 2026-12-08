@@ -4,17 +4,39 @@ const heroStats = [
   { num: "4×", label: "Měsíčně" },
 ];
 
+const SIRKY = [1280, 1920, 2720];
+const SIRKY_MOBIL = [1020, 1360];
+/** Do 470 px šířky je box fotky užší než výřez (625 px při výšce 824 px), obraz je stejný jako z celé fotky. */
+const TELEFON = "(max-width: 470px)";
+/** Vykreslená šířka celé fotky: od md kryje sekci 100vw × 939 px, pod md box 130,3vw × 824 px (poměr fotky 1,518). */
+const VELIKOST = "(min-width: 768px) max(100vw, 1426px), 1251px";
+const sada = (jmeno: string, sirky: number[], pripona: string) => sirky.map((w) => `/hero-home/${jmeno}-${w}.${pripona} ${w}w`).join(", ");
+
 export function Hero() {
   return (
     <section className="relative h-[780px] md:h-[939px] overflow-hidden">
       {/* Fallback gradient while image loads */}
       <div className="absolute inset-0 z-0 bg-gradient-to-br from-[var(--wine)] to-[var(--deep)]" />
       {/* Photo — mobile: Pencil V2 framing (508×824 in 390×780 at -84,-86); desktop: cover centered */}
-      <img
-        src="/marketa-simrani.png"
-        alt=""
-        className="absolute z-0 object-cover max-w-none w-[130.3%] h-[105.6%] left-[-21.5%] top-[-11%] md:w-full md:h-full md:left-0 md:top-0 md:object-center"
-      />
+      {/* Úsporné varianty (scripts/optimalizace-fotek.mjs, 8. 12. 2026): telefon bere výřez středu, který box 130,3 % × 824 px
+          s object-cover stejně ukáže, takže obraz je totožný a místo 6 MB PNG se stáhne kolem 130 kB. Je to obrázek LCP. */}
+      <picture>
+        <source media={TELEFON} type="image/avif" srcSet={sada("marketa-mobil", SIRKY_MOBIL, "avif")} sizes="625px" />
+        <source media={TELEFON} type="image/webp" srcSet={sada("marketa-mobil", SIRKY_MOBIL, "webp")} sizes="625px" />
+        <source media={TELEFON} srcSet={sada("marketa-mobil", SIRKY_MOBIL, "jpg")} sizes="625px" />
+        <source type="image/avif" srcSet={sada("marketa", SIRKY, "avif")} sizes={VELIKOST} />
+        <source type="image/webp" srcSet={sada("marketa", SIRKY, "webp")} sizes={VELIKOST} />
+        <img
+          src="/hero-home/marketa-1920.jpg"
+          srcSet={sada("marketa", SIRKY, "jpg")}
+          sizes={VELIKOST}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute z-0 object-cover max-w-none w-[130.3%] h-[105.6%] left-[-21.5%] top-[-11%] md:w-full md:h-full md:left-0 md:top-0 md:object-center"
+        />
+      </picture>
       {/* Gradient overlay — from TOP (dark) fading down to transparent (desktop) */}
       <div
         className="absolute inset-0 z-[1] hidden md:block"

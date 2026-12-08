@@ -16,12 +16,18 @@ export function About() {
     <section id="marketa" className="flex flex-col md:flex-row items-center gap-8 md:gap-16 py-16 md:py-[100px] px-5 md:px-12">
       {/* Photo with dark overlay tints */}
       <div className="relative w-full h-[350px] md:h-auto md:aspect-square rounded-2xl md:rounded-[20px] overflow-hidden shrink-0 md:max-w-[50%]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/market-foto/marketa-faberova-simrani.png')",
-          }}
-        />
+        {/* Místo pozadí z 1,3 MB PNG obrázek v úsporných formátech, načte se až u sekce (8. 12. 2026). */}
+        <picture>
+          <source type="image/avif" srcSet="/market-foto/marketa-faberova-simrani-600.avif 600w, /market-foto/marketa-faberova-simrani-933.avif 933w" sizes="(min-width: 768px) 50vw, 100vw" />
+          <source type="image/webp" srcSet="/market-foto/marketa-faberova-simrani-600.webp 600w, /market-foto/marketa-faberova-simrani-933.webp 933w" sizes="(min-width: 768px) 50vw, 100vw" />
+          <img
+            src="/market-foto/marketa-faberova-simrani-933.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </picture>
         {/* Edge fade — blends dark photo into page background */}
         <div
           className="absolute inset-0"

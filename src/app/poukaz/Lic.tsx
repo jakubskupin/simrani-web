@@ -97,7 +97,7 @@ export function Lic({
       <span
         aria-hidden
         className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: "url(/poukaz/zrno-svetle.png)", backgroundSize: "cover", opacity: divoka ? 0.2 : 0.35 }}
+        style={{ backgroundImage: "url(/poukaz/zrno-svetle.webp)", backgroundSize: "cover", opacity: divoka ? 0.2 : 0.35 }}
       />
 
       <span

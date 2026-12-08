@@ -15,20 +15,23 @@ if (meta.width !== 3840 || meta.height !== 2160) throw new Error(`zdroj má ${me
 const vyrez = { left: Math.round(0.42857 * 3840), top: 0, width: Math.round((0.81018 - 0.42857) * 3840), height: 2160 };
 
 const sady = [
-  { jmeno: "foto", sirky: [960, 1440, 1920, 2560, 3840], uprava: (s) => s },
-  { jmeno: "foto-mobil", sirky: [480, 720, 1080, 1440], uprava: (s) => s.extract(vyrez) },
+  { jmeno: "foto", sirky: [960, 1440, 1920, 2560, 3840], uprava: (s) => s, avif: { quality: 62, effort: 6, chromaSubsampling: "4:2:0" } },
+  // Telefon (8. 12. 2026): vyšší kvalita a barvy bez podvzorkování, ať je text na kartě a stuha ostrá i na displeji 3×.
+  // 1440 px vyjde na 122 kB místo 75 kB, věrnost vůči zdroji 38,9 dB místo 38,0 dB.
+  { jmeno: "foto-mobil", sirky: [480, 720, 1080, 1440], uprava: (s) => s.extract(vyrez), avif: { quality: 66, effort: 9, chromaSubsampling: "4:4:4" } },
 ];
 const formaty = [
-  ["avif", (s) => s.avif({ quality: 62, effort: 6, chromaSubsampling: "4:2:0" })],
+  ["avif", (s, sada) => s.avif(sada.avif)],
   ["webp", (s) => s.webp({ quality: 76, effort: 6 })],
   ["jpg", (s) => s.jpeg({ quality: 80, mozjpeg: true, progressive: true })],
 ];
 
-for (const { jmeno, sirky, uprava } of sady) {
+for (const sada of sady) {
+  const { jmeno, sirky, uprava } = sada;
   for (const w of sirky) {
     for (const [pripona, kodek] of formaty) {
       const soubor = `${CIL}${jmeno}-${w}.${pripona}`;
-      await kodek(uprava(sharp(zdroj)).resize({ width: w, kernel: "lanczos3" })).withMetadata({}).toFile(soubor);
+      await kodek(uprava(sharp(zdroj)).resize({ width: w, kernel: "lanczos3" }), sada).withMetadata({}).toFile(soubor);
       console.log(`${jmeno}-${w}.${pripona}`.padEnd(24), `${Math.round(statSync(soubor).size / 1024)} kB`);
     }
   }

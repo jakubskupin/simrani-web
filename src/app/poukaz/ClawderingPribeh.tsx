@@ -43,7 +43,7 @@ export function ClawderingPribeh({ zavrit }: { zavrit: () => void }) {
       <div className="flex flex-col gap-4 max-w-[600px]">
         <h3 id="clawdering-pribeh" className="m-0 font-headline font-normal text-[28px] md:text-[36px] leading-[1.15] text-[var(--cream)]">
           Psst, vybral sis{" "}
-          <Link href="/intimita/clawdering" className={ODKAZ}>
+          <Link prefetch={false} href="/intimita/clawdering" className={ODKAZ}>
             clawdering
           </Link>
           .
@@ -62,7 +62,7 @@ export function ClawderingPribeh({ zavrit }: { zavrit: () => void }) {
             na Alze za 99{NB}Kč
           </a>
           . Poradil je{" "}
-          <Link href="/host/marvel" className={ODKAZ}>
+          <Link prefetch={false} href="/host/marvel" className={ODKAZ}>
             Marvel
           </Link>{" "}
           v{NB}

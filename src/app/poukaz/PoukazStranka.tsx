@@ -68,15 +68,15 @@ const PROC: { nadpis: string; text: React.ReactNode; pojmy?: { slug: string; lab
     text: (
       <>
         Vytvořila jsem{" "}
-        <Link href="/intimita" className={ODKAZ_V_TEXTU}>
+        <Link prefetch={false} href="/intimita" className={ODKAZ_V_TEXTU}>
           Abecedu intimity
         </Link>
         , kde si přes 300{NB}dílů filtruje <strong className={TUCNE}>přesně podle témat</strong>. Najde i{NB}
-        <Link href="/host" className={ODKAZ_V_TEXTU}>
+        <Link prefetch={false} href="/host" className={ODKAZ_V_TEXTU}>
           hosty z{NB}praxe
         </Link>{" "}
         a{NB}
-        <Link href="/akce" className={ODKAZ_V_TEXTU}>
+        <Link prefetch={false} href="/akce" className={ODKAZ_V_TEXTU}>
           akce
         </Link>
         , kam vyrazit.
@@ -240,7 +240,7 @@ export function PoukazStranka({
       {/* Hlavička bez šipky zpět a s „Dárkovým předplatným“ pod logem na všech šířkách (rám 50-5, Jakub 6. 12. večer). */}
       <header className="relative z-20 px-5 md:px-12 pt-[22px] sm:pt-6 md:pt-8">
         <div className="max-w-[1180px] mx-auto">
-          <Link href="/" className="inline-flex items-center font-headline text-[20px] leading-[1.3] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
+          <Link prefetch={false} href="/" className="inline-flex items-center font-headline text-[20px] leading-[1.3] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
             Šimrání
           </Link>
           <p className="m-0 mt-[5px] text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
@@ -323,7 +323,7 @@ export function PoukazStranka({
                     <ul aria-label="Pojmy z Abecedy intimity, namátkou" className="list-none m-0 mt-2 p-0 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
                       {x.pojmy.map((pj) => (
                         <li key={pj.slug}>
-                          <Link href={`/intimita/${pj.slug}`} className={ODKAZ_V_TEXTU}>
+                          <Link prefetch={false} href={`/intimita/${pj.slug}`} className={ODKAZ_V_TEXTU}>
                             {pj.label}
                           </Link>
                         </li>

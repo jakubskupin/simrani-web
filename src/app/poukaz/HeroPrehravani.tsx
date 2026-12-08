@@ -8,7 +8,7 @@ import { KURZIVA } from "./Lic";
    v tom heroi, jak jsi to navrhl“). Play leží přímo na fotce: desktop vpravo dole, telefon a tablet nad nadpisem vpravo.
    Po kliknutí se fotka v místě prolne do smyčky (desktop přes celou plochu jako fotka, telefon 4:3 mezi logem a nadpisem),
    hraje jednou s popisky kroků a na konci se vrátí fotka s „Přehrát znovu“. Žádné okno ani kinový režim.
-   Video se stahuje až po kliknutí (preload none), načtení stránky se nemění. */
+   Video se stahuje až po kliknutí, načtení stránky se nemění (stahování začne už dotykem na tlačítko). */
 
 type Stav = "klid" | "nacita" | "hraje" | "pauza" | "dozniva" | "konec";
 /** Mašle je hotová kolem 13,8 s a drží do 15,2 s, pak smyčka prolíná na začátek (změřeno ze snímků 6. 12.; komentář
@@ -34,7 +34,10 @@ export function HeroObal({ children }: { children: ReactNode }) {
   );
 }
 
-/** Video ve vrstvě fotky (pod ztmavením), zdroj se nastaví až při prvním kliknutí. */
+const zdrojVidea = () => (window.matchMedia(TELEFON).matches ? "/poukaz/smycka-hero-mobil.mp4" : "/poukaz/smycka-hero.mp4");
+
+/** Video ve vrstvě fotky (pod ztmavením). Při načtení stránky se nestahuje nic (preload none); zdroj se nastaví
+    při dotyku nebo najetí na Přehrát, tedy o chvíli dřív než přijde klik (viz HeroPlay, 8. 12. 2026). */
 export function HeroVideo() {
   const c = useContext(Ctx);
   if (!c) return null;
@@ -97,6 +100,16 @@ export function HeroPlay() {
 
   if (!c) return null;
 
+  /** Záměr přehrát: dotyk na tlačítko nebo najetí myší. Video se začne stahovat hned, klik pak hraje bez čekání. */
+  const nachystej = () => {
+    const v = c.video.current;
+    if (!v || (stav !== "klid" && stav !== "konec")) return;
+    const src = zdrojVidea();
+    if ((v.getAttribute("src") ?? "").endsWith(src)) return;
+    v.setAttribute("preload", "auto");
+    v.setAttribute("src", src);
+  };
+
   const klik = () => {
     const v = c.video.current;
     if (!v) return;
@@ -109,8 +122,8 @@ export function HeroPlay() {
       v.play().then(() => c.setStav("hraje")).catch(() => c.setStav("pauza"));
       return;
     }
-    const src = window.matchMedia(TELEFON).matches ? "/poukaz/smycka-hero-mobil.mp4" : "/poukaz/smycka-hero.mp4";
-    if (!v.currentSrc.endsWith(src)) v.src = src;
+    const src = zdrojVidea();
+    if (!(v.getAttribute("src") ?? "").endsWith(src)) v.src = src;
     v.currentTime = 0;
     setT(0);
     c.setStav("nacita");
@@ -126,6 +139,8 @@ export function HeroPlay() {
     <button
       type="button"
       onClick={klik}
+      onPointerDown={nachystej}
+      onPointerEnter={(e) => e.pointerType === "mouse" && nachystej()}
       aria-label={popis}
       className={`group inline-flex items-center gap-3 flex-row-reverse xl:flex-row text-left cursor-pointer rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold)] ${
         prehrava ? "bg-[rgba(26,10,20,0.78)] py-1.5 pl-5 pr-1.5 xl:pl-1.5 xl:pr-5" : ""
