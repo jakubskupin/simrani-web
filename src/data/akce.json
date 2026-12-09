@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-08T15:38",
+ "aktualizovano": "2026-12-09T17:58",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 56
+   "pocet": 54
   },
   {
    "id": "akd",
@@ -1288,20 +1288,6 @@
    ]
   },
   {
-   "id": "subspace:88725-1811",
-   "zdroj": "subspace",
-   "nazev": "Čtvero ročních období - Zima",
-   "od": "2026-12-11T19:30",
-   "do": "2026-12-11T23:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-12-11-shibari-night/",
-   "typ": "scena",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
    "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-11/",
    "zdroj": "tartaros",
    "nazev": "Munch in Tartaros",
@@ -1895,7 +1881,7 @@
   {
    "id": "subspace:86825-1650",
    "zdroj": "subspace",
-   "nazev": "Workshop Rough Body Play (obsazeno]",
+   "nazev": "Workshop Rough Body Play",
    "od": "2027-01-02T11:00",
    "do": "2027-01-03T18:00",
    "misto": "Subspace studio",
@@ -1905,7 +1891,8 @@
    "temata": [
     "bdsm",
     "dominance"
-   ]
+   ],
+   "obsazeno": true
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-01-04",
