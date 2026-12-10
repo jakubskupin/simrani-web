@@ -355,10 +355,10 @@ export function PoukazStranka({
           </AnimatedSection>
           <AnimatedSection delay={0.1} className="flex flex-col gap-5 md:gap-[22px] max-w-[660px]">
             <h2 id="marketa-dekuje" className="m-0 font-headline font-normal text-[38px] md:text-[56px] leading-[1.06] text-[var(--cream)]">
-              Podpoříš vás dva. <span className="block text-[var(--gold)]" style={KURZIVA}>A taky mě</span>
+              Podporuješ vás dva. <span className="block text-[var(--gold)]" style={KURZIVA}>A mě taky</span>
             </h2>
             <p className="m-0 font-headline text-[19px] md:text-[24px] leading-[1.45] text-[var(--cream)]">
-              Každé dárkové předplatné podpoří i{NB}Šimrání, abych mohla dál zvát hosty a{NB}mluvit nahlas o{NB}tom, o{NB}čem se jinde šeptá. Děkuji, že do toho jdeš. Pro vás dva i{NB}pro{NB}mě.
+              Předplatným podporuješ i{NB}Šimrání, abych dál mohla zvát hosty a{NB}mluvit nahlas o{NB}tom, o{NB}čem se jinde šeptá. Děkuju.
             </p>
             <p className="m-0 text-[52px] md:text-[64px] leading-none text-[var(--gold)]" style={{ fontFamily: "var(--font-great-vibes)" }}>
               Markéta
@@ -366,6 +366,22 @@ export function PoukazStranka({
             <div className="pt-2">
               <Cta varianta={cta} nahoru odkaz="Vybrat téma" />
             </div>
+            {/* P. S. pro toho, kdo chce Šimrání pro sebe a nemá na něj (Jakub 10. 12., rám 69-E): úplně dole a potichu,
+                stejný vzhled jako „Něco nefunguje?“ pod generátorem. Odkaz otevře zprávy na Markétině osobním Instagramu,
+                @simrani_podcast je od 29. 11. zablokovaný. Znění je od Jakuba, čeká na Markétin souhlas. */}
+            <p className="m-0 mt-2 border-t border-[var(--gold-10)] pt-6 text-[14px] leading-[1.6] text-[var(--cream-60)]">
+              <span aria-hidden>🎁{NB}</span>P.{NB}S. Jsou Vánoce. Pokud si aktuální předplatné Šimrání nemůžeš dovolit,{" "}
+              <a
+                href="https://ig.me/m/marketa_faberova"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--gold)] underline decoration-[var(--gold-25)] underline-offset-4 hover:decoration-[var(--gold)] transition-colors"
+              >
+                napiš mi na{NB}IG
+                <span className="sr-only"> (otevře se v{NB}nové záložce)</span>
+              </a>
+              . S{NB}Ježíškem něco vymyslíme.
+            </p>
           </AnimatedSection>
         </div>
       </section>
