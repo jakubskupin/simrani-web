@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-09T17:58",
+ "aktualizovano": "2026-12-10T19:32",
  "zdroje": [
   {
    "id": "subspace",
@@ -45,7 +45,8 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.bdsmklub.cz/)",
    "pocet": 17
   },
   {
@@ -54,7 +55,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 7
+   "pocet": 6
   },
   {
    "id": "hellevents",
@@ -1170,21 +1171,6 @@
    ]
   },
   {
-   "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-09/",
-   "zdroj": "tartaros",
-   "nazev": "Wednesday munch in Tartaros",
-   "od": "2026-12-09T20:00",
-   "do": "2026-12-10T00:00",
-   "misto": "Tartaros Club",
-   "mesto": "Praha",
-   "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-09/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ],
-   "cena": "100 Kč"
-  },
-  {
    "id": "bdsmklub:2532",
    "zdroj": "bdsmklub",
    "nazev": "Kecací čtvrtek",
@@ -1286,6 +1272,21 @@
    "temata": [
     "bdsm"
    ]
+  },
+  {
+   "id": "subspace:88725-1811",
+   "zdroj": "subspace",
+   "nazev": "Čtvero ročních období - Zima",
+   "od": "2026-12-11T19:30",
+   "do": "2026-12-11T23:00",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2026-12-11-shibari-night/",
+   "typ": "scena",
+   "temata": [
+    "shibari"
+   ],
+   "obsazeno": true
   },
   {
    "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-11/",
@@ -2112,18 +2113,19 @@
    ]
   },
   {
-   "id": "akd:4khvqrn3hvbl79ur9ia208kigt@google.com-2027-01-14",
+   "id": "akd:seznamovaci-vecer-leden-2027",
    "zdroj": "akd",
    "nazev": "Seznamovací večer",
    "od": "2027-01-14T20:00",
    "do": "2027-01-14T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/seznamovaci-vecer-leden-2027",
    "typ": "sraz",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "200 Kč"
   },
   {
    "id": "subspace:87293-1686",
