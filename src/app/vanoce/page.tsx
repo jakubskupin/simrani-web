@@ -74,8 +74,8 @@ function Karta({
           <span className="shrink-0 rounded-full border border-[var(--gold)] px-3 py-[5px] text-[13px] font-semibold text-[var(--gold)]">{sleva}</span>
         )}
       </div>
-      <p className="m-0 text-[14px] leading-[1.5] text-[var(--cream-60)]">
-        {splatky}. <span className="text-[var(--gold)]">{usetri}</span>
+      <p className="m-0 text-[15px] leading-[1.5] text-[var(--cream)]">
+        {splatky}. <span className="block text-[var(--gold)]">{usetri}</span>
       </p>
       <a href={href} target="_blank" rel="noopener noreferrer" className={ZLATA}>
         {tlacitko}
@@ -135,7 +135,7 @@ export default function Vanoce() {
             delka="Půl roku"
             puvodne={`1${NB}488${NB}Kč`}
             nove={`1${NB}188${NB}Kč`}
-            splatky={`6${NB}plateb po 198${NB}Kč měsíčně`}
+            splatky={`Platíte měsíčně, 6${NB}×${NB}198${NB}Kč`}
             usetri={`Ušetříte 300${NB}Kč.`}
             sleva={`−20${NB}%`}
             tlacitko="Půl roku se slevou"
@@ -145,7 +145,7 @@ export default function Vanoce() {
             delka="Rok"
             puvodne={`2${NB}976${NB}Kč`}
             nove={`1${NB}992${NB}Kč`}
-            splatky={`12${NB}plateb po 166${NB}Kč měsíčně`}
+            splatky={`Platíte měsíčně, 12${NB}×${NB}166${NB}Kč`}
             usetri={`Ušetříte 984${NB}Kč.`}
             sleva={`−33${NB}%`}
             tlacitko="Rok se slevou"
@@ -153,9 +153,9 @@ export default function Vanoce() {
             hlavni
           />
           <p className={DROBNE}>
-            Je to předplatné pro vás, na váš účet na Forendors. Platíte měsíčně kartou a{NB}zrušit jde kdykoli. Po půl roce nebo roce běží dál za 248{NB}Kč měsíčně. Odkazy fungují do 24.{NB}12.
+            Je to předplatné pro vás, na váš účet na Forendors. Platí se kartou a{NB}zrušit jde kdykoli. Po půl roce nebo roce běží dál za 248{NB}Kč měsíčně. Odkazy fungují do 24.{NB}12.
           </p>
-          <p className={DROBNE}>Jako dárek s{NB}kódem a{NB}kartou ho najdete o{NB}kousek níž.</p>
+          <p className={DROBNE}>Sleva platí jen na předplatné pro vás. Dárek s{NB}kódem a{NB}kartou je o{NB}kousek níž, za plnou cenu.</p>
         </section>
 
         <section aria-labelledby="darek-druhy">
