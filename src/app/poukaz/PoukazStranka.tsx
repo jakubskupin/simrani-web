@@ -196,14 +196,15 @@ export function PoukazStranka({
     <div className="flex flex-col gap-5 md:gap-6">
       <div className="max-w-[460px]">
         <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] text-[var(--cream-60)]">
-          {/* Text z rámu 48-1 na všech šířkách („Dárkové předplatné“ je pod logem), desktop podle rámu 50-5 (Jakub 6. 12.). */}
-          Předplatné podcastu s{NB}tématem, které{NB}pro{NB}ni{NB}vybereš. Grafiku{NB}máš{NB}hotovou.
+          {/* „Dárkové předplatné podcastu“ říká hlavička (C1), proto podnadpis začíná až tématem (Jakub 11. 12., řada 72). */}
+          S{NB}tématem, které{NB}pro{NB}ni{NB}vybereš. Grafiku{NB}máš{NB}hotovou.
         </p>
       </div>
       <p className="m-0 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] md:text-[14px] text-[var(--cream-60)]">
         {CENY.filter((c) => c.delka !== "Měsíc").map((c, i) => (
           <span key={c.delka} className="inline-flex items-baseline gap-2">
-            {i > 0 && <span aria-hidden className="text-[var(--gold-25)] mr-2">·</span>}
+            {/* Oddělovač cen jako tenká linka (střední tečku nepoužíváme, Jakub 11. 12.). */}
+            {i > 0 && <span aria-hidden className="self-center w-px h-[14px] bg-[var(--gold-25)] mr-2" />}
             {c.delka}
             <span className={`font-headline text-[18px] md:text-[20px] leading-none whitespace-nowrap ${c.zvyraznit ? "text-[var(--gold)]" : "text-[var(--cream)]"}`}>
               {c.cena}
@@ -237,20 +238,23 @@ export function PoukazStranka({
       {/* Fotka heroa leží i pod hlavičkou, proto společný obal. */}
       <HeroObal>
       {foto && <HeroFoto />}
-      {/* Hlavička bez šipky zpět a s „Dárkovým předplatným“ pod logem na všech šířkách (rám 50-5, Jakub 6. 12. večer). */}
+      {/* Hlavička C1 (pen.dev řada 72, Jakub 11. 12.): logo, zlatá linka a „Dárkové předplatné podcastu“ vedle,
+          větší a plnou krémovou, na telefonu i desktopu na jednom řádku. Bez šipky zpět. */}
       <header className="relative z-20 px-5 md:px-12 pt-[22px] sm:pt-6 md:pt-8">
-        <div className="max-w-[1180px] mx-auto">
-          <Link prefetch={false} href="/" className="inline-flex items-center font-headline text-[20px] leading-[1.3] md:text-[22px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
+        <div className="max-w-[1180px] mx-auto flex items-center gap-3 md:gap-4">
+          <Link prefetch={false} href="/" className="inline-flex items-center shrink-0 font-headline text-[22px] leading-[1.3] md:text-[26px] text-[var(--cream)] hover:text-[var(--gold)] transition-colors">
             Šimrání
           </Link>
-          <p className="m-0 mt-[5px] text-[12px] leading-[1.3] tracking-[0.5px] text-[var(--cream-60)]">Dárkové předplatné</p>
+          <span aria-hidden className="shrink-0 w-px h-[22px] md:h-[26px] bg-[var(--gold)]" />
+          <p className="m-0 min-w-0 text-[14px] md:text-[16px] leading-[1.3] tracking-[0.2px] font-normal text-[var(--cream)]">Dárkové předplatné podcastu</p>
         </div>
       </header>
 
       {/* 1. Hero B · Co uvidí ona (návrh 36-3B; Jakub 6. 12.: smyčka z Blenderu a claim „Neuvidí dárek na poslední chvíli.
           Uvidí, že tě zajímá.“, pak „Uvidí, že jí nasloucháš“). Smyčka má dění v pravých 58 % obrazu, text vlevo se s ní od xl nepřekrývá. */}
-      {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). */}
-      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-20 xl:pb-0 min-h-[calc(100svh-40px)] sm:min-h-[calc(100svh-71px)] md:min-h-[calc(100svh-82px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-82px))]">
+      {/* Hero vyplní první obrazovku, pruh čísel začíná až pod přehybem (Jakub 6. 12.). Odečty = výška hlavičky C1
+          (telefon 51 px minus překryv 30, sm 53, od md 66), 11. 12. přepočteno z jednořádkové hlavičky. */}
+      <section className="relative flex flex-col xl:block -mt-[30px] sm:mt-0 pb-6 sm:pb-20 xl:pb-0 min-h-[calc(100svh-20px)] sm:min-h-[calc(100svh-53px)] md:min-h-[calc(100svh-66px)] xl:min-h-0 xl:h-[max(640px,calc(100svh-66px))]">
         {!foto && (
         <div
           aria-hidden
