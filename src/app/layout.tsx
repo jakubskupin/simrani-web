@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { VekovaBrana } from "@/components/VekovaBrana";
+import { PrehravacLista } from "@/components/PrehravacLista";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -57,6 +58,7 @@ export default function RootLayout({
         className={`${fraunces.variable} ${bricolage.variable} font-body bg-[var(--deep)] text-[var(--cream)] antialiased font-light`}
       >
         {children}
+        <PrehravacLista />
         <VekovaBrana />
       </body>
     </html>

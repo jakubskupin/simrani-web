@@ -171,7 +171,7 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
                           )}
                           <span>{typeof c.dil === "number" ? `${c.dil}. díl` : c.dil}</span>
                           {/youtu|spotify/.test(c.odkaz) ? (
-                            <a href={c.odkaz} target="_blank" rel="noopener noreferrer" className="text-[var(--gold)] hover:underline tabular-nums">
+                            <a href={c.odkaz} target="_blank" rel="noopener noreferrer" data-prehravac={`${c.mluvci}, ${typeof c.dil === "number" ? `${c.dil}. díl` : c.dil}`} className="text-[var(--gold)] hover:underline tabular-nums">
                               {c.kotva} ▸
                             </a>
                           ) : (
