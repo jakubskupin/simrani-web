@@ -12,7 +12,7 @@ const kc = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 export function GET() {
   const B = "https://simrani.cz";
   const hacky = data.hacky as { slug: string; nazev: string; pocet: number }[];
-  const detail = data.detail as Record<string, { pohled: { text: string } }>;
+  const detail = data.detail as Record<string, { pohled: { text: string }; clanek?: { perex: string; seo?: { popis?: string } } }>;
   const hoste = (data as unknown as { hoste: { slug: string; jmeno: string; kdo: string }[] }).hoste || [];
   const zdrojeAkci = (akce.zdroje as { nazev: string; pocet: number }[]).filter((z) => z.pocet > 0);
   const lines = [
@@ -31,7 +31,12 @@ export function GET() {
     "## Abeceda intimity",
     "",
     `- [Abeceda intimity: všechny díly a pojmy](${B}/intimita): seznam všech příspěvků od roku 2021 s pojmy a odkazem na celý díl`,
-    ...hacky.map((h) => `- [${h.nazev}](${B}/intimita/${h.slug}): ${pocetDilu(h.pocet)}${detail[h.slug]?.pohled.text ? `; jak to vidí Markéta: ${detail[h.slug].pohled.text.slice(0, 180)}…` : ""}`),
+    ...hacky.map((h) => {
+      const cl = detail[h.slug]?.clanek;
+      const pohled = detail[h.slug]?.pohled.text ? `; jak to vidí Markéta: ${detail[h.slug].pohled.text.slice(0, 180)}…` : "";
+      // pojem se schváleným článkem: AI agent dostane rovnou, o čem článek je (GEO, 11. 12. 2026)
+      return `- [${h.nazev}](${B}/intimita/${h.slug}): ${pocetDilu(h.pocet)}${cl ? `; článek Markéty Fáberové: ${cl.seo?.popis || cl.perex}` : pohled}`;
+    }),
     "",
     "## Hosté",
     "",

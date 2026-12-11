@@ -26,6 +26,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const h = hacek(slug);
+  const seo = DETAIL[slug]?.clanek?.seo;
+  if (h && seo?.titulek) {
+    // Schválený článek s vlastním titulkem a popisem: totéž pro vyhledávače i pro náhled při sdílení.
+    const popis = seo.popis || DETAIL[slug]!.clanek!.perex;
+    return {
+      title: seo.titulek,
+      description: popis,
+      alternates: { canonical: `/intimita/${slug}` },
+      openGraph: { title: seo.titulek, description: popis, url: `/intimita/${slug}`, type: "article", locale: "cs_CZ", siteName: "Šimrání", images: ["/og-simrani.png"] },
+    };
+  }
   return {
     title: h ? `${h.nazev}: co zaznělo v Šimrání` : "Abeceda intimity",
     description: h
@@ -78,9 +89,13 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
         ? {
             hasPart: {
               "@type": "Article",
-              headline: `${h.nazev}: ${cl.perex}`,
+              headline: cl.seo?.titulek?.replace(/ \| Šimrání$/, "") || `${h.nazev}: ${cl.perex}`,
+              description: cl.seo?.popis || cl.perex,
+              url: WEB + cesta,
               inLanguage: "cs",
               author: { "@type": "Person", name: "Markéta Fáberová" },
+              publisher: { "@type": "Organization", name: "Šimrání", url: WEB },
+              ...(cl.seo?.publikovano ? { datePublished: cl.seo.publikovano } : {}),
               dateModified: cl.aktualizovano,
               articleSection: cl.sekce.map((s) => s.h2),
               citation: [

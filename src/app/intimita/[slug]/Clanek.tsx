@@ -235,9 +235,14 @@ function GrafPodoby({ g }: { g: Clanek["grafy"][string] }) {
 function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
   if (!o.svoleni && !NAHLED) return null;
   const pomer = { aspectRatio: `${o.sirka} / ${o.vyska}` };
+  const spotify = o.vlozit?.includes("open.spotify.com");
+  const uzky = (o.vlozit && !spotify) || o.maxSirka;
   return (
-    <figure className={`m-0 mx-auto flex flex-col gap-3 ${o.vlozit ? "@container w-full max-w-[420px] text-center" : "w-full"}`}>
-      {o.vlozit ? (
+    <figure className={`m-0 mx-auto flex flex-col gap-3 w-full ${o.vlozit && !spotify ? "@container max-w-[420px]" : ""} ${uzky ? "text-center" : ""}`} style={o.maxSirka ? { maxWidth: o.maxSirka } : undefined}>
+      {spotify ? (
+        // Přehrávač playlistu přímo v článku (Jakub 11. 12. 2026), ať čtenář neodbíhá na odkaz.
+        <iframe src={o.vlozit} title={o.titulek || "Playlist na Spotify"} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" className="w-full h-[152px] border-0 rounded-[12px]" />
+      ) : o.vlozit ? (
         // Oficiální vložení příspěvku, obsah zůstává u autora. Bílé lišty Instagramu (nahoře účet 54 px, dole lajky
         // a komentář) ořezává rámeček 4 : 5 na samotný obraz (Jakub 11. 12. 2026: decentněji); autora nese popisek.
         <div className="relative w-full overflow-hidden rounded-[4px] bg-black" style={{ aspectRatio: "4 / 5" }}>
@@ -254,9 +259,10 @@ function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
           <img src={o.soubor} alt={o.popisek} width={o.sirka} height={o.vyska} loading="lazy" className="w-full h-auto rounded-[4px]" />
         </a>
       )}
+      {(o.titulek || o.popisek || o.url) && !spotify && (
       <figcaption className="flex flex-col gap-1.5 text-[13px] leading-[1.5] text-[var(--cream-60)]">
         {o.titulek && !o.misto && <span className="font-headline text-[17px] text-[var(--cream)]">{o.titulek}</span>}
-        <span>{vazby(o.popisek)}</span>
+        {o.popisek && <span>{vazby(o.popisek)}</span>}
         {o.url && (
           <span className="text-[12px] text-[var(--gold)]">
             Zdroj:{" "}
@@ -267,6 +273,7 @@ function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
           </span>
         )}
       </figcaption>
+      )}
     </figure>
   );
 }

@@ -29,7 +29,7 @@ export type ClanekBlok =
  * Obrázek ve figure. `vlozit` = oficiální vložení cizího příspěvku (iframe Instagramu), soubor se nestahuje;
  * `misto` = prázdné místo na fotku, která se teprve chystá (jen v náhledu, se `svoleni: false`).
  */
-export type Obrazek = { soubor: string; sirka: number; vyska: number; popisek: string; zdroj: string; url: string; pozn?: string; svoleni: boolean; titulek?: string; vlozit?: string; misto?: boolean };
+export type Obrazek = { soubor: string; sirka: number; vyska: number; popisek: string; zdroj: string; url: string; pozn?: string; svoleni: boolean; titulek?: string; vlozit?: string; misto?: boolean; maxSirka?: number };
 export type Graf = { titulek: string; pojmy: [string, string][]; popisek: string };
 /** Graf z cizího výzkumu, překreslený: řádky [popisek, procenta, zvýraznit 0/1]. */
 export type Vyzkum = { titulek: string; otazka?: string; osoba?: string; n: string; rady: [string, number, number][]; zvyrazneni: string; zdroj: string; url: string; vzorek: string };
@@ -51,6 +51,8 @@ export type Clanek = {
   kam?: { slug: string; co: string; dil: number }[];
   dily_hlavne?: string[];
   dily_hlavne_pozn?: string;
+  /** Titulek a popis pro vyhledávače a sdílení, datum zveřejnění (Jakub 11. 12. 2026: SEO a AI vyhledávače). */
+  seo?: { titulek?: string; popis?: string; publikovano?: string };
 };
 export type MistoDil = { n: number | null; t: string; fo: string | null };
 export type Misto = { id: string; nazev: string; typ?: string; mesto?: string; co?: string; lide?: string[]; web?: string; dily: MistoDil[] };
