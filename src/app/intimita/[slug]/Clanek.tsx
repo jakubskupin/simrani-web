@@ -6,6 +6,7 @@ import { hacek, hostPodleJmena, vazby, stitekDilu, NAHLED, HOSTE_LITE, type Clan
 import { prolinkuj } from "@/lib/prolinkovani";
 import archivData from "@/data/archiv.json";
 import { GrafVyzkum } from "./GrafVyzkum";
+import { DocasnyTip } from "./DocasnyTip";
 
 /* Stránka pojmu jako zdrojovaný článek (podcast-korpus/POJEM-CLANEK.md, návrh pen.dev rám 11). */
 
@@ -40,7 +41,8 @@ function Monogram({ jmeno, size = 24 }: { jmeno: string; size?: number }) {
 const odkazCls = "text-[var(--gold)] hover:underline underline-offset-4";
 
 export function ClanekHlavicka({ nazev, kicker, cl, roky, lidi, dilu }: { nazev: string; kicker: string; cl: Clanek; roky: ReactNode; lidi: number; dilu: number }) {
-  const slov = cl.sekce.flatMap((s) => s.bloky).reduce((a, b) => a + (b.typ === "p" ? b.casti.filter((x) => typeof x === "string").join(" ").split(/\s+/).length : 0), 0);
+  const pocet = (casti: (string | { r: number })[]) => casti.filter((x) => typeof x === "string").join(" ").split(/\s+/).length;
+  const slov = cl.sekce.flatMap((s) => s.bloky).reduce((a, b) => a + (b.typ === "p" || b.typ === "tip" ? pocet(b.casti) : b.typ === "seznam" ? b.polozky.reduce((x, p) => x + pocet(p), 0) : 0), 0);
   const [y, m, d] = cl.aktualizovano.split("-").map(Number);
   return (
     <header className="flex flex-col gap-5">
@@ -105,11 +107,22 @@ function Cip({ o }: { o: Opora }) {
   );
 }
 
-/** Text odstavce: [text](url) jako odkaz (interní přes Link), zbytek s prolinkováním pojmů. */
+/** **tučně** na klíčových slovech (Jakub 11. 12. 2026), uvnitř dál prolinkování pojmů. */
+function tucne(t: string, slug: string) {
+  return t.split(/\*\*([^*]+)\*\*/).map((x, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-[var(--cream)]">{prolinkuj(vazby(x), slug)}</strong>
+    ) : x ? (
+      <span key={i}>{prolinkuj(vazby(x), slug)}</span>
+    ) : null,
+  );
+}
+
+/** Text odstavce: [text](url) jako odkaz (interní přes Link), **tučně**, zbytek s prolinkováním pojmů. */
 function sOdkazy(t: string, slug: string) {
   const casti = t.split(/\[([^\]]+)\]\(([^)]+)\)/);
   return casti.map((x, i) => {
-    if (i % 3 === 0) return x ? <span key={i}>{prolinkuj(vazby(x), slug)}</span> : null;
+    if (i % 3 === 0) return x ? <span key={i}>{tucne(x, slug)}</span> : null;
     if (i % 3 === 2) return null;
     const url = casti[i + 1];
     const host = url.startsWith("/host/") ? HOSTE_LITE.find((h) => `/host/${h.slug}` === url) : undefined;
@@ -139,6 +152,42 @@ function Odstavec({ casti, opory, slug }: { casti: (string | { r: number })[]; o
     <p className="m-0 font-headline text-[18px] md:text-[20px] leading-[1.7] text-[rgba(245,230,208,0.9)]">
       {casti.map((c, i) => (typeof c === "string" ? <span key={i}>{sOdkazy(c, slug)}</span> : <Cip key={i} o={opory[c.r - 1]} />))}
     </p>
+  );
+}
+
+function Casti({ casti, opory, slug }: { casti: (string | { r: number })[]; opory: Opora[]; slug: string }) {
+  return <>{casti.map((c, i) => (typeof c === "string" ? <span key={i}>{sOdkazy(c, slug)}</span> : <Cip key={i} o={opory[c.r - 1]} />))}</>;
+}
+
+/** Odrážky: zlatá čárka místo puntíku, text ve stejném písmu jako odstavec. */
+function Seznam({ polozky, opory, slug }: { polozky: (string | { r: number })[][]; opory: Opora[]; slug: string }) {
+  return (
+    <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
+      {polozky.map((casti, i) => (
+        <li key={i} className="grid grid-cols-[22px_minmax(0,1fr)] font-headline text-[18px] md:text-[20px] leading-[1.6] text-[rgba(245,230,208,0.9)]">
+          <span aria-hidden className="block w-3 h-px mt-[0.8em] bg-[var(--gold)]" />
+          <span>
+            <Casti casti={casti} opory={opory} slug={slug} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Platí tip ještě? Celý den `do` podle pražského času (při buildu; v prohlížeči hlídá DocasnyTip). */
+function tipPlati(doDne: string) {
+  return Date.now() <= new Date(`${doDne}T23:59:59+01:00`).getTime();
+}
+
+function Tip({ titulek, casti, opory, slug }: { titulek: string; casti: (string | { r: number })[]; opory: Opora[]; slug: string }) {
+  return (
+    <aside className="flex flex-col gap-2 px-6 md:px-7 py-5 bg-[var(--wine-bg)] border-l-2 border-[var(--gold)] rounded-r-[4px]">
+      <span className="text-[11px] tracking-[2px] uppercase text-[var(--gold)]">{titulek}</span>
+      <p className="m-0 font-headline text-[17px] md:text-[18px] leading-[1.6] text-[rgba(245,230,208,0.9)]">
+        <Casti casti={casti} opory={opory} slug={slug} />
+      </p>
+    </aside>
   );
 }
 
@@ -185,21 +234,35 @@ function GrafPodoby({ g }: { g: Clanek["grafy"][string] }) {
 
 function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
   if (!o.svoleni && !NAHLED) return null;
+  const pomer = { aspectRatio: `${o.sirka} / ${o.vyska}` };
   return (
-    <figure className="m-0 flex flex-col gap-3">
-      <a href={o.soubor} target="_blank" rel="noopener noreferrer" title="Otevřít v plné velikosti">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={o.soubor} alt={o.popisek} width={o.sirka} height={o.vyska} loading="lazy" className="w-full h-auto rounded-[4px]" />
-      </a>
+    <figure className={`m-0 flex flex-col gap-3 ${o.vlozit ? "w-full max-w-[420px]" : ""}`}>
+      {o.vlozit ? (
+        // Oficiální vložení příspěvku: obsah zůstává u autora, nestahujeme ho k sobě.
+        <iframe src={o.vlozit} title={o.titulek || o.popisek} loading="lazy" allow="encrypted-media; picture-in-picture" className="w-full border-0 rounded-[4px] bg-[var(--cream)]" style={pomer} />
+      ) : o.misto ? (
+        <div className="w-full flex flex-col items-center justify-center gap-2 px-6 text-center border border-dashed border-[var(--gold-25)] rounded-[4px] bg-[var(--wine-bg)]" style={pomer}>
+          <span className="text-[11px] tracking-[2px] uppercase text-[var(--gold)]">Místo na fotku</span>
+          <span className="font-headline text-[16px] text-[var(--cream-60)] max-w-[420px]">{o.titulek}</span>
+        </div>
+      ) : (
+        <a href={o.soubor} target="_blank" rel="noopener noreferrer" title="Otevřít v plné velikosti">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={o.soubor} alt={o.popisek} width={o.sirka} height={o.vyska} loading="lazy" className="w-full h-auto rounded-[4px]" />
+        </a>
+      )}
       <figcaption className="flex flex-col gap-1.5 text-[13px] leading-[1.5] text-[var(--cream-60)]">
+        {o.titulek && !o.misto && <span className="font-headline text-[17px] text-[var(--cream)]">{o.titulek}</span>}
         <span>{vazby(o.popisek)}</span>
-        <span className="text-[12px] text-[var(--gold)]">
-          Zdroj:{" "}
-          <a href={o.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-[var(--gold-25)]">
-            {o.zdroj}
-          </a>
-          {o.pozn ? ` · ${o.pozn}` : ""}
-        </span>
+        {o.url && (
+          <span className="text-[12px] text-[var(--gold)]">
+            Zdroj:{" "}
+            <a href={o.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-[var(--gold-25)]">
+              {o.zdroj}
+            </a>
+            {o.pozn ? ` · ${o.pozn}` : ""}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
@@ -218,6 +281,13 @@ export function ClanekTelo({ cl, slug }: { cl: Clanek; slug: string }) {
               if (b.typ === "graf" && cl.grafy[b.id]) return <GrafPodoby key={j} g={cl.grafy[b.id]} />;
               if (b.typ === "vyzkum" && cl.vyzkumy?.[b.id]) return <GrafVyzkum key={j} v={cl.vyzkumy[b.id]} />;
               if (b.typ === "obrazek" && cl.obrazky[b.id] && (cl.obrazky[b.id].svoleni || NAHLED)) return <ObrazekFig key={j} o={cl.obrazky[b.id]} />;
+              if (b.typ === "seznam") return <Seznam key={j} polozky={b.polozky} opory={cl.opory} slug={slug} />;
+              if (b.typ === "tip" && tipPlati(b.do))
+                return (
+                  <DocasnyTip key={j} doDne={b.do}>
+                    <Tip titulek={b.titulek} casti={b.casti} opory={cl.opory} slug={slug} />
+                  </DocasnyTip>
+                );
               return null;
             })}
           </section>

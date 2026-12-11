@@ -20,8 +20,16 @@ export type ClanekBlok =
   | ({ typ: "citace"; kontext: string } & Citace)
   | { typ: "obrazek"; id: string }
   | { typ: "graf"; id: string }
-  | { typ: "vyzkum"; id: string };
-export type Obrazek = { soubor: string; sirka: number; vyska: number; popisek: string; zdroj: string; url: string; pozn?: string; svoleni: boolean };
+  | { typ: "vyzkum"; id: string }
+  /** Odrážky (Jakub 11. 12. 2026: víc struktury v článku); položka jako odstavec, i s čipy opor. */
+  | { typ: "seznam"; polozky: (string | { r: number })[][] }
+  /** Dočasný tip v rámečku, po datu `do` (včetně) zmizí sám: při buildu i v prohlížeči. */
+  | { typ: "tip"; titulek: string; casti: (string | { r: number })[]; do: string };
+/**
+ * Obrázek ve figure. `vlozit` = oficiální vložení cizího příspěvku (iframe Instagramu), soubor se nestahuje;
+ * `misto` = prázdné místo na fotku, která se teprve chystá (jen v náhledu, se `svoleni: false`).
+ */
+export type Obrazek = { soubor: string; sirka: number; vyska: number; popisek: string; zdroj: string; url: string; pozn?: string; svoleni: boolean; titulek?: string; vlozit?: string; misto?: boolean };
 export type Graf = { titulek: string; pojmy: [string, string][]; popisek: string };
 /** Graf z cizího výzkumu, překreslený: řádky [popisek, procenta, zvýraznit 0/1]. */
 export type Vyzkum = { titulek: string; otazka?: string; osoba?: string; n: string; rady: [string, number, number][]; zvyrazneni: string; zdroj: string; url: string; vzorek: string };
