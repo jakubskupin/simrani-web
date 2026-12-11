@@ -236,10 +236,10 @@ function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
   if (!o.svoleni && !NAHLED) return null;
   const pomer = { aspectRatio: `${o.sirka} / ${o.vyska}` };
   return (
-    <figure className={`m-0 flex flex-col gap-3 ${o.vlozit ? "w-full max-w-[420px]" : ""}`}>
+    <figure className={`m-0 flex flex-col gap-3 ${o.vlozit ? "@container w-full max-w-[420px]" : ""}`}>
       {o.vlozit ? (
-        // Oficiální vložení příspěvku: obsah zůstává u autora, nestahujeme ho k sobě.
-        <iframe src={o.vlozit} title={o.titulek || o.popisek} loading="lazy" allow="encrypted-media; picture-in-picture" className="w-full border-0 rounded-[4px] bg-[var(--cream)]" style={pomer} />
+        // Oficiální vložení příspěvku: obsah zůstává u autora, nestahujeme ho k sobě. Výška = obraz 4 : 5 + lišty Instagramu.
+        <iframe src={o.vlozit} title={o.titulek || o.popisek} loading="lazy" allow="encrypted-media; picture-in-picture" className="w-full h-[calc(125cqw+240px)] border-0 rounded-[4px] bg-[var(--cream)]" />
       ) : o.misto ? (
         <div className="w-full flex flex-col items-center justify-center gap-2 px-6 text-center border border-dashed border-[var(--gold-25)] rounded-[4px] bg-[var(--wine-bg)]" style={pomer}>
           <span className="text-[11px] tracking-[2px] uppercase text-[var(--gold)]">Místo na fotku</span>
