@@ -4,3 +4,5 @@ Disallow: /brand
 Disallow: /sol
 
 Sitemap: https://simrani.cz/sitemap.xml
+
+# Mapa obsahu pro AI agenty: https://simrani.cz/llms.txt (plné texty článků: https://simrani.cz/llms-full.txt)
