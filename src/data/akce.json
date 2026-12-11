@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-10T19:32",
+ "aktualizovano": "2026-12-11T20:49",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 54
+   "pocet": 53
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 68
+   "pocet": 67
   },
   {
    "id": "dianavera",
@@ -23,7 +23,7 @@
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
    "stav": "ok",
-   "pocet": 11
+   "pocet": 10
   },
   {
    "id": "ardent",
@@ -45,9 +45,8 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.bdsmklub.cz/)",
-   "pocet": 17
+   "stav": "ok",
+   "pocet": 18
   },
   {
    "id": "tartaros",
@@ -55,7 +54,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 6
+   "pocet": 4
   },
   {
    "id": "hellevents",
@@ -1720,34 +1719,20 @@
    ]
   },
   {
-   "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-23/",
+   "id": "tartaros:https://tartarosclub.cz/akce/christmas-play-party/",
    "zdroj": "tartaros",
-   "nazev": "Wednesday munch in Tartaros",
-   "od": "2026-12-23T20:00",
-   "do": "2026-12-24T00:00",
+   "nazev": "Christmas play party",
+   "od": "2026-12-26T20:00",
+   "do": "2026-12-27T02:00",
    "misto": "Tartaros Club",
    "mesto": "Praha",
-   "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-23/",
-   "typ": "sraz",
+   "url": "https://tartarosclub.cz/akce/christmas-play-party/",
+   "typ": "party",
    "temata": [
-    "bdsm"
+    "bdsm",
+    "playparty"
    ],
-   "cena": "100 Kč"
-  },
-  {
-   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-25/",
-   "zdroj": "tartaros",
-   "nazev": "Munch in Tartaros",
-   "od": "2026-12-25T20:00",
-   "do": "2026-12-26T02:00",
-   "misto": "Tartaros Club",
-   "mesto": "Praha",
-   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2-2026-12-25/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ],
-   "cena": "100 Kč"
+   "cena": "200 Kč"
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-12-28",
@@ -1820,21 +1805,6 @@
    "temata": [
     "bdsm"
    ]
-  },
-  {
-   "id": "tartaros:https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-30/",
-   "zdroj": "tartaros",
-   "nazev": "Wednesday munch in Tartaros",
-   "od": "2026-12-30T20:00",
-   "do": "2026-12-31T00:00",
-   "misto": "Tartaros Club",
-   "mesto": "Praha",
-   "url": "https://tartarosclub.cz/akce/wednesday-munch-in-tartaros-2026-12-30/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ],
-   "cena": "100 Kč"
   },
   {
    "id": "akd:alive-rope-silvestr-2026",
@@ -2444,6 +2414,20 @@
    "typ": "sraz",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "bdsmklub:2611",
+   "zdroj": "bdsmklub",
+   "nazev": "SM playpárty leden",
+   "od": "2027-01-29T19:00",
+   "do": "2027-01-30T01:00",
+   "misto": "Ateliér BDSM klubu",
+   "mesto": "Praha",
+   "url": "https://www.bdsmklub.cz/?event=2611",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
    ]
   },
   {
