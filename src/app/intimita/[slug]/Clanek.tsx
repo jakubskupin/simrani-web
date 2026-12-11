@@ -236,10 +236,13 @@ function ObrazekFig({ o }: { o: Clanek["obrazky"][string] }) {
   if (!o.svoleni && !NAHLED) return null;
   const pomer = { aspectRatio: `${o.sirka} / ${o.vyska}` };
   return (
-    <figure className={`m-0 flex flex-col gap-3 ${o.vlozit ? "@container w-full max-w-[420px]" : ""}`}>
+    <figure className={`m-0 mx-auto flex flex-col gap-3 ${o.vlozit ? "@container w-full max-w-[420px] text-center" : "w-full"}`}>
       {o.vlozit ? (
-        // Oficiální vložení příspěvku: obsah zůstává u autora, nestahujeme ho k sobě. Výška = obraz 4 : 5 + lišty Instagramu.
-        <iframe src={o.vlozit} title={o.titulek || o.popisek} loading="lazy" allow="encrypted-media; picture-in-picture" className="w-full h-[calc(125cqw+240px)] border-0 rounded-[4px] bg-[var(--cream)]" />
+        // Oficiální vložení příspěvku, obsah zůstává u autora. Bílé lišty Instagramu (nahoře účet 54 px, dole lajky
+        // a komentář) ořezává rámeček 4 : 5 na samotný obraz (Jakub 11. 12. 2026: decentněji); autora nese popisek.
+        <div className="relative w-full overflow-hidden rounded-[4px] bg-black" style={{ aspectRatio: "4 / 5" }}>
+          <iframe src={o.vlozit} title={o.titulek || o.popisek} loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture" className="absolute left-0 top-[-54px] w-full h-[calc(125cqw+240px)] border-0" />
+        </div>
       ) : o.misto ? (
         <div className="w-full flex flex-col items-center justify-center gap-2 px-6 text-center border border-dashed border-[var(--gold-25)] rounded-[4px] bg-[var(--wine-bg)]" style={pomer}>
           <span className="text-[11px] tracking-[2px] uppercase text-[var(--gold)]">Místo na fotku</span>
