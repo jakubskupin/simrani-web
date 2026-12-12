@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-11T20:49",
+ "aktualizovano": "2026-12-12T19:31",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 53
+   "pocet": 52
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 67
+   "pocet": 68
   },
   {
    "id": "dianavera",
@@ -30,8 +30,8 @@
    "nazev": "Ardent",
    "web": "https://www.ardentshibari.com/kalendar-akci/",
    "host": "ardent",
-   "stav": "ok",
-   "pocet": 1
+   "stav": "prazdno",
+   "pocet": 0
   },
   {
    "id": "umenimilovani",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 18
+   "pocet": 16
   },
   {
    "id": "tartaros",
@@ -1299,8 +1299,7 @@
    "typ": "sraz",
    "temata": [
     "bdsm"
-   ],
-   "cena": "100 Kč"
+   ]
   },
   {
    "id": "umenimilovani:2026-12-12-https://www.umenimilovani.cz/samanske-kolo-sexuality/",
@@ -3056,6 +3055,20 @@
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-03-12-workshop-improvisation/",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-03-12",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Jam",
+   "od": "2027-03-12T18:00",
+   "do": "2027-03-13T00:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
    "temata": [
     "shibari"
    ]
