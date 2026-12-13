@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-12T19:31",
+ "aktualizovano": "2026-12-13T18:58",
  "zdroje": [
   {
    "id": "subspace",
@@ -15,7 +15,7 @@
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 68
+   "pocet": 66
   },
   {
    "id": "dianavera",
@@ -23,7 +23,7 @@
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
    "stav": "ok",
-   "pocet": 10
+   "pocet": 9
   },
   {
    "id": "ardent",
@@ -54,7 +54,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 4
+   "pocet": 3
   },
   {
    "id": "hellevents",
@@ -62,7 +62,7 @@
    "web": "https://hellevents.cz/",
    "host": "mila-bugtcher",
    "stav": "ok",
-   "pocet": 3
+   "pocet": 2
   },
   {
    "id": "spiritualkink",
