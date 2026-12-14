@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type Akce, DNY, DRUH, akci, datumKratce as datum, denTydne, dnesPraha, hodina, kdy, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
+import { type Akce, DNY, DRUH, akci, casAkce, datumKratce as datum, denTydne, dnesPraha, hodina, kdy, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
 import { Jmeli, KORAL, KalendarPlus, Spendlik, ZARE, odpocet } from "@/components/pripichnuto";
 
 /* Kalendář akcí: měsíc s vyznačeným běžícím týdnem, listování po měsících, pod ním seznam.
@@ -376,7 +376,8 @@ export function Kalendar({ akce, poradatele, temata, veFiltru, zminky, dnes: dne
 
 /* Připíchnutá akce Šimrání v seznamu: první v daném dni, s červeným podsvícením a Přidat do kalendáře. */
 function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
-  const cas = a.cely ? "čas doplníme" : kdy(a);
+  const cas = casAkce(a) ?? "čas doplníme";
+  const adresa = [a.adresa, a.mesto].filter(Boolean).join(", ");
   const zbyva = odpocet(prvniDen(a), dnes);
   return (
     <li
@@ -389,7 +390,7 @@ function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
       <span className="flex flex-col gap-1.5 min-w-0">
         <span className="md:hidden inline-flex items-center gap-1.5 text-[12px]" style={{ color: KORAL }}>
           <Spendlik className="w-[11px] h-[11px]" />
-          připíchnuto · {cas}
+          připíchnuto, {cas}
         </span>
         <span className="font-headline font-light text-[22px] md:text-[23px] leading-[1.15] text-[var(--cream)]">{a.nazev}</span>
         {a.veta && <span className="text-[14px] leading-[1.45] text-[var(--cream-60)]">{a.veta}</span>}
@@ -399,18 +400,41 @@ function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
             připíchnuto
           </span>
           <span className="text-[var(--cream)]">Šimrání</span>
-          <span>{[a.misto, a.mesto].filter(Boolean).join(", ") || "místo doplníme"}</span>
+          <span>
+            {a.misto ?? "místo doplníme"}
+            {adresa && ", "}
+            {adresa &&
+              (a.mapa ? (
+                <a href={a.mapa} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--gold-25)] underline-offset-4 hover:text-[var(--gold)] transition-colors">
+                  {adresa}
+                </a>
+              ) : (
+                adresa
+              ))}
+          </span>
           {zbyva && <span>{zbyva}</span>}
           <span className="px-2 py-px rounded-full border border-[var(--gold-25)] text-[11px] text-[var(--gold)]">{DRUH[a.typ] ?? a.typ}</span>
         </span>
       </span>
-      <a
-        href={`/akce/ics/${a.id}`}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(245,230,208,0.4)] text-[13px] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)] transition-colors"
-      >
-        <KalendarPlus className="w-3.5 h-3.5" />
-        Přidat do kalendáře
-      </a>
+      <span className="flex flex-col gap-2">
+        {a.registrace && (
+          <a
+            href={a.registrace}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[var(--cream)] text-[14px] font-semibold text-[var(--deep)] hover:bg-[var(--gold)] transition-colors"
+          >
+            Zaregistrovat se
+          </a>
+        )}
+        <a
+          href={`/akce/ics/${a.id}`}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(245,230,208,0.4)] text-[13px] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)] transition-colors"
+        >
+          <KalendarPlus className="w-3.5 h-3.5" />
+          Přidat do kalendáře
+        </a>
+      </span>
     </li>
   );
 }

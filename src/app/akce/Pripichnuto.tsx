@@ -1,14 +1,16 @@
-import { type Akce, denTydne, mistoCas, prvniDen } from "@/lib/akce";
-import { Jmeli, KORAL, KalendarPlus, Spendlik, ZARE_PRUH } from "@/components/pripichnuto";
+import { type Akce, casAkce, denTydne, prvniDen } from "@/lib/akce";
+import { Hodiny, Jmeli, KORAL, KalendarPlus, MistoNaMape, Spendlik, ZARE_PRUH } from "@/components/pripichnuto";
 import { Odpocet } from "@/components/Odpocet";
 
 /* Pruh s připíchnutou akcí Šimrání nad filtrem kalendáře (návrh 27K, Jakub 3. 12. 2026).
-   Velké datum s háčkem z jmelí na niti, štítek, název, místo a čas s odpočtem, Přidat do kalendáře. */
+   Velké datum s háčkem z jmelí na niti, štítek, název, čas s odpočtem, místo s adresou (odkaz na mapu).
+   Hlavní tlačítko je registrace, když ji akce má; Přidat do kalendáře je pak vedlejší. */
 const MESICE_KOHO = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
 const DNY_CELE = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"];
 
 export function PripichnutyPruh({ a, dnes }: { a: Akce; dnes: string }) {
   const d = prvniDen(a);
+  const adresa = [a.adresa, a.mesto].filter(Boolean).join(", ");
   return (
     <section
       aria-label="Připíchnutá akce"
@@ -32,19 +34,52 @@ export function PripichnutyPruh({ a, dnes }: { a: Akce; dnes: string }) {
           Připíchnuto · pořádá Šimrání
         </span>
         <h2 className="m-0 font-headline font-light text-[30px] md:text-[36px] leading-[1.08] text-[var(--cream)]">{a.nazev}</h2>
-        <span className="text-[14px] text-[var(--cream-60)]">
-          {mistoCas(a)}
-          {" · "}
-          <Odpocet den={d} dnes={dnes} />
-        </span>
+        <ul className="list-none m-0 p-0 pt-1 flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.4]">
+          <li className="flex items-start gap-2.5">
+            <span className="shrink-0 mt-[3px]" style={{ color: KORAL }}><Hodiny className="w-4 h-4" /></span>
+            <span className="text-[var(--cream-60)]">
+              <strong className="font-medium text-[var(--cream)]">{casAkce(a) ?? "čas doplníme"}</strong>, <Odpocet den={d} dnes={dnes} />
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="shrink-0 mt-[3px]" style={{ color: KORAL }}><MistoNaMape className="w-4 h-4" /></span>
+            <span className="flex flex-col text-[var(--cream-60)]">
+              <strong className="font-medium text-[var(--cream)]">{a.misto ?? "místo doplníme"}</strong>
+              {adresa &&
+                (a.mapa ? (
+                  <a href={a.mapa} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--gold-25)] underline-offset-4 hover:text-[var(--gold)] transition-colors">
+                    {adresa}
+                  </a>
+                ) : (
+                  <span>{adresa}</span>
+                ))}
+            </span>
+          </li>
+        </ul>
       </div>
-      <a
-        href={`/akce/ics/${a.id}`}
-        className="shrink-0 inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3.5 md:py-3 rounded-full bg-[var(--cream)] text-[var(--deep)] text-[14px] md:text-[15px] font-semibold hover:bg-[var(--gold)] transition-colors"
-      >
-        <KalendarPlus className="w-4 h-4" />
-        Přidat do kalendáře
-      </a>
+      <div className="shrink-0 flex flex-col gap-2.5 w-full md:w-auto">
+        {a.registrace && (
+          <a
+            href={a.registrace}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center w-full px-7 py-3.5 rounded-full bg-[var(--cream)] text-[var(--deep)] text-[15px] md:text-[16px] font-semibold hover:bg-[var(--gold)] transition-colors"
+          >
+            Zaregistrovat se
+          </a>
+        )}
+        <a
+          href={`/akce/ics/${a.id}`}
+          className={`inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full text-[14px] transition-colors ${
+            a.registrace
+              ? "border border-[rgba(245,230,208,0.4)] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)]"
+              : "bg-[var(--cream)] font-semibold text-[var(--deep)] hover:bg-[var(--gold)]"
+          }`}
+        >
+          <KalendarPlus className="w-4 h-4" />
+          Přidat do kalendáře
+        </a>
+      </div>
     </section>
   );
 }

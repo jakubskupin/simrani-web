@@ -47,6 +47,26 @@ export function KalendarPlus({ className }: { className?: string }) {
   );
 }
 
+/** Hodiny (lucide clock). */
+export function Hodiny({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M12 6v6l4 2" />
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  );
+}
+
+/** Místo na mapě (lucide map-pin). */
+export function MistoNaMape({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
 /** „za 13 dní“, „za 3 dny“, „zítra“, „dnes“; po akci nic. Data ve tvaru 2026-12-16. */
 export function odpocet(den: string, dnes: string) {
   const utc = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));

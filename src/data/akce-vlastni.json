@@ -1,13 +1,17 @@
 {
-  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\". Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
+  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\", ulici do \"adresa\", odkaz na mapu do \"mapa\", přihlašovací formulář do \"registrace\" (hlavní tlačítko). Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
   "akce": [
     {
       "id": "simrani-vanocni-setkani-2026",
       "zdroj": "simrani",
       "nazev": "Vánoční setkání Šimrání",
       "veta": "Celý rok vám šimráme v uších. Teď se potkáme naživo.",
-      "od": "2026-12-16T00:00",
-      "cely": true,
+      "od": "2026-12-16T19:00",
+      "misto": "Restaurace U Kristiána",
+      "adresa": "Vltavská 787/8, Smíchov",
+      "mesto": "Praha 5",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Restaurace%20U%20Kristi%C3%A1na%2C%20Vltavsk%C3%A1%20787%2F8%2C%20150%2000%20Praha%205",
+      "registrace": "https://forms.gle/2qxhsdUPVUMPUEdr8",
       "url": "/akce?den=2026-12-16",
       "typ": "setkani",
       "pripichnuto": true

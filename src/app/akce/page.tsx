@@ -56,7 +56,7 @@ export default function AkcePage() {
             startDate: a.cely ? a.od.slice(0, 10) : a.od,
             ...(a.do ? { endDate: a.do } : {}),
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-            location: { "@type": "Place", name: a.misto ?? z?.nazev, address: { "@type": "PostalAddress", addressLocality: a.mesto ?? "Praha", addressCountry: ZEME[a.mesto ?? ""] ?? "CZ" } },
+            location: { "@type": "Place", name: a.misto ?? z?.nazev, address: { "@type": "PostalAddress", ...(a.adresa ? { streetAddress: a.adresa } : {}), addressLocality: a.mesto ?? "Praha", addressCountry: ZEME[a.mesto ?? ""] ?? "CZ" } },
             organizer: { "@type": "Organization", name: z?.nazev, url: z?.web },
             url: a.url.startsWith("/") ? WEB + a.url : a.url,
           };

@@ -25,6 +25,12 @@ export type Akce = {
   pripichnuto?: boolean;
   /** jedna věta k připíchnuté akci */
   veta?: string;
+  /** ulice a čtvrť vlastní akce („Vltavská 787/8, Smíchov“), město zůstává v „mesto“ */
+  adresa?: string;
+  /** odkaz na mapu, vede na něj adresa */
+  mapa?: string;
+  /** přihlašovací formulář vlastní akce = hlavní tlačítko */
+  registrace?: string;
 };
 export type Zdroj = { id: string; nazev: string; web: string; host?: string; misto?: string; stav: string; pocet: number; chyba?: string };
 
@@ -70,12 +76,14 @@ export function kdy(a: Akce) {
 
 /** Připíchnutá akce, která ještě neskončila (nejbližší, když jich je víc). */
 export const pripichnuta = (dnes = dnesPraha()) => AKCE.find((a) => a.pripichnuto && posledniDen(a) >= dnes);
-/** Místo a čas připíchnuté akce: „Místo a čas doplníme“, dokud je neznáme (akce bez času má „cely“). */
+/** Čas připíchnuté akce: „od 19:00“, s koncem „19:00–22:00“, bez času nic. */
+export const casAkce = (a: Akce) => (a.cely ? null : a.do ? kdy(a) : `od ${hodina(a.od)}`);
+/** Místo a čas připíchnuté akce v jednom řádku (karta na homepage): „Místo a čas doplníme“, dokud je neznáme. */
 export function mistoCas(a: Akce) {
-  const cas = a.cely ? null : kdy(a);
+  const cas = casAkce(a);
   const kde = [a.misto, a.mesto].filter(Boolean).join(", ") || null;
   if (!cas && !kde) return "Místo a čas doplníme";
-  return [cas ?? "čas doplníme", kde ?? "místo doplníme"].join(" · ");
+  return [kde ?? "místo doplníme", cas ?? "čas doplníme"].join(", ");
 }
 
 /* ── Akce k hostovi a k místu ── */
