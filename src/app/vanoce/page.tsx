@@ -7,7 +7,7 @@ import { frauncesKurziva, greatVibes } from "../poukaz/fonty";
 /* Návrh vánočního newsletteru „Tři dárky. Jeden je pro vás“ (Jakub 10. 12. 2026, pen.dev rám 70-1).
    Stránka je náhled pro Markétu: neindexuje se, není v sitemapě a nikde na webu na ni nevede odkaz.
    Sleva z Forendors je tu dárek čtenáři (předplatné na vlastní účet, platí se měsíčně), dárkové předplatné
-   s kódem zůstává na /poukaz za plnou cenu. Texty Markétiným hlasem čekají na její souhlas.
+   s kódem zůstává na /poukaz za plnou cenu. Text prošla Markéta 14. 12. 2026 (Google dokument „textová korektura“).
    Třetí dárek je partnerská reklama (Markéta má ze School Passu provizi), proto štítek a rel="sponsored". */
 
 const TITLE = "Tři dárky. Jeden je pro vás";
@@ -115,7 +115,7 @@ export default function Vanoce() {
             </span>
           </h1>
           <p className="m-0 text-[18px] leading-[1.6] text-[var(--cream)]">
-            Přátelé, mám pro vás infošky a{NB}tentokrát jsou to samý dárky. Jeden je pro vás, dva jsou tipy pod stromeček. Popořadě, ať v{NB}tom máme jasno.
+            Přátelé, mám pro vás vánoční infoservis a{NB}tentokrát jsou to samé dárky. Jeden je pro vás, dva jsou tipy pod stromeček. Popořadě, ať v{NB}tom máme jasno.
           </p>
           <div className="flex items-center gap-3">
             <Image src="/poukaz/marketa-dekuje.jpg" alt="Markéta Fáberová" width={44} height={44} className="h-11 w-11 rounded-full border border-[var(--gold-25)] object-cover" />
@@ -129,7 +129,7 @@ export default function Vanoce() {
             Šimrání až o{NB}třetinu levněji
           </h2>
           <p className={TEXT}>
-            Děkuju, že Šimrání posloucháte. Bez vás bych si povídala sama se sebou, a{NB}to sice umím, ale není to ono. Do Štědrýho dne pro vás mám předplatné levněji.
+            Děkuju, že Šimrání posloucháte. Bez vás bych si povídala sama se sebou, a{NB}to sice umím, ale není to ono. Do Štědrého dne pro vás mám předplatné levněji.
           </p>
           <Karta
             delka="Půl roku"
@@ -223,7 +223,7 @@ export default function Vanoce() {
         </section>
 
         <section className={`${ODSAZENI} flex flex-col gap-3.5 pb-11 pt-14`}>
-          <p className="m-0 font-headline text-[24px] leading-[1.35]">Krásný Vánoce, ať si je užijete po svým. Tradá.</p>
+          <p className="m-0 font-headline text-[24px] leading-[1.35]">Z{NB}celého srdce vám přeji krásné Vánoce! Užijte si je po{NB}svém.</p>
           <p className="m-0 text-[54px] leading-none text-[var(--gold)]" style={{ fontFamily: "var(--font-great-vibes)" }}>
             Markéta
           </p>
