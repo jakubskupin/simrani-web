@@ -4,7 +4,7 @@ import { Odpocet } from "@/components/Odpocet";
 
 /* Pruh s připíchnutou akcí Šimrání nad filtrem kalendáře (návrh 27K, Jakub 3. 12. 2026).
    Velké datum s háčkem z jmelí na niti, štítek, název, čas s odpočtem, místo s adresou (odkaz na mapu).
-   Hlavní tlačítko je registrace, když ji akce má; Přidat do kalendáře je pak vedlejší. */
+   Když má akce registraci, je to jediné tlačítko; Přidat do kalendáře je pod ní jen tichý textový odkaz. */
 const MESICE_KOHO = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
 const DNY_CELE = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"];
 
@@ -57,7 +57,7 @@ export function PripichnutyPruh({ a, dnes }: { a: Akce; dnes: string }) {
           </li>
         </ul>
       </div>
-      <div className="shrink-0 flex flex-col gap-2.5 w-full md:w-auto">
+      <div className="shrink-0 flex flex-col items-center gap-1.5 w-full md:w-auto">
         {a.registrace && (
           <a
             href={a.registrace}
@@ -70,13 +70,13 @@ export function PripichnutyPruh({ a, dnes }: { a: Akce; dnes: string }) {
         )}
         <a
           href={`/akce/ics/${a.id}`}
-          className={`inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full text-[14px] transition-colors ${
+          className={`transition-colors ${
             a.registrace
-              ? "border border-[rgba(245,230,208,0.4)] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)]"
-              : "bg-[var(--cream)] font-semibold text-[var(--deep)] hover:bg-[var(--gold)]"
+              ? "py-1.5 font-normal text-[13px] text-[var(--cream-60)] underline decoration-[var(--gold-25)] underline-offset-4 hover:text-[var(--gold)]"
+              : "inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full text-[14px] bg-[var(--cream)] font-semibold text-[var(--deep)] hover:bg-[var(--gold)]"
           }`}
         >
-          <KalendarPlus className="w-4 h-4" />
+          {!a.registrace && <KalendarPlus className="w-4 h-4" />}
           Přidat do kalendáře
         </a>
       </div>

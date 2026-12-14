@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\", ulici do \"adresa\", odkaz na mapu do \"mapa\", přihlašovací formulář do \"registrace\" (hlavní tlačítko). Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
+  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\", ulici do \"adresa\", odkaz na mapu do \"mapa\", přihlašovací formulář do \"registrace\" (jediné tlačítko). Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
   "akce": [
     {
       "id": "simrani-vanocni-setkani-2026",

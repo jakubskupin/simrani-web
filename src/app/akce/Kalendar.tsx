@@ -416,22 +416,26 @@ function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
           <span className="px-2 py-px rounded-full border border-[var(--gold-25)] text-[11px] text-[var(--gold)]">{DRUH[a.typ] ?? a.typ}</span>
         </span>
       </span>
-      <span className="flex flex-col gap-2">
+      <span className="flex flex-col items-center gap-1">
         {a.registrace && (
           <a
             href={a.registrace}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[var(--cream)] text-[14px] font-semibold text-[var(--deep)] hover:bg-[var(--gold)] transition-colors"
+            className="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full bg-[var(--cream)] text-[14px] font-semibold text-[var(--deep)] hover:bg-[var(--gold)] transition-colors"
           >
             Zaregistrovat se
           </a>
         )}
         <a
           href={`/akce/ics/${a.id}`}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(245,230,208,0.4)] text-[13px] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)] transition-colors"
+          className={`transition-colors ${
+            a.registrace
+              ? "py-1.5 font-normal text-[13px] text-[var(--cream-60)] underline decoration-[var(--gold-25)] underline-offset-4 hover:text-[var(--gold)]"
+              : "inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-full border border-[rgba(245,230,208,0.4)] text-[13px] font-medium text-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--deep)]"
+          }`}
         >
-          <KalendarPlus className="w-3.5 h-3.5" />
+          {!a.registrace && <KalendarPlus className="w-3.5 h-3.5" />}
           Přidat do kalendáře
         </a>
       </span>

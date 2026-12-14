@@ -110,11 +110,12 @@ export function ArchivTeaser() {
 
           <Karta href="/akce" kicker="Kalendář akcí" nazev="Kam se vydat naživo" odkaz="Akce">
             {pin && (
-              <Link
-                href={`/akce?den=${prvniDen(pin)}`}
-                className="group/pin pointer-events-auto block rounded-[4px] border border-[rgba(216,53,42,0.5)] px-4 pt-3.5 pb-4 hover:border-[rgba(216,53,42,0.9)] transition-colors"
+              /* Celý lístek vede na detail v kalendáři (odkaz přes plochu), tlačítko nad ním rovnou na registraci. */
+              <div
+                className="group/pin pointer-events-auto relative rounded-[4px] border border-[rgba(216,53,42,0.5)] px-4 pt-3.5 pb-4 hover:border-[rgba(216,53,42,0.9)] transition-colors"
                 style={{ background: ZARE }}
               >
+                <Link href={`/akce?den=${prvniDen(pin)}`} aria-label={pin.nazev} className="absolute inset-0 rounded-[4px]" />
                 <span className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[3px] uppercase" style={{ color: KORAL }}>
                     <Spendlik className="w-3 h-3" />
@@ -136,7 +137,17 @@ export function ArchivTeaser() {
                     <span className="text-[13px] text-[var(--cream-60)]">{mistoCas(pin)}</span>
                   </span>
                 </span>
-              </Link>
+                {pin.registrace && (
+                  <a
+                    href={pin.registrace}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative mt-3.5 flex items-center justify-center w-full px-5 py-2 rounded-full bg-[var(--cream)] text-[14px] font-semibold text-[var(--deep)] hover:bg-[var(--gold)] transition-colors"
+                  >
+                    Zaregistrovat se
+                  </a>
+                )}
+              </div>
             )}
             <ul className="list-none p-0 m-0">
               {akce.map((a) => {
