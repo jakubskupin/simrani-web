@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Marcellus } from "next/font/google";
 import { frauncesKurziva, greatVibes } from "../poukaz/fonty";
+import { PoslatTip } from "./PoslatTip";
 
 /* Vánoční newsletter „Tři dárky. Jeden je pro vás“ jako stránka (Jakub 10. 12. 2026, pen.dev rám 70-1).
    Neindexuje se, není v sitemapě a nikde na webu na ni nevede odkaz.
@@ -36,6 +37,7 @@ const DROBNE = "m-0 text-[13px] leading-[1.6] text-[var(--cream-60)]";
 const PILULKA = "block w-full rounded-full px-5 py-[15px] text-center text-[15px] font-semibold transition-colors";
 const ZLATA = `${PILULKA} bg-[var(--gold)] text-[var(--deep)] hover:bg-[var(--cream)]`;
 const OBRYS = `${PILULKA} border border-[var(--gold)] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)]`;
+const ODKAZ = "underline decoration-[var(--gold)] decoration-1 underline-offset-[5px] transition-colors hover:text-[var(--gold)]";
 const NOVA_ZALOZKA = <span className="sr-only"> (otevře se v{NB}nové záložce)</span>;
 
 function Karta({
@@ -86,10 +88,17 @@ function Karta({
   );
 }
 
-function Bod({ children }: { children: React.ReactNode }) {
+/* Rozcestník jako odrážky v Markétině úvodu (Jakub 14. 12. 2026): kdo přijde pro dárek, nemusí projít slevu pro sebe. */
+const ROZCESTNIK = [
+  { kam: "#pro-vas", komu: "Pro vás", co: `Šimrání až o${NB}třetinu levněji, jako${NB}poděkování` },
+  { kam: "#pro-ni", komu: "Pro ni", co: `předplatné s${NB}kartou` },
+  { kam: "#pro-nej", komu: "Pro něj", co: "kurzy doteku" },
+];
+
+function Bod({ children, radek = false }: { children: React.ReactNode; radek?: boolean }) {
   return (
     <li className="flex gap-3.5">
-      <span aria-hidden className="mt-[12px] h-[1.5px] w-3 shrink-0 bg-[var(--gold)]" />
+      <span aria-hidden className={`${radek ? "mt-[22px]" : "mt-[12px]"} h-[1.5px] w-3 shrink-0 bg-[var(--gold)]`} />
       <span>{children}</span>
     </li>
   );
@@ -112,15 +121,24 @@ export default function Vanoce() {
             </span>
           </h1>
           <p className="m-0 text-[18px] leading-[1.6] text-[var(--cream)]">
-            Přátelé, mám pro vás Vánoční infoservis a{NB}tentokrát jsou to samé dárky. Jeden je pro vás, dva jsou tipy pod stromeček. Popořadě, ať v{NB}tom máme jasno.
+            Přátelé, mám pro vás Vánoční infoservis a{NB}tentokrát jsou to samé dárky. Jeden je pro vás, dva jsou tipy pod stromeček. Popořadě, ať v{NB}tom máme jasno:
           </p>
+          <ul className="m-0 -mt-3 flex list-none flex-col p-0 text-[17px] leading-[1.45]">
+            {ROZCESTNIK.map((r) => (
+              <Bod key={r.kam} radek>
+                <a href={r.kam} className="group block py-2.5">
+                  <span className={`font-semibold ${ODKAZ} group-hover:text-[var(--gold)]`}>{r.komu}</span>: {r.co}
+                </a>
+              </Bod>
+            ))}
+          </ul>
           <div className="flex items-center gap-3">
             <Image src="/poukaz/marketa-dekuje.jpg" alt="Markéta Fáberová" width={44} height={44} className="h-11 w-11 rounded-full border border-[var(--gold-25)] object-cover" />
             <span className="text-[14px] text-[var(--cream-60)]">Markéta</span>
           </div>
         </section>
 
-        <section aria-labelledby="darek-prvni" className={`${ODSAZENI} flex flex-col gap-[22px] bg-[var(--wine-bg)] py-[52px]`}>
+        <section id="pro-vas" aria-labelledby="darek-prvni" className={`${ODSAZENI} flex flex-col gap-[22px] bg-[var(--wine-bg)] py-[52px]`}>
           <p className={`${KICKER} text-[var(--gold)]`}>Dárek první</p>
           <h2 id="darek-prvni" className={H2}>
             Šimrání až o{NB}třetinu levněji
@@ -155,7 +173,7 @@ export default function Vanoce() {
           <p className={DROBNE}>Sleva platí jen na předplatné pro vás. Dárek s{NB}kódem a{NB}kartou je o{NB}kousek níž, za plnou cenu.</p>
         </section>
 
-        <section aria-labelledby="darek-druhy">
+        <section id="pro-ni" aria-labelledby="darek-druhy">
           <Link href="/poukaz" aria-label="Darovat předplatné Šimrání" className="block">
             <Image src="/poukaz/hero/foto-1440.jpg" alt="Dárkové předplatné Šimrání převázané stuhou na zabalených dárcích" width={1440} height={810} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
           </Link>
@@ -166,25 +184,28 @@ export default function Vanoce() {
             </h2>
             <ul className={`${TEXT} flex list-none flex-col gap-2.5 p-0`}>
               <Bod>Předplatné Šimrání na půl roku nebo na rok. Přes 300{NB}dílů o{NB}vztazích a{NB}intimitě.</Bod>
-              <Bod>Vybere téma, který jí udělá radost, a{NB}to se napíše na kartu.</Bod>
+              <Bod>
+                <Link href="/poukaz#temata" className={ODKAZ}>
+                  Vybere téma
+                </Link>
+                , který jí udělá radost, a{NB}to se napíše na kartu.
+              </Bod>
               <Bod>Kód přijde e-mailem a{NB}kartu vytiskne doma na A4, klidně až na Štědrej den.</Bod>
             </ul>
             <p className="m-0 font-headline text-[21px] leading-[1.3]">
               Půl roku 1{NB}488{NB}Kč, rok 2{NB}976{NB}Kč
             </p>
-            <div className="flex flex-col gap-3">
-              <Link href="/poukaz" className={ZLATA}>
-                Darovat předplatné
-              </Link>
-              <Link href="/poukaz#temata" className={OBRYS}>
-                Vybrat téma
-              </Link>
+            <Link href="/poukaz" className={ZLATA}>
+              Darovat předplatné
+            </Link>
+            <div className="mt-3 flex flex-col gap-3.5">
+              <p className={TEXT}>Čtete to vy a{NB}dárek byste chtěly dostat? Mrk{NB}mrk.</p>
+              <PoslatTip className={OBRYS} />
             </div>
-            <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">Čtete to vy a{NB}dárek byste chtěly dostat? Přepošlete mu tenhle e-mail. Mrk mrk.</p>
           </div>
         </section>
 
-        <section aria-labelledby="darek-treti" className="bg-[#2A0711] text-[#F6DCEF]">
+        <section id="pro-nej" aria-labelledby="darek-treti" className="bg-[#2A0711] text-[#F6DCEF]">
           <a href={SCHOOL_PASS} target="_blank" rel="sponsored noopener noreferrer" aria-label="Podívat se na School Pass (otevře se v nové záložce)" className="block">
             <Image src="/vanoce/pavline-masaz.jpg" alt="Pavline Kan při masáži" width={1000} height={700} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
           </a>
@@ -230,7 +251,7 @@ export default function Vanoce() {
           </p>
           <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">
             P.{NB}S. Kdyby něco nešlo nebo jste si nevěděli rady, odpovězte mi na tenhle e-mail nebo mi napište na Instagram{" "}
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-[var(--cream)] underline decoration-[var(--gold)] decoration-1 underline-offset-[5px] transition-colors hover:text-[var(--gold)]">
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={`${ODKAZ} text-[var(--cream)]`}>
               @marketa_faberova
               {NOVA_ZALOZKA}
             </a>
