@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    // Stránka pro média a její obrázky mimo vyhledávače (Jakub 14. 12. 2026)
+    return ["/pro-media", "/pro-media/:soubor*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }));
+  },
   async redirects() {
     return [
       { source: encodeURI("/šol"), destination: "/sol", permanent: false },
