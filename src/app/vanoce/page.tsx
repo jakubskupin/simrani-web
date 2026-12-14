@@ -4,14 +4,14 @@ import Link from "next/link";
 import { Marcellus } from "next/font/google";
 import { frauncesKurziva, greatVibes } from "../poukaz/fonty";
 
-/* Návrh vánočního newsletteru „Tři dárky. Jeden je pro vás“ (Jakub 10. 12. 2026, pen.dev rám 70-1).
-   Stránka je náhled pro Markétu: neindexuje se, není v sitemapě a nikde na webu na ni nevede odkaz.
+/* Vánoční newsletter „Tři dárky. Jeden je pro vás“ jako stránka (Jakub 10. 12. 2026, pen.dev rám 70-1).
+   Neindexuje se, není v sitemapě a nikde na webu na ni nevede odkaz.
    Sleva z Forendors je tu dárek čtenáři (předplatné na vlastní účet, platí se měsíčně), dárkové předplatné
    s kódem zůstává na /poukaz za plnou cenu. Text prošla Markéta 14. 12. 2026 (Google dokument „textová korektura“).
    Třetí dárek je partnerská reklama (Markéta má ze School Passu provizi), proto štítek a rel="sponsored". */
 
 const TITLE = "Tři dárky. Jeden je pro vás";
-const DESC = "Návrh vánočního dopisu Šimrání: předplatné až o třetinu levněji a dva tipy pod stromeček.";
+const DESC = "Vánoční dopis Šimrání: předplatné až o třetinu levněji a dva tipy pod stromeček.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Šimrání`,
@@ -25,6 +25,7 @@ const NB = " ";
 const PROMO_PULROK = "https://www.forendors.cz/simrani.cz/promo/PSMTFhP7";
 const PROMO_ROK = "https://www.forendors.cz/simrani.cz/promo/4DtFCGtW";
 const SCHOOL_PASS = "https://schoolpass.dotknisejeho.cz/simrani";
+const INSTAGRAM = "https://ig.me/m/marketa_faberova";
 
 const KURZIVA = { fontFamily: "var(--font-fraunces-it), var(--font-fraunces), serif", fontStyle: "italic" } as const;
 const ODSAZENI = "px-6 sm:px-10";
@@ -97,10 +98,6 @@ function Bod({ children }: { children: React.ReactNode }) {
 export default function Vanoce() {
   return (
     <main className={`${frauncesKurziva.variable} ${greatVibes.variable} min-h-screen bg-[#120710] font-body text-[var(--cream)] sm:py-10`}>
-      <p className="m-0 mx-auto max-w-[600px] px-6 py-4 text-center text-[12px] leading-[1.5] text-[var(--cream-35)] sm:px-0 sm:pt-0">
-        Návrh vánočního newsletteru. Stránka je neveřejná, vyhledávače ji nevidí.
-      </p>
-
       <article className="mx-auto max-w-[600px] overflow-hidden bg-[var(--deep)] sm:rounded-[4px] sm:border sm:border-[var(--gold-10)]">
         <header className={`${ODSAZENI} flex items-center justify-between border-b border-[var(--gold-10)] py-7`}>
           <span className="font-headline text-[26px] leading-none">Šimrání</span>
@@ -159,7 +156,9 @@ export default function Vanoce() {
         </section>
 
         <section aria-labelledby="darek-druhy">
-          <Image src="/poukaz/hero/foto-1440.jpg" alt="Dárkové předplatné Šimrání převázané stuhou na zabalených dárcích" width={1440} height={810} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
+          <Link href="/poukaz" aria-label="Darovat předplatné Šimrání" className="block">
+            <Image src="/poukaz/hero/foto-1440.jpg" alt="Dárkové předplatné Šimrání převázané stuhou na zabalených dárcích" width={1440} height={810} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
+          </Link>
           <div className={`${ODSAZENI} flex flex-col gap-5 pb-14 pt-11`}>
             <p className={`${KICKER} text-[var(--gold)]`}>Dárek druhý</p>
             <h2 id="darek-druhy" className={H2}>
@@ -186,7 +185,9 @@ export default function Vanoce() {
         </section>
 
         <section aria-labelledby="darek-treti" className="bg-[#2A0711] text-[#F6DCEF]">
-          <Image src="/vanoce/pavline-masaz.jpg" alt="Pavline Kan při masáži" width={1000} height={700} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
+          <a href={SCHOOL_PASS} target="_blank" rel="sponsored noopener noreferrer" aria-label="Podívat se na School Pass (otevře se v nové záložce)" className="block">
+            <Image src="/vanoce/pavline-masaz.jpg" alt="Pavline Kan při masáži" width={1000} height={700} sizes="(min-width: 640px) 600px, 100vw" className="block h-auto w-full" />
+          </a>
           <div className={`${ODSAZENI} flex flex-col gap-5 pb-14 pt-11`}>
             <div className="flex items-center gap-3">
               <p className={`${KICKER} text-[#E19CD5]`}>Dárek třetí</p>
@@ -228,13 +229,14 @@ export default function Vanoce() {
             Markéta
           </p>
           <p className="m-0 text-[14px] leading-[1.6] text-[var(--cream-60)]">
-            P.{NB}S. Kdyby něco nešlo nebo jste si nevěděli rady, odpovězte mi na tenhle e-mail. Nekoušu, maximálně odpovím se zpožděním.
+            P.{NB}S. Kdyby něco nešlo nebo jste si nevěděli rady, odpovězte mi na tenhle e-mail nebo mi napište na Instagram{" "}
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-[var(--cream)] underline decoration-[var(--gold)] decoration-1 underline-offset-[5px] transition-colors hover:text-[var(--gold)]">
+              @marketa_faberova
+              {NOVA_ZALOZKA}
+            </a>
+            . Nekoušu, maximálně odpovím se zpožděním.
           </p>
         </section>
-
-        <footer className={`${ODSAZENI} border-t border-[var(--gold-10)] pb-8 pt-[22px]`}>
-          <p className="m-0 text-[12px] leading-[1.6] text-[var(--cream-35)]">Tenhle dopis vám chodí, protože odebíráte novinky Šimrání. Odhlásit se</p>
-        </footer>
       </article>
     </main>
   );
