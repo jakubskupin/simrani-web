@@ -44,9 +44,12 @@ export default function ProMediaPage() {
           Šimrání
         </Link>
         <article id="zprava" className="mt-12 [&_p]:mb-5">
-          <p>Milá redakce Českých podcastů,</p>
+          <p>Dobrý den,</p>
           <p>
-            dnešní doba umožňuje s&nbsp;obsahem různě experimentovat a&nbsp;já zkouším hledat cesty, jak dostat k&nbsp;lidem a&nbsp;prodat i&nbsp;starší, ale pořád hodnotné díly za paywallem. Intimita a&nbsp;vztahy jsou nadčasová témata, takže rozhovor z&nbsp;roku 2021 má pořád co říct. Vznikla z&nbsp;toho Abeceda intimity a&nbsp;najdete ji na <O na="https://simrani.cz/intimita">simrani.cz/intimita</O>.
+            v&nbsp;podcastu Šimrání mluvím s&nbsp;hosty o&nbsp;intimitě, sexu a&nbsp;vztazích. Teď z&nbsp;něj vznikla Abeceda intimity: wiki, kde si lidé vyberou téma a&nbsp;rovnou vidí, co si k&nbsp;němu pustit. Najdete ji na <O na="https://simrani.cz/intimita">simrani.cz/intimita</O>.
+          </p>
+          <p>
+            Experimentuju tak s&nbsp;obsahem a&nbsp;hledám cesty, jak dostat k&nbsp;lidem a&nbsp;prodat i&nbsp;starší, ale pořád hodnotné díly za paywallem. Témata jsou nadčasová, takže rozhovor z&nbsp;roku 2021 má pořád co říct.
           </p>
 
           <h1 className="font-headline font-normal text-[38px] sm:text-[50px] leading-[1.08] mt-12 mb-6 text-balance">Přes 300&nbsp;dílů, ve kterých se dá konečně hledat</h1>
