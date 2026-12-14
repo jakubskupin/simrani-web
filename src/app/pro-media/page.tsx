@@ -67,11 +67,11 @@ export default function ProMediaPage() {
           <p>
             <strong className="font-semibold">Vědí, na koho se obrátit.</strong> <O na="https://simrani.cz/host">Přes 40&nbsp;hostů</O> tu má svůj medailonek: terapeutky, lektoři, masérky, lékařka i&nbsp;advokátka.
           </p>
-          <p>Abeceda je zdarma a&nbsp;bez registrace. Celé díly si pak Šimrači, jak svým posluchačům říkám, pustí s&nbsp;předplatným na Forendors.</p>
+          <p>Abeceda je zdarma a&nbsp;bez registrace. Celé díly si pak posluchači pustí s&nbsp;předplatným na Forendors.</p>
 
           <h2 className={H2}>Z&nbsp;nahrávek k&nbsp;syntéze vhledů</h2>
           <p>
-            AI díly postupně přepisuje, hledá v&nbsp;nich, kdo kde o&nbsp;čem mluví, a&nbsp;pomáhá mi skládat články k&nbsp;jednotlivým tématům. Zatím jich je pět, podívejte se třeba na <O na="https://simrani.cz/intimita/enm">ENM a&nbsp;otevřené vztahy</O> (zrovna tenhle se některým lidem začal objevovat na prvním místě v&nbsp;Přehledu od AI na Googlu). Citace jsou doslovné a&nbsp;u&nbsp;každé je číslo dílu a&nbsp;čas, takže se dá dohledat. Pořád je to zkušební provoz a&nbsp;ladím za pochodu.
+            Z&nbsp;nahrávek postupně vznikají přepisy, v&nbsp;nich se dá dohledat, kdo kde o&nbsp;čem mluví, a&nbsp;z&nbsp;toho se skládají články k&nbsp;jednotlivým tématům. Zatím jich je pět, podívejte se třeba na <O na="https://simrani.cz/intimita/enm">ENM a&nbsp;otevřené vztahy</O> (zrovna tenhle se některým lidem začal objevovat na prvním místě v&nbsp;přehledu, který Google ukazuje nad výsledky). Citace jsou doslovné a&nbsp;u&nbsp;každé je číslo dílu a&nbsp;čas, takže se dá dohledat. Pořád je to zkušební provoz a&nbsp;ladím za pochodu.
           </p>
           <Obrazek soubor="4-jak-to-vzniklo.jpg" w={2048} h={1365} alt="Cesta od 316 dílů přes přepis k doslovné citaci s minutou" />
 
