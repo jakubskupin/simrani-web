@@ -14,10 +14,23 @@ import { PoslatTip } from "./PoslatTip";
 const TITLE = "Tři dárky. Jeden je pro vás";
 const DESC = "Vánoční dopis Šimrání: předplatné až o třetinu levněji a dva tipy pod stromeček.";
 
+// Náhled při sdílení 74-2 z pen.dev (Jakub 14. 12. 2026), zdroj navrhy-poukazy/74-og-vanoce/og-74-2.png.
+const OG = { url: "/og-vanoce.jpg", width: 1200, height: 630, alt: "Mám pro vás tři dárky. Markéta, podcast Šimrání" };
+
 export const metadata: Metadata = {
   title: `${TITLE} | Šimrání`,
   description: DESC,
   robots: { index: false, follow: false },
+  openGraph: {
+    title: TITLE,
+    description: DESC,
+    url: "/vanoce",
+    type: "website",
+    locale: "cs_CZ",
+    siteName: "Šimrání",
+    images: [OG],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [OG.url] },
 };
 
 const marcellus = Marcellus({ weight: "400", subsets: ["latin", "latin-ext"], display: "swap" });
