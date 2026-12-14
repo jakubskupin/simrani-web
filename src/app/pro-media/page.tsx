@@ -96,7 +96,7 @@ export default function ProMediaPage() {
             <O na="mailto:marketa@simrani.cz">marketa@simrani.cz</O>
           </p>
           <hr className="my-10 border-[var(--gold-25)]" />
-          <p>Šimrání je podcast Markéty Fáberové o&nbsp;intimitě, sexu a&nbsp;vztazích. Vychází od června 2021 a&nbsp;je pro dospělé.</p>
+          <p>Šimrání je podcast Markéty Fáberové o&nbsp;intimitě, sexu a&nbsp;vztazích. Vychází od července 2021 a&nbsp;je pro dospělé.</p>
           <p>Abeceda intimity k&nbsp;14.&nbsp;12.&nbsp;2026: 316&nbsp;dílů, 45&nbsp;témat, 42&nbsp;hostů s&nbsp;medailonkem, 5&nbsp;článků se 170&nbsp;citacemi.</p>
         </article>
       </div>
