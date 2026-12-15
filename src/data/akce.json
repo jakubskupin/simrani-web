@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-14T20:37",
+ "aktualizovano": "2026-12-16T00:25",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,8 +7,9 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "ok",
-   "pocet": 72
+   "stav": "chyba",
+   "chyba": "HTTP 403, server openresty/1.31.1.1 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200)",
+   "pocet": 70
   },
   {
    "id": "akd",
@@ -3216,6 +3217,20 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
    "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-03-15",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Jam - (Choze)",
+   "od": "2027-03-15T20:00",
+   "do": "2027-03-15T23:00",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
    "temata": [
     "shibari"
    ]
