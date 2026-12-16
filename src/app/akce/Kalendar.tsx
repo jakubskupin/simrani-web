@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type Akce, DNY, DRUH, akci, casAkce, datumKratce as datum, denTydne, dnesPraha, hodina, kdy, pondeli, posledniDen, posun, prvniDen } from "@/lib/akce";
-import { Jmeli, KORAL, KalendarPlus, Spendlik, ZARE, odpocet } from "@/components/pripichnuto";
+import { Jmeli, KORAL, KalendarPlus, Spendlik, ZARE, ZmenaMista, odpocet } from "@/components/pripichnuto";
 
 /* Kalendář akcí: měsíc s vyznačeným běžícím týdnem, listování po měsících, pod ním seznam.
    Jediný filtr jsou témata, tedy pojmy Abecedy intimity (#shibari sejde Subspace, Alive i Dianu Veru).
@@ -394,6 +394,7 @@ function PripichnutaPolozka({ a, dnes }: { a: Akce; dnes: string }) {
         </span>
         <span className="font-headline font-light text-[22px] md:text-[23px] leading-[1.15] text-[var(--cream)]">{a.nazev}</span>
         {a.veta && <span className="text-[14px] leading-[1.45] text-[var(--cream-60)]">{a.veta}</span>}
+        {a.zmena && <ZmenaMista text={a.zmena} className="my-1 md:self-start" />}
         <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[13px] text-[var(--cream-60)]">
           <span className="hidden md:inline-flex items-center gap-1" style={{ color: KORAL }}>
             <Spendlik className="w-[11px] h-[11px]" />

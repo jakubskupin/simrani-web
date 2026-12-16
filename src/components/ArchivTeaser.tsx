@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import data from "@/data/archiv.json";
 import { DETAIL, HOSTE_LITE } from "@/lib/archiv";
 import { AKCE, DNY, datumKratce, denTydne, dnesPraha, mistoCas, pripichnuta, prvniDen } from "@/lib/akce";
-import { Jmeli, KORAL, Spendlik, ZARE } from "@/components/pripichnuto";
+import { Jmeli, KORAL, Spendlik, ZARE, ZmenaMista } from "@/components/pripichnuto";
 import { Odpocet } from "@/components/Odpocet";
 
 /* Sekce na homepage pod „Nejnovější epizody“: Od poslechu k doteku, návrh 20A (Jakub 29. 11. 2026).
@@ -137,6 +137,7 @@ export function ArchivTeaser() {
                     <span className="text-[13px] text-[var(--cream-60)]">{mistoCas(pin)}</span>
                   </span>
                 </span>
+                {pin.zmena && <ZmenaMista text={pin.zmena} className="mt-3.5" />}
                 {pin.registrace && (
                   <a
                     href={pin.registrace}

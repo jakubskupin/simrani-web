@@ -1,5 +1,5 @@
 import { type Akce, casAkce, denTydne, prvniDen } from "@/lib/akce";
-import { Hodiny, Jmeli, KORAL, KalendarPlus, MistoNaMape, Spendlik, ZARE_PRUH } from "@/components/pripichnuto";
+import { Hodiny, Jmeli, KORAL, KalendarPlus, MistoNaMape, Spendlik, ZARE_PRUH, ZmenaMista } from "@/components/pripichnuto";
 import { Odpocet } from "@/components/Odpocet";
 
 /* Pruh s připíchnutou akcí Šimrání nad filtrem kalendáře (návrh 27K, Jakub 3. 12. 2026).
@@ -34,6 +34,7 @@ export function PripichnutyPruh({ a, dnes }: { a: Akce; dnes: string }) {
           Připíchnuto · pořádá Šimrání
         </span>
         <h2 className="m-0 font-headline font-light text-[30px] md:text-[36px] leading-[1.08] text-[var(--cream)]">{a.nazev}</h2>
+        {a.zmena && <ZmenaMista text={a.zmena} className="mt-1 md:self-start md:text-[15px]" />}
         <ul className="list-none m-0 p-0 pt-1 flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.4]">
           <li className="flex items-start gap-2.5">
             <span className="shrink-0 mt-[3px]" style={{ color: KORAL }}><Hodiny className="w-4 h-4" /></span>

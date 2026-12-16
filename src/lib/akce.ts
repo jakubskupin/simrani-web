@@ -29,6 +29,8 @@ export type Akce = {
   adresa?: string;
   /** odkaz na mapu, vede na něj adresa */
   mapa?: string;
+  /** místo se změnilo až po zveřejnění: věta s omluvou, svítí u akce pod „Změna místa“ */
+  zmena?: string;
   /** přihlašovací formulář vlastní akce = hlavní tlačítko */
   registrace?: string;
 };

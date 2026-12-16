@@ -1,5 +1,5 @@
 {
-  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\", ulici do \"adresa\", odkaz na mapu do \"mapa\", přihlašovací formulář do \"registrace\" (jediné tlačítko). Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
+  "_poznamka": "Vlastní akce Šimrání. Píše se ručně, sběrač (scripts/akce/sber.mjs) tenhle soubor nepřepisuje. Čas neznáme = \"cely\": true a od bez času (T00:00). Místo doplnit do \"misto\" a \"mesto\", ulici do \"adresa\", odkaz na mapu do \"mapa\", přihlašovací formulář do \"registrace\" (jediné tlačítko). Když se místo změní až po zveřejnění, přepsat místo a do \"zmena\" napsat jednu větu s omluvou: ukáže se výrazně u akce pod nápisem Změna místa. Připíchnutá akce svítí na homepage i v /akce a den po skončení zmizí sama.",
   "akce": [
     {
       "id": "simrani-vanocni-setkani-2026",
@@ -7,10 +7,11 @@
       "nazev": "Vánoční setkání Šimrání",
       "veta": "Celý rok vám šimráme v uších. Teď se potkáme naživo.",
       "od": "2026-12-16T19:00",
-      "misto": "Restaurace U Kristiána",
-      "adresa": "Vltavská 787/8, Smíchov",
-      "mesto": "Praha 5",
-      "mapa": "https://www.google.com/maps/search/?api=1&query=Restaurace%20U%20Kristi%C3%A1na%2C%20Vltavsk%C3%A1%20787%2F8%2C%20150%2000%20Praha%205",
+      "misto": "Plzeňská restaurace Máchova",
+      "adresa": "Máchova 56/20, Vinohrady",
+      "mesto": "Praha 2",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Plze%C5%88sk%C3%A1%20restaurace%20M%C3%A1chova%2C%20M%C3%A1chova%2056%2F20%2C%20120%2000%20Praha%202",
+      "zmena": "Na poslední chvíli se přesouváme ze\u00a0Smíchova na\u00a0Vinohrady. Omlouváme\u00a0se.",
       "registrace": "https://forms.gle/2qxhsdUPVUMPUEdr8",
       "url": "/akce?den=2026-12-16",
       "typ": "setkani",

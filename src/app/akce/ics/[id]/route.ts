@@ -32,7 +32,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   if (!a) return new Response("Akce nenalezena", { status: 404 });
   const url = a.url.startsWith("/") ? WEB + a.url : a.url;
   const kde = [a.misto, a.adresa, a.mesto].filter(Boolean).join(", ");
-  const popis = [a.veta, kde ? null : "Místo a čas doplníme na simrani.cz/akce.", a.registrace ? `Registrace: ${a.registrace}` : null, url].filter(Boolean).join("\n");
+  const popis = [a.zmena ? `Změna místa. ${a.zmena}` : null, a.veta, kde ? null : "Místo a čas doplníme na simrani.cz/akce.", a.registrace ? `Registrace: ${a.registrace}` : null, url].filter(Boolean).join("\n");
   const kdy = a.cely
     ? [`DTSTART;VALUE=DATE:${den(prvniDen(a))}`, `DTEND;VALUE=DATE:${den(posun(posledniDen(a), 1))}`]
     : [`DTSTART;TZID=Europe/Prague:${cas(a.od)}`, ...(a.do ? [`DTEND;TZID=Europe/Prague:${cas(a.do)}`] : [])];

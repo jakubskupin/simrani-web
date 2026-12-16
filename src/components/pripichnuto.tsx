@@ -67,6 +67,16 @@ export function MistoNaMape({ className }: { className?: string }) {
   );
 }
 
+/** Upozornění, že se místo změnilo až po zveřejnění (pole „zmena“ v akce-vlastni.json).
+    Plná korálová, ať se nesplete s krémovým tlačítkem a nejde přehlédnout. */
+export function ZmenaMista({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <span role="note" className={`block rounded-[4px] px-3.5 py-2.5 text-[14px] leading-[1.4] text-[var(--deep)] ${className}`} style={{ background: KORAL }}>
+      <strong className="font-semibold">Změna místa.</strong> {text}
+    </span>
+  );
+}
+
 /** „za 13 dní“, „za 3 dny“, „zítra“, „dnes“; po akci nic. Data ve tvaru 2026-12-16. */
 export function odpocet(den: string, dnes: string) {
   const utc = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
