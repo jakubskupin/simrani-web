@@ -1,4 +1,4 @@
-# Kalendář akcí: jednou denně načte akce z webů pořadatelů (scripts/akce/zdroje.mjs)
+# Kalendář akcí: dvakrát denně načte akce z webů pořadatelů (scripts/akce/zdroje.mjs)
 # a při změně zapíše src/data/akce.json do main. Push do main = nasazení na Vercelu.
 # Když některý web neodpoví, kalendář drží jeho poslední známé termíny a běh skončí v pořádku
 # (výpadek je v přehledu běhu). Chybou skončí, jen když se nenačte ani jeden zdroj.
@@ -7,7 +7,10 @@ name: Kalendář akcí
 
 on:
   schedule:
-    - cron: "23 3 * * *" # denně 4:23 (zimní čas) nebo 5:23 (letní čas) pražského času
+    # 4:23 a 16:23 pražského času (v létě o hodinu později), GitHub starty posouvá i o hodiny.
+    # Dvakrát proto, že GitHub část běhů pouští ze serverů Amazonu (us-west-2) a odtud Subspace, Alive Dojo,
+    # Diana Vera a K.PSYCHO neodpovídají; druhý běh obvykle vyjde odjinud a termíny dožene.
+    - cron: "23 3,15 * * *"
   workflow_dispatch:
 
 permissions:

@@ -2,12 +2,6 @@
    Všechny časy držíme jako pražský čas „na hodinách“ ve tvaru 2026-12-05T18:00 (bez posunu),
    protože akce se konají v Česku a stránka je ukazuje přesně tak, jak je uvádí pořadatel. */
 
-import net from "node:net";
-
-/* Node dává při více adresách (IPv4 i IPv6) každé jen 250 ms na spojení. Ze serverů GitHubu na západě USA
-   to do Evropy nestačí a web, který běží, vypadá jako nedostupný (ETIMEDOUT, Diana Vera 14. a 15. 12. 2026). */
-net.setDefaultAutoSelectFamilyAttemptTimeout(4000);
-
 export const UA = "Mozilla/5.0 (compatible; kalendar-akci/1.0)";
 
 const pockej = (ms) => new Promise((r) => setTimeout(r, ms));

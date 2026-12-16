@@ -6,7 +6,7 @@
    AKCE_ROZBIT=tartaros node scripts/akce/sber.mjs --nanecisto   zkouška výpadku (víc zdrojů čárkou, vse = všechny)
 
    Pojistky: zdroj, který spadne nebo najednou nevrátí nic, si nechá poslední známé budoucí akce,
-   dostane stav „chyba“ a datum vypadekOd; zítra se zkusí znovu. Výpadek cizího webu je běžná věc, ne chyba
+   dostane stav „chyba“ a datum vypadekOd; další běh to zkusí znovu. Výpadek cizího webu je běžná věc, ne chyba
    sběrače, běh proto končí v pořádku a výpadek je jen v přehledu běhu. Chybou skončí, až když se nenačte
    ani jeden zdroj (pak je rozbitý sběrač nebo síť) a soubor zůstane, jak byl.
    Proběhlé akce se drží do začátku minulého měsíce, aby šlo listovat zpět. */

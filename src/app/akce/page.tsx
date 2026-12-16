@@ -116,7 +116,7 @@ export default function AkcePage() {
           <Kalendar akce={AKCE} poradatele={PORADATELE} temata={temata} veFiltru={[...veFiltru]} zminky={zminky} dnes={dnes} />
           <footer className="flex flex-col gap-2 pt-6 border-t border-[var(--gold-10)] text-[13px] leading-[1.6] text-[var(--cream-35)] max-w-[760px]">
             <p className="m-0">
-              Termíny se jednou denně načítají z webů pořadatelů:{" "}
+              Termíny se každý den načítají z webů pořadatelů:{" "}
               {ZDROJE.map((z, i) => (
                 <span key={z.id}>
                   {i > 0 && ", "}
