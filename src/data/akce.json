@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-16T00:25",
+ "aktualizovano": "2026-12-16T10:52",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,24 +7,22 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "chyba",
-   "chyba": "HTTP 403, server openresty/1.31.1.1 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200)",
-   "pocet": 70
+   "stav": "ok",
+   "pocet": 72
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 63
+   "pocet": 66
   },
   {
    "id": "dianavera",
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
+   "stav": "ok",
    "pocet": 8
   },
   {
@@ -41,7 +39,7 @@
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
    "stav": "ok",
-   "pocet": 25
+   "pocet": 31
   },
   {
    "id": "bdsmklub",
@@ -1461,6 +1459,21 @@
    "pozn": "oslava"
   },
   {
+   "id": "akd:bound-bodies-architect-c5",
+   "zdroj": "akd",
+   "nazev": "Bound Bodies Architect C5",
+   "od": "2026-12-19T10:30",
+   "do": "2026-12-19T18:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/bound-bodies-architect-c5",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "1600 Kč"
+  },
+  {
    "id": "subspace:88137-1752",
    "zdroj": "subspace",
    "nazev": "#1 Workshop Seznámení s provazy a Částečné závěsy",
@@ -1504,6 +1517,21 @@
     "shibari",
     "spanking"
    ]
+  },
+  {
+   "id": "akd:bound-bodies-architect-c6",
+   "zdroj": "akd",
+   "nazev": "Bound Bodies Architect C6",
+   "od": "2026-12-20T10:30",
+   "do": "2026-12-20T18:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/bound-bodies-architect-c6",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "1600 Kč"
   },
   {
    "id": "subspace:88137-1753",
@@ -1694,6 +1722,21 @@
    ]
   },
   {
+   "id": "akd:alive-rope-silvestr-2026",
+   "zdroj": "akd",
+   "nazev": "Alive Rope Silvestr 2026",
+   "od": "2026-12-31T00:00",
+   "cely": true,
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/alive-rope-silvestr-2026",
+   "typ": "party",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "300 Kč"
+  },
+  {
    "id": "dianavera:4165",
    "zdroj": "dianavera",
    "nazev": "Silvestr s Janou Goetzovou a Dianou Verou",
@@ -1705,20 +1748,9 @@
    "temata": [
     "shibari"
    ],
-   "cena": "1900 Kč"
-  },
-  {
-   "id": "akd:2tps245ham1buas9ud63a2qq9a@google.com-2026-12-31",
-   "zdroj": "akd",
-   "nazev": "Alive Ropes Silvestr",
-   "od": "2026-12-31T15:00",
-   "do": "2027-01-01T02:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "party",
-   "temata": [
-    "shibari"
+   "cena": "1900 Kč",
+   "stitky": [
+    "Mírně pokročilí"
    ]
   },
   {
@@ -1851,18 +1883,19 @@
    ]
   },
   {
-   "id": "akd:c4s3gd9n61gm4b9p6pijcb9k6coj6bb16kojabb56cp3ge326hhj0pb570@google.com-2027-01-07",
+   "id": "akd:how-suffering-shapes-aesthetic",
    "zdroj": "akd",
-   "nazev": "Večerní WS - How suffering shapes aesthetic (Matt)",
+   "nazev": "How suffering shapes aesthetic",
    "od": "2027-01-07T20:00",
    "do": "2027-01-07T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/how-suffering-shapes-aesthetic",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "subspace:86827-1652",
@@ -2022,18 +2055,19 @@
    ]
   },
   {
-   "id": "akd:4khvqrn3hvbl79ur9ia208kigt@google.com-2027-01-14",
+   "id": "akd:seznamovaci-vecer-leden-2027",
    "zdroj": "akd",
    "nazev": "Seznamovací večer",
    "od": "2027-01-14T20:00",
    "do": "2027-01-14T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/seznamovaci-vecer-leden-2027",
    "typ": "sraz",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "200 Kč"
   },
   {
    "id": "subspace:87293-1686",
@@ -2242,18 +2276,19 @@
    ]
   },
   {
-   "id": "akd:68omap9mckpmcb9pcop30b9k6hj34bb160p6abb66lhjiopgcks64cj46s@google.com-2027-01-21",
+   "id": "akd:agura-leden-2027",
    "zdroj": "akd",
-   "nazev": "Večerní WS - Agura (Turecký sed)",
+   "nazev": "AGURA - turecký sed",
    "od": "2027-01-21T20:00",
    "do": "2027-01-21T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/agura-leden-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-01-22",
@@ -2441,18 +2476,19 @@
    "pozn": "víkendový kurz"
   },
   {
-   "id": "akd:60rj6cb16li34b9mc8p6ab9k70pm4bb26gpjab9hcco3echi65j6ccho6k@google.com-2027-01-30",
+   "id": "akd:strappado-leden-2027",
    "zdroj": "akd",
-   "nazev": "Celodenní WS - Strappado",
+   "nazev": "Strappado",
    "od": "2027-01-30T10:30",
    "do": "2027-01-30T18:00",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/strappado-leden-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "1800 Kč"
   },
   {
    "id": "subspace:86826-1651",
@@ -2570,6 +2606,21 @@
    ]
   },
   {
+   "id": "subspace:89870-1899",
+   "zdroj": "subspace",
+   "nazev": "Vázání pro pokročilé: Experimentujeme s consentem",
+   "od": "2027-02-04T20:00",
+   "do": "2027-02-04T22:00",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-02-04-workshop-experimentujeme-consent/",
+   "typ": "workshop",
+   "temata": [
+    "shibari",
+    "konsent"
+   ]
+  },
+  {
    "id": "subspace:85767-1524",
    "zdroj": "subspace",
    "nazev": "Workshop Semenawa #1 plus: Deepening Skills",
@@ -2615,18 +2666,19 @@
    "pozn": "víkendový kurz"
   },
   {
-   "id": "akd:6sqj4dr16li3ibb4cpgjeb9k6timcb9o6ti3ab9l6osm4cpgc8p3ephk64@google.com-2027-02-06",
+   "id": "akd:celodenni-seznamovak-unor-2027",
    "zdroj": "akd",
-   "nazev": "Celodenní seznamovací WS pro nové zájemce. (technika, komunikace, bezpečnost, emoce, estetika...)",
+   "nazev": "Celodenní seznamovák",
    "od": "2027-02-06T10:30",
    "do": "2027-02-06T18:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/celodenni-seznamovak-unor-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "1200 Kč"
   },
   {
    "id": "umenimilovani:2027-02-07-https://www.umenimilovani.cz/transformace/",
@@ -2644,18 +2696,19 @@
    "pozn": "večerní workshop"
   },
   {
-   "id": "akd:61i3ao9j75ij8b9lc9hjab9kcli38bb16sp62b9m6cqjep9ic5i62c9m6s@google.com-2027-02-07",
+   "id": "akd:vazani-kamenu",
    "zdroj": "akd",
-   "nazev": "Celodenní WS - vázání kamenů",
+   "nazev": "Vázání kamenů",
    "od": "2027-02-07T10:30",
    "do": "2027-02-07T18:00",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/vazani-kamenu",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "1800 Kč"
   },
   {
    "id": "dianavera:4176",
@@ -2703,18 +2756,19 @@
    ]
   },
   {
-   "id": "akd:cpgj6ob5cko34b9m6ks34b9kc4s6ab9o60qmabb46dh32d9m74s3gd1o6o@google.com-2027-02-11",
+   "id": "akd:vazani-vlasu",
    "zdroj": "akd",
-   "nazev": "Večerní WS - Vázání vlasů v částečných závěsech",
+   "nazev": "Vázání vlasů",
    "od": "2027-02-11T20:00",
    "do": "2027-02-11T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/vazani-vlasu",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-02-12",
@@ -2822,19 +2876,18 @@
    ]
   },
   {
-   "id": "akd:c8p34db665i3ib9k68p6cb9k70s32b9p70r30b9l75j6achj6gp32o9p6c@google.com-2027-02-16",
+   "id": "akd:bound-bodies-architect-vecerni-ws-v4",
    "zdroj": "akd",
-   "nazev": "Bound Bodies Architect - série večerních WS",
+   "nazev": "Bound Bodies Architect - Večerní WS V.4",
    "od": "2027-02-16T20:00",
    "do": "2027-02-16T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/bound-bodies-architect-vecerni-ws-v4",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ],
-   "pozn": "série, 16 setkání"
+   ]
   },
   {
    "id": "bdsmklub:2552",
@@ -2851,18 +2904,33 @@
    ]
   },
   {
-   "id": "akd:60s64p9nc5ijabb175i3cb9k61gm6bb16tj3ib9m6kq66dho68oj2e1j64@google.com-2027-02-18",
-   "zdroj": "akd",
-   "nazev": "Večerní WS - Technické základy pro single riggery",
+   "id": "subspace:89871-1900",
+   "zdroj": "subspace",
+   "nazev": "Vázání pro pokročilé: Nimráme se ve strukturách",
    "od": "2027-02-18T20:00",
-   "do": "2027-02-18T22:30",
-   "misto": "Alive Kinbaku Dojo",
+   "do": "2027-02-18T22:00",
+   "misto": "Subspace studio",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://subspacestudio.cz/akce/2027-02-18-workshop-nimrani-struktury/",
    "typ": "workshop",
    "temata": [
     "shibari"
    ]
+  },
+  {
+   "id": "akd:technicke-zaklady-unor-2027",
+   "zdroj": "akd",
+   "nazev": "Technické základy",
+   "od": "2027-02-18T20:00",
+   "do": "2027-02-18T22:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/technicke-zaklady-unor-2027",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "900 Kč"
   },
   {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-02-19",
@@ -2978,18 +3046,19 @@
    ]
   },
   {
-   "id": "akd:c8rjaor3ckqjeb9k6osj8b9k6gp3cb9o6gojgb9l6oqjec1nc8sj4chmco@google.com-2027-02-27",
+   "id": "akd:4-roky-akd",
    "zdroj": "akd",
-   "nazev": "Oslava 4 roky AKD",
+   "nazev": "4 roky AKD",
    "od": "2027-02-27T15:00",
-   "do": "2027-02-27T23:55",
+   "do": "2027-02-27T24:00",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/4-roky-akd",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "300 Kč"
   },
   {
    "id": "spiritualkink:2027-02-27-Play & Pleasure Night",
@@ -3082,18 +3151,19 @@
    ]
   },
   {
-   "id": "akd:6cpj4cr671h66bb260sjeb9k6co38bb1chim8bb2clj64cb56thjad1gcc@google.com-2027-03-06",
+   "id": "akd:gote-breze-2027",
    "zdroj": "akd",
-   "nazev": "Celodenní WS - GOTE",
+   "nazev": "Gote",
    "od": "2027-03-06T10:30",
    "do": "2027-03-06T18:00",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/gote-breze-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "1800 Kč"
   },
   {
    "id": "subspace:88726-1812",
@@ -3110,18 +3180,19 @@
    ]
   },
   {
-   "id": "akd:74qm6dj66som4b9l6gpj4b9k64r64b9p6osm4b9j69i6adr660o6cphkcc@google.com-2027-03-07",
+   "id": "akd:foceni-shibari-pro-riggery-brezen-2027",
    "zdroj": "akd",
-   "nazev": "Celodenní WS Fotografujeme Shibari",
+   "nazev": "Focení Shibari pro riggery",
    "od": "2027-03-07T10:30",
    "do": "2027-03-07T18:00",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/foceni-shibari-pro-riggery-brezen-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "1800 Kč"
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-03-08",
@@ -3236,18 +3307,19 @@
    ]
   },
   {
-   "id": "akd:cgp64ohp60o66b9l6gom8b9kcoom2b9ocgo64b9n68qj2cj468p3echm6c@google.com-2027-03-18",
+   "id": "akd:alive-play-brezen-2027",
    "zdroj": "akd",
-   "nazev": "Večerní WS - Alive Play",
+   "nazev": "Alive Play",
    "od": "2027-03-18T20:00",
    "do": "2027-03-18T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/alive-play-brezen-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "akd:2jp9krabvhila11jludf4m7f5c@google.com-2027-03-19",
@@ -3330,6 +3402,35 @@
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
    "typ": "scena",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "umenimilovani:2027-03-21-https://www.umenimilovani.cz/seznamka-stesti/",
+   "zdroj": "umenimilovani",
+   "nazev": "Seznamka trochu jinak",
+   "od": "2027-03-21T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/seznamka-stesti/",
+   "typ": "workshop",
+   "temata": [
+    "randeni"
+   ],
+   "pozn": "večerní prožitkový seznamovací workshop"
+  },
+  {
+   "id": "akd:bound-bodies-architect-vikendove-ws-c4",
+   "zdroj": "akd",
+   "nazev": "Bound Bodies Architect - Víkendové WS - C.4",
+   "od": "2027-03-21T10:30",
+   "do": "2027-03-21T18:30",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/bound-bodies-architect-vikendove-ws-c4",
+   "typ": "workshop",
    "temata": [
     "shibari"
    ]
@@ -3438,18 +3539,19 @@
    ]
   },
   {
-   "id": "akd:3up2dc53ejvi1prbdpkreehh2e@google.com-2027-04-04",
+   "id": "akd:alive-kinbaku-festival-vol-4",
    "zdroj": "akd",
    "nazev": "Alive Kinbaku Festival Vol. 4",
-   "od": "2027-04-04T09:30",
-   "do": "2027-04-04T23:00",
+   "od": "2027-04-04T00:00",
+   "cely": true,
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/alive-kinbaku-festival-vol-4",
    "typ": "festival",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "3900 Kč"
   },
   {
    "id": "subspace:88141-1755",
@@ -3511,18 +3613,19 @@
    ]
   },
   {
-   "id": "akd:0fdo6b896i7icgsps6l96b8lca@google.com-2027-04-15",
+   "id": "akd:neck-rope-kontrola-dechu-a-vedomi-na-zemi-duben-2027",
    "zdroj": "akd",
-   "nazev": "Večerní WS - Neck Rope +",
+   "nazev": "Neck rope + kontrola dechu a vědomi - na zemi",
    "od": "2027-04-15T20:00",
    "do": "2027-04-15T22:30",
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
+   "url": "https://alivedojo.cz/neck-rope-kontrola-dechu-a-vedomi-na-zemi-duben-2027",
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "cena": "700 Kč"
   },
   {
    "id": "subspace:88891-1821",
@@ -3670,6 +3773,21 @@
    ]
   },
   {
+   "id": "umenimilovani:2027-05-09-https://www.umenimilovani.cz/seznamka-stesti/",
+   "zdroj": "umenimilovani",
+   "nazev": "Seznamka trochu jinak",
+   "od": "2027-05-09T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/seznamka-stesti/",
+   "typ": "workshop",
+   "temata": [
+    "randeni"
+   ],
+   "pozn": "večerní prožitkový seznamovací workshop"
+  },
+  {
    "id": "subspace:89375-1848",
    "zdroj": "subspace",
    "nazev": "#1 Workshop Seznámení s provazy a Částečné závěsy",
@@ -3788,6 +3906,21 @@
    ]
   },
   {
+   "id": "umenimilovani:2027-05-23-https://www.umenimilovani.cz/aromaterapie/",
+   "zdroj": "umenimilovani",
+   "nazev": "Aromaterapie – otevírání a léčení sedmi čaker",
+   "od": "2027-05-23T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/aromaterapie/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "zážitkový večer"
+  },
+  {
    "id": "subspace:88536-1799",
    "zdroj": "subspace",
    "nazev": "Prague Shibari Festival spring 2027",
@@ -3860,6 +3993,21 @@
    "temata": [
     "shibari"
    ]
+  },
+  {
+   "id": "umenimilovani:2027-06-06-https://www.umenimilovani.cz/transformace/",
+   "zdroj": "umenimilovani",
+   "nazev": "Transformace osobního stínu do životní síly a osobní svobody – úvodní večer",
+   "od": "2027-06-06T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/transformace/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "večerní workshop"
   },
   {
    "id": "akd:6goj6p9nc5hj8b9lc9hmab9kcdh64b9pcco62b9mckrjgd1n70s3eeb36g@google.com-2027-06-06",
@@ -4005,6 +4153,22 @@
    ]
   },
   {
+   "id": "umenimilovani:2027-08-21-https://www.umenimilovani.cz/ritual/",
+   "zdroj": "umenimilovani",
+   "nazev": "Rituál a transformace stínu – jednota, smrt a znovuzrození",
+   "od": "2027-08-21T00:00",
+   "do": "2027-08-24T23:59",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/ritual/",
+   "typ": "workshop",
+   "temata": [
+    "bdsm"
+   ],
+   "pozn": "vícedenní kurz"
+  },
+  {
    "id": "subspace:87961-1747",
    "zdroj": "subspace",
    "nazev": "Workshop Strappado",
@@ -4034,6 +4198,21 @@
     "masaz"
    ],
    "pozn": "profesionální výcvik - pátek od 18:00 až neděle do 18:00"
+  },
+  {
+   "id": "umenimilovani:2027-08-29-https://www.umenimilovani.cz/aromaterapie/",
+   "zdroj": "umenimilovani",
+   "nazev": "Aromaterapie – otevírání a léčení sedmi čaker",
+   "od": "2027-08-29T00:00",
+   "cely": true,
+   "misto": "Centrum Avati",
+   "mesto": "Praha",
+   "url": "https://www.umenimilovani.cz/aromaterapie/",
+   "typ": "workshop",
+   "temata": [
+    "tantra"
+   ],
+   "pozn": "zážitkový večer"
   },
   {
    "id": "umenimilovani:2027-09-04-https://www.umenimilovani.cz/ochutnejte-umeni-milovani/",

@@ -85,12 +85,10 @@ async function akd({ dnes, odDne, doDne }) {
   const { vyskyty, neumim } = rozvinIcs(parseIcs(ics), odDne, doDne, posunDne(dnes, 90));
   const verejne = neumim.filter((n) => !AKD_SOUKROME.test(n));
   if (verejne.length) console.warn(`  akd: opakování, které neumím rozvinout: ${verejne.join("; ")}`);
-  let vypsane = [];
-  try {
-    vypsane = await akdVypsane({ odDne });
-  } catch (e) {
-    console.warn(`  akd: stránku /akce se nepodařilo přečíst (${e.message}), beru jen kalendář`);
-  }
+  // Bez stránky /akce by tytéž akce dostaly jiný název i odkaz z kalendáře a druhý den se přehodily zpátky.
+  // Když nejde přečíst, ať spadne celý zdroj: sběrač nechá poslední známý stav.
+  const vypsane = await akdVypsane({ odDne });
+  if (!vypsane.length) throw new Error("na stránce /akce jsem nenašel žádnou vypsanou akci");
   const zKalendare = vyskyty
     .filter((v) => !AKD_SOUKROME.test(v.nazev))
     // Uzavřené série a kurzy: jen první setkání, pokračování se nedá navštívit samostatně.

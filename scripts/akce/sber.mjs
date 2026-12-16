@@ -3,11 +3,13 @@
 
    node scripts/akce/sber.mjs             načte zdroje; soubor přepíše jen při změně obsahu
    node scripts/akce/sber.mjs --nanecisto nic nezapíše, jen vypíše, co by se změnilo
-   node scripts/akce/sber.mjs --kontrola  nic nestahuje; skončí chybou, když má některý zdroj stav „chyba“
-   AKCE_ROZBIT=tartaros node scripts/akce/sber.mjs --nanecisto   zkouška výpadku jednoho zdroje
+   AKCE_ROZBIT=tartaros node scripts/akce/sber.mjs --nanecisto   zkouška výpadku (víc zdrojů čárkou, vse = všechny)
 
-   Pojistky: zdroj, který spadne nebo najednou nevrátí nic, si nechá poslední známé budoucí akce
-   a dostane stav „chyba“. Proběhlé akce se drží do začátku minulého měsíce, aby šlo listovat zpět. */
+   Pojistky: zdroj, který spadne nebo najednou nevrátí nic, si nechá poslední známé budoucí akce,
+   dostane stav „chyba“ a datum vypadekOd; zítra se zkusí znovu. Výpadek cizího webu je běžná věc, ne chyba
+   sběrače, běh proto končí v pořádku a výpadek je jen v přehledu běhu. Chybou skončí, až když se nenačte
+   ani jeden zdroj (pak je rozbitý sběrač nebo síť) a soubor zůstane, jak byl.
+   Proběhlé akce se drží do začátku minulého měsíce, aby šlo listovat zpět. */
 
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,11 +20,7 @@ const SOUBOR = fileURLToPath(new URL("../../src/data/akce.json", import.meta.url
 const args = new Set(process.argv.slice(2));
 const stare = existsSync(SOUBOR) ? JSON.parse(readFileSync(SOUBOR, "utf8")) : { zdroje: [], akce: [] };
 
-if (args.has("--kontrola")) {
-  const spatne = stare.zdroje.filter((z) => z.stav === "chyba");
-  for (const z of spatne) console.error(`✗ ${z.nazev}: ${z.chyba}`);
-  process.exit(spatne.length ? 1 : 0);
-}
+const rozbit = (process.env.AKCE_ROZBIT ?? "").split(",");
 
 const dnes = dnesPraha();
 const odDne = `${dnes.slice(0, 7)}-01`; // od začátku běžícího měsíce, ať je vidět i to, co už proběhlo
@@ -75,16 +73,23 @@ const vysledky = await Promise.all(
     const minule = stare.akce.filter((a) => a.zdroj === zdroj.id && !probehla(a));
     if (zdroj.pozastaveno) return { zdroj, akce: minule, stav: "pozastaveno", chyba: zdroj.pozastaveno };
     try {
-      if (process.env.AKCE_ROZBIT === zdroj.id) throw new Error("zkouška výpadku (AKCE_ROZBIT)");
+      if (rozbit.includes(zdroj.id) || rozbit.includes("vse")) throw new Error("zkouška výpadku (AKCE_ROZBIT)");
       const akce = (await zdroj.nacti({ dnes, odDne, doDne })).filter((a) => a.nazev && a.od).map((a) => uprav(zdroj, a)).filter((a) => konecDne(a) >= odDne && a.od.slice(0, 10) <= doDne);
       const budouci = akce.filter((a) => !probehla(a));
       if (!budouci.length && minule.length >= 5) throw new Error(`zdroj nevrátil žádnou budoucí akci, minule jich měl ${minule.length}`);
       return { zdroj, akce, stav: budouci.length ? "ok" : "prazdno" };
     } catch (e) {
-      return { zdroj, akce: minule, stav: "chyba", chyba: String(e.message ?? e).slice(0, 200) };
+      const vypadekOd = stare.zdroje.find((z) => z.id === zdroj.id)?.vypadekOd ?? dnes;
+      return { zdroj, akce: minule, stav: "chyba", chyba: String(e.message ?? e).slice(0, 200), vypadekOd };
     }
   }),
 );
+
+if (vysledky.every((v) => v.stav === "chyba" || v.stav === "pozastaveno")) {
+  for (const v of vysledky) console.error(`✗ ${v.zdroj.nazev}: ${v.chyba}`);
+  console.error("\nNenačetl se ani jeden zdroj, soubor nechávám, jak byl.");
+  process.exit(1);
+}
 
 // Sloučení: čerstvé akce + proběhlé z minula, které zdroje už neukazují.
 const podleId = new Map();
@@ -114,12 +119,12 @@ akce = akce
   .sort((a, b) => a.od.localeCompare(b.od) || ZDROJE.findIndex((z) => z.id === a.zdroj) - ZDROJE.findIndex((z) => z.id === b.zdroj) || a.nazev.localeCompare(b.nazev, "cs"))
   .filter((a) => (videne.has(klicDne(a)) ? false : videne.add(klicDne(a))));
 
-const zdroje = vysledky.map(({ zdroj, stav, chyba }) =>
-  cisti({ id: zdroj.id, nazev: zdroj.nazev, web: zdroj.web, host: zdroj.host, misto: zdroj.misto, stav, chyba, pocet: akce.filter((a) => a.zdroj === zdroj.id && !probehla(a)).length }),
+const zdroje = vysledky.map(({ zdroj, stav, chyba, vypadekOd }) =>
+  cisti({ id: zdroj.id, nazev: zdroj.nazev, web: zdroj.web, host: zdroj.host, misto: zdroj.misto, stav, chyba, vypadekOd, pocet: akce.filter((a) => a.zdroj === zdroj.id && !probehla(a)).length }),
 );
 
 // Zpráva o běhu.
-const radky = zdroje.map((z) => `| ${z.stav === "chyba" ? "✗" : z.stav === "prazdno" ? "–" : z.stav === "pozastaveno" ? "‖" : "✓"} | ${z.nazev} | ${z.pocet} | ${z.chyba ?? ""} |`);
+const radky = zdroje.map((z) => `| ${z.stav === "chyba" ? "✗" : z.stav === "prazdno" ? "–" : z.stav === "pozastaveno" ? "‖" : "✓"} | ${z.nazev} | ${z.pocet} | ${z.vypadekOd ? `od ${z.vypadekOd}: ` : ""}${z.chyba ?? ""} |`);
 const stareId = new Set(stare.akce.map((a) => a.id));
 const noveId = new Set(akce.map((a) => a.id));
 const pribylo = akce.filter((a) => !stareId.has(a.id));

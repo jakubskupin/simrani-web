@@ -65,7 +65,6 @@ export default function AkcePage() {
     },
     drobeckyLd([["Šimrání", "/"], ["Akce", "/akce"]]),
   ]);
-  const vypadky = ZDROJE.filter((z) => z.stav === "chyba");
   // Ve filtru jen témata s aspoň dvěma nadcházejícími akcemi, od nejčastějšího; u akce se ukážou všechna.
   const pocty = new Map<string, number>();
   for (const a of budouci) for (const t of a.temata ?? []) if (POJMY[t]) pocty.set(t, (pocty.get(t) ?? 0) + 1);
@@ -130,7 +129,6 @@ export default function AkcePage() {
             </p>
             <p className="m-0">
               Poslední změna {datumCz(AKTUALIZOVANO)}.
-              {vypadky.length > 0 && ` Dnes se nepodařilo načíst: ${vypadky.map((z) => z.nazev).join(", ")}. Ukazujeme poslední známé termíny.`}
             </p>
           </footer>
         </div>

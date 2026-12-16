@@ -32,7 +32,7 @@ export type Akce = {
   /** přihlašovací formulář vlastní akce = hlavní tlačítko */
   registrace?: string;
 };
-export type Zdroj = { id: string; nazev: string; web: string; host?: string; misto?: string; stav: string; pocet: number; chyba?: string };
+export type Zdroj = { id: string; nazev: string; web: string; host?: string; misto?: string; stav: string; pocet: number; chyba?: string; vypadekOd?: string };
 
 /* Vlastní akce Šimrání píše člověk do src/data/akce-vlastni.json (sběrač ho nepřepisuje).
    Ve stejný den jdou před akce ze sběrače: připíchnutá akce bez času má od „…T00:00“. */
