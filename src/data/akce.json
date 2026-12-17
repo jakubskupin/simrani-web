@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-17T11:10",
+ "aktualizovano": "2026-12-17T20:49",
  "zdroje": [
   {
    "id": "subspace",
@@ -62,7 +62,7 @@
    "web": "https://hellevents.cz/",
    "host": "mila-bugtcher",
    "stav": "ok",
-   "pocet": 2
+   "pocet": 3
   },
   {
    "id": "spiritualkink",
@@ -2784,6 +2784,20 @@
    ]
   },
   {
+   "id": "hellevents:2027-02-13-bit.ly-",
+   "zdroj": "hellevents",
+   "nazev": "bit.ly",
+   "od": "2027-02-13T00:00",
+   "cely": true,
+   "misto": "Tresor Club",
+   "mesto": "Praha",
+   "url": "https://bit.ly/AVAN26_CZ",
+   "typ": "party",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
    "id": "subspace:88722-1810",
    "zdroj": "subspace",
    "nazev": "Workshop Tough Love",
@@ -3042,7 +3056,8 @@
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "obsazeno": true
   },
   {
    "id": "akd:4-roky-akd",
@@ -3086,7 +3101,8 @@
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "obsazeno": true
   },
   {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-03-01",
