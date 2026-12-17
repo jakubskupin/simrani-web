@@ -3,10 +3,10 @@ import { LogoZpet, ZkusebniProvoz } from "@/components/ZkusebniProvoz";
 import { Footer } from "@/components/Footer";
 import { AbecedaPanel } from "../intimita/ArchivChrome";
 import { Kalendar, type Poradatel, type Tema, type Zminka } from "./Kalendar";
-import { AKCE, ZDROJE, AKTUALIZOVANO, akci, dnesPraha, hosteVAkci, posledniDen, pripichnuta } from "@/lib/akce";
+import { AKCE, ZDROJE, AKTUALIZOVANO, DRUH, akci, dnesPraha, hosteVAkci, posledniDen, pripichnuta, type Akce } from "@/lib/akce";
 import { PripichnutyPruh } from "./Pripichnuto";
 import archiv from "@/data/archiv.json";
-import { WEB, ldJson, seznamLd, drobeckyLd } from "@/lib/strukturovana";
+import { WEB, OBRAZEK, ldJson, seznamLd, drobeckyLd, sPasmem } from "@/lib/strukturovana";
 
 /* Kalendář akcí (živě a v indexu od 29. 11. 2026). Data přepisuje jednou denně sběrač scripts/akce/sber.mjs
    (GitHub Actions). Stránka se přegeneruje každou hodinu, aby „dnes“ a běžící týden seděly i bez nasazení. */
@@ -34,6 +34,56 @@ const POJMY = Object.fromEntries((archiv.oblasti as { pojmy: { slug: string; lab
 const ZEME: Record<string, string> = { Vídeň: "AT", Berlín: "DE" };
 const datumCz = (w: string) => `${+w.slice(8, 10)}. ${+w.slice(5, 7)}. ${w.slice(0, 4)}`;
 
+/* „1200 Kč“ → 1200. Cenu bereme jen od pořadatele; kde ji neuvádí, nabídka nese jen odkaz a dostupnost, nic nevymýšlíme. */
+const cenaKc = (cena?: string) => {
+  const m = cena?.replace(/\s/g, "").match(/^(\d+)Kč$/);
+  return m ? +m[1] : null;
+};
+
+/* Akce jako schema.org Event se vším, co Google u akcí chce (Search Console, 17. 12. 2026: chyběly offers, description,
+   image, performer, eventStatus). Účinkující = host Šimrání jmenovaný v názvu akce, jinak pořadatel. */
+function udalostLd(a: Akce) {
+  const z = a.zdroj === "simrani" ? { nazev: "Šimrání", web: WEB } : ZDROJE.find((x) => x.id === a.zdroj);
+  const url = a.url.startsWith("/") ? WEB + a.url : a.url;
+  const online = a.mesto === "online";
+  const lide = hosteVAkci(a, HOSTE);
+  const temata = (a.temata ?? []).map((t) => POJMY[t]).filter(Boolean);
+  const druh = a.pozn ?? DRUH[a.typ] ?? "akce";
+  const kde = online ? "online" : [a.misto, a.adresa, a.mesto].filter(Boolean).join(", ");
+  const description = [
+    a.veta,
+    `${druh[0].toUpperCase()}${druh.slice(1)}${temata.length ? ` (${temata.join(", ")})` : ""}${kde ? `, ${kde}` : ""}.`,
+    a.stitky?.length ? `${a.stitky.join(", ")}.` : null,
+    `Pořádá ${z?.nazev}.`,
+    a.cena ? `Cena ${a.cena}.` : null,
+  ].filter(Boolean).join(" ");
+  const cena = cenaKc(a.cena);
+  const datum = (w: string) => (a.cely ? w.slice(0, 10) : sPasmem(w));
+  const foto = lide.find((h) => h.foto)?.foto;
+  return {
+    "@type": "Event",
+    name: a.podtitul ? `${a.nazev}: ${a.podtitul}` : a.nazev,
+    description,
+    startDate: datum(a.od),
+    ...(a.do ? { endDate: datum(a.do) } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+    location: online
+      ? { "@type": "VirtualLocation", url }
+      : { "@type": "Place", name: a.misto ?? z?.nazev, address: { "@type": "PostalAddress", ...(a.adresa ? { streetAddress: a.adresa } : {}), addressLocality: a.mesto ?? "Praha", addressCountry: ZEME[a.mesto ?? ""] ?? "CZ" } },
+    image: foto ? WEB + foto : OBRAZEK,
+    organizer: { "@type": "Organization", name: z?.nazev, url: z?.web },
+    performer: lide.length ? lide.map((h) => ({ "@type": "Person", name: h.jmeno, url: `${WEB}/host/${h.slug}` })) : { "@type": "Organization", name: z?.nazev, url: z?.web },
+    offers: {
+      "@type": "Offer",
+      url: a.registrace ?? url,
+      availability: a.obsazeno ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+      ...(cena !== null ? { price: cena, priceCurrency: "CZK" } : {}),
+    },
+    url,
+  };
+}
+
 export default function AkcePage() {
   const dnes = dnesPraha();
   const pin = pripichnuta(dnes);
@@ -48,19 +98,7 @@ export default function AkcePage() {
       isPartOf: { "@type": "WebSite", name: "Šimrání", url: WEB },
       mainEntity: seznamLd(
         // Vlastní akce Šimrání bez místa do strukturovaných dat nepatří (Event bez místa je neúplný).
-        budouci.filter((a) => a.misto || a.zdroj !== "simrani").slice(0, 80).map((a) => {
-          const z = a.zdroj === "simrani" ? { nazev: "Šimrání", web: WEB } : ZDROJE.find((x) => x.id === a.zdroj);
-          return {
-            "@type": "Event",
-            name: a.podtitul ? `${a.nazev}: ${a.podtitul}` : a.nazev,
-            startDate: a.cely ? a.od.slice(0, 10) : a.od,
-            ...(a.do ? { endDate: a.do } : {}),
-            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-            location: { "@type": "Place", name: a.misto ?? z?.nazev, address: { "@type": "PostalAddress", ...(a.adresa ? { streetAddress: a.adresa } : {}), addressLocality: a.mesto ?? "Praha", addressCountry: ZEME[a.mesto ?? ""] ?? "CZ" } },
-            organizer: { "@type": "Organization", name: z?.nazev, url: z?.web },
-            url: a.url.startsWith("/") ? WEB + a.url : a.url,
-          };
-        }),
+        budouci.filter((a) => a.misto || a.zdroj !== "simrani").slice(0, 80).map(udalostLd),
       ),
     },
     drobeckyLd([["Šimrání", "/"], ["Akce", "/akce"]]),

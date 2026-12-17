@@ -8,7 +8,7 @@ import { ArchivBar, AbecedaPanel, ForendorsBox } from "../ArchivChrome";
 import { HACKY, DETAIL, ROKY, HOSTE_LITE, NAHLED, hacek, dilyHacku, stitekDilu, vazby, hostPodleJmena } from "@/lib/archiv";
 import { HostOdkaz } from "@/components/HostAvatar";
 import { prolinkuj } from "@/lib/prolinkovani";
-import { WEB, ldJson, epizodaLd, seznamLd, drobeckyLd, pocetDilu } from "@/lib/strukturovana";
+import { WEB, OBRAZEK, MARKETA, ldJson, epizodaLd, seznamLd, drobeckyLd, pocetDilu, sPasmem } from "@/lib/strukturovana";
 import { ClanekHlavicka, ClanekTelo, ClanekLideASouvisi, ClanekDily, ClanekKam, mluvci, kratkyNazev } from "./Clanek";
 import { MistaPruvodce, type MistoView } from "./MistaPruvodce";
 import { akceMista, akceTematu, datumKratce, prvniDen } from "@/lib/akce";
@@ -93,10 +93,11 @@ export default async function HacekPage({ params }: { params: Promise<{ slug: st
               description: cl.seo?.popis || cl.perex,
               url: WEB + cesta,
               inLanguage: "cs",
-              author: { "@type": "Person", name: "Markéta Fáberová" },
+              image: OBRAZEK,
+              author: MARKETA,
               publisher: { "@type": "Organization", name: "Šimrání", url: WEB },
-              ...(cl.seo?.publikovano ? { datePublished: cl.seo.publikovano } : {}),
-              dateModified: cl.aktualizovano,
+              ...(cl.seo?.publikovano ? { datePublished: sPasmem(cl.seo.publikovano) } : {}),
+              dateModified: sPasmem(cl.aktualizovano),
               articleSection: cl.sekce.map((s) => s.h2),
               citation: [
                 ...cl.opory.map((o) => ({ "@type": "Quotation", text: o.text, creator: { "@type": "Person", name: mluvci(o).jmeno }, url: o.odkaz })),

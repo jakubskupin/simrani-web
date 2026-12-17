@@ -9,6 +9,7 @@ import { SchoolPassBanner } from "@/components/partneri/SchoolPassBanner";
 import { DarekSkin, DarekSkinCtverec } from "@/components/darek-skin/DarekSkin";
 import { NejblizsiAkce } from "@/components/NejblizsiAkce";
 import { akceHosta, datumKratce, prvniDen } from "@/lib/akce";
+import { WEB, ldJson, drobeckyLd } from "@/lib/strukturovana";
 
 /* Kvůli bloku Nejbližší akce: stránka se přegeneruje každou hodinu, ať proběhlé akce nevisí do dalšího nasazení. */
 export const revalidate = 3600;
@@ -44,16 +45,18 @@ export default async function HostPage({ params }: { params: Promise<{ slug: str
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: h.jmeno,
-            description: h.kdo,
-            url: `https://simrani.cz/host/${h.slug}`,
-            image: h.foto ? `https://simrani.cz${h.foto}` : undefined,
-            sameAs: [h.web, h.instagram, ...(h.dalsi || []).map((x) => x.url)].filter(Boolean),
-            subjectOf: h.epizody.map((e) => ({ "@type": "PodcastEpisode", name: e.t, url: e.fo || undefined, partOfSeries: { "@type": "PodcastSeries", name: "Šimrání", url: "https://simrani.cz" } })),
-          }),
+          __html: ldJson([
+            {
+              "@type": "Person",
+              name: h.jmeno,
+              description: h.kdo,
+              url: `${WEB}/host/${h.slug}`,
+              image: h.foto ? `${WEB}${h.foto}` : undefined,
+              sameAs: [h.web, h.instagram, ...(h.dalsi || []).map((x) => x.url)].filter(Boolean),
+              subjectOf: h.epizody.map((e) => ({ "@type": "PodcastEpisode", name: e.t, url: e.fo || undefined, partOfSeries: { "@type": "PodcastSeries", name: "Šimrání", url: WEB } })),
+            },
+            drobeckyLd([["Šimrání", "/"], ["Hosté", "/host"], [h.jmeno, `/host/${h.slug}`]]),
+          ]),
         }}
       />
       <HostBar slug={h.slug} />

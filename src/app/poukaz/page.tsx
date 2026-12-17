@@ -31,6 +31,9 @@ export const metadata: Metadata = {
    produkt s cenami z hero, tři kroky generátoru a všech 30 témat karet s odkazem do Abecedy intimity. */
 const DILU = `přes ${Math.floor(archiv.epizody.length / 100) * 100} dílů`;
 const TEMATA = [...POUKAZY].sort(podlePoradi);
+/* Pro seznam témat v JSON-LD: jedna položka na stránku Abecedy. Dvě podoby téhož tématu (tantra 06 a 07, dirty talk 11 a 12)
+   vedou na stejnou stránku a Google u seznamu chce jedinečné adresy (Test rozšířených výsledků, 17. 12. 2026). */
+const TEMATA_STRANKY = [...TEMATA.reduce((m, p) => m.set(p.url, [...(m.get(p.url) ?? []), nazevTematu(p)]), new Map<string, string[]>())];
 const LD = ldJson([
   {
     "@type": "WebPage",
@@ -59,6 +62,25 @@ const LD = ldJson([
       availability: "https://schema.org/InStock",
       url: FORENDORS_DAR,
       seller: { "@type": "Organization", name: "Šimrání", url: WEB },
+      // Digitální dárek: kód přijde e-mailem hned po zaplacení, PDF se tiskne doma, nic se neposílá.
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "CZK" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "CZ" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+        },
+      },
+      // Podmínky Forendors (forendors.cz/vop, čteno 17. 12. 2026): u digitálního obsahu se kupující vzdává práva na odstoupení,
+      // protože souhlasí s dodáním před uplynutím lhůty. Reklamace vady platí dál podle VOP.
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "CZ",
+        returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        merchantReturnLink: "https://www.forendors.cz/vop",
+      },
     })),
   },
   {
@@ -76,8 +98,8 @@ const LD = ldJson([
   {
     "@type": "ItemList",
     name: "Témata dárkového předplatného Šimrání",
-    numberOfItems: TEMATA.length,
-    itemListElement: TEMATA.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: nazevTematu(p), url: `https://${p.url}` })),
+    numberOfItems: TEMATA_STRANKY.length,
+    itemListElement: TEMATA_STRANKY.map(([url, nazvy], i) => ({ "@type": "ListItem", position: i + 1, name: nazvy.join(" / "), url: `https://${url}` })),
   },
   drobeckyLd([
     ["Šimrání", "/"],
