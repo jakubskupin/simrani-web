@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-16T23:42",
+ "aktualizovano": "2026-12-17T11:10",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 72
+   "pocet": 71
   },
   {
    "id": "akd",
@@ -77,9 +77,7 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.kpsycho.cz/kalendar-akci/)",
-   "vypadekOd": "2026-12-16",
+   "stav": "prazdno",
    "pocet": 0
   },
   {
