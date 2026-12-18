@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-17T20:49",
+ "aktualizovano": "2026-12-18T10:52",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 71
+   "pocet": 77
   },
   {
    "id": "akd",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 15
+   "pocet": 14
   },
   {
    "id": "tartaros",
@@ -87,7 +87,7 @@
    "misto": "pisklata",
    "stav": "pozastaveno",
    "chyba": "web má ochranu proti robotům (Cloudflare), čeká na domluvu s pořadatelem",
-   "pocet": 1
+   "pocet": 0
   }
  ],
  "akce": [
@@ -2416,6 +2416,21 @@
    ]
   },
   {
+   "id": "subspace:89903-1901",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Jeden provaz a aktivní bottoming",
+   "od": "2027-01-28T20:00",
+   "do": "2027-01-28T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-01-29",
    "zdroj": "akd",
    "nazev": "Alive Rope Jam",
@@ -3224,6 +3239,21 @@
    ]
   },
   {
+   "id": "subspace:89903-1902",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Šum v provazech",
+   "od": "2027-03-11T20:00",
+   "do": "2027-03-11T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "akd:658v4gaqt21b7jr1js59fa5mgr@google.com-2027-03-11",
    "zdroj": "akd",
    "nazev": "Seznamovací večer",
@@ -3495,6 +3525,21 @@
    ]
   },
   {
+   "id": "subspace:89903-1903",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Vázat rychle a nespěchat",
+   "od": "2027-04-01T20:00",
+   "do": "2027-04-01T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "akd:1m1lgsdaffg46f1vot7gnpbkbb@google.com-2027-04-02",
    "zdroj": "akd",
    "nazev": "Alive Kinbaku Festival Vol. 4",
@@ -3729,6 +3774,21 @@
    ]
   },
   {
+   "id": "subspace:89903-1904",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Dark-style",
+   "od": "2027-04-22T20:00",
+   "do": "2027-04-22T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "akd:70qj4c1j6coj6bb1cdh32b9k6gsjgbb175j64bb4c8p36d9kcph6aohnc8@google.com-2027-04-24",
    "zdroj": "akd",
    "nazev": "Celodenní seznamovací WS pro nové zájemce. (technika, komunikace, bezpečnost, emoce, estetika...)",
@@ -3862,6 +3922,21 @@
    "pozn": "25. roční výcvik"
   },
   {
+   "id": "subspace:89903-1905",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Pohyb a flow v částečném závěsu",
+   "od": "2027-05-13T20:00",
+   "do": "2027-05-13T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "spiritualkink:2027-05-15-How to Play Workshop",
    "zdroj": "spiritualkink",
    "nazev": "How to Play Workshop",
@@ -3980,6 +4055,21 @@
    "pozn": "vícedenní kurz"
   },
   {
+   "id": "subspace:89903-1906",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Enzo 1-4",
+   "od": "2027-06-03T20:00",
+   "do": "2027-06-03T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
    "id": "umenimilovani:2027-06-05-https://www.umenimilovani.cz/erotika-barevnost-sexuality/",
    "zdroj": "umenimilovani",
    "nazev": "Erotika – poznejte všechny barvy sexuality",
@@ -4089,6 +4179,21 @@
    "misto": "Alive Kinbaku Dojo",
    "mesto": "Praha",
    "url": "https://alivedojo.cz/akce",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "subspace:89903-1907",
+   "zdroj": "subspace",
+   "nazev": "Nicolas ryu mini-ws & studijní skupina: Jeden provaz a aktivní bottoming",
+   "podtitul": "Komprese",
+   "od": "2027-06-24T20:00",
+   "do": "2027-06-24T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-01-28-nicolas-studijni-skupina/",
    "typ": "workshop",
    "temata": [
     "shibari"
