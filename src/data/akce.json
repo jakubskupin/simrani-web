@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-18T10:52",
+ "aktualizovano": "2026-12-18T20:52",
  "zdroje": [
   {
    "id": "subspace",
@@ -15,7 +15,7 @@
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 67
+   "pocet": 66
   },
   {
    "id": "dianavera",
@@ -23,7 +23,7 @@
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
    "stav": "ok",
-   "pocet": 8
+   "pocet": 9
   },
   {
    "id": "ardent",
@@ -1735,7 +1735,8 @@
    ],
    "cena": "1900 Kč",
    "stitky": [
-    "Mírně pokročilí"
+    "Mírně pokročilí",
+    "Začátečníci"
    ]
   },
   {
@@ -1914,8 +1915,8 @@
    "id": "dianavera:3593",
    "zdroj": "dianavera",
    "nazev": "Jak se váže srdce – prožitkový workshop shibari pro začátečníky",
-   "od": "2027-01-09T11:00",
-   "do": "2027-01-09T19:00",
+   "od": "2027-01-09T10:00",
+   "do": "2027-01-09T18:00",
    "mesto": "Praha",
    "url": "https://dianavera.com/event/9-1-2027-jak-se-vaze-srdce-prozitkovy-workshop-shibari-pro-zacatecniky/",
    "typ": "workshop",
@@ -1928,18 +1929,21 @@
    ]
   },
   {
-   "id": "dianavera:3599",
+   "id": "dianavera:4246",
    "zdroj": "dianavera",
-   "nazev": "Vidět a být viděn v provazech",
-   "od": "2027-01-10T10:00",
-   "do": "2027-01-10T18:00",
+   "nazev": "Jak se váže srdce – prožitkový workshop shibari pro začátečníky",
+   "od": "2027-01-10T11:00",
+   "do": "2027-01-10T19:00",
    "mesto": "Praha",
-   "url": "https://dianavera.com/event/videt-a-byt-viden/",
+   "url": "https://dianavera.com/event/10-1-2027-jak-se-vaze-srdce-prozitkovy-workshop-shibari-pro-zacatecniky/",
    "typ": "workshop",
    "temata": [
     "shibari"
    ],
-   "cena": "1800 Kč"
+   "cena": "1800 Kč",
+   "stitky": [
+    "Začátečníci"
+   ]
   },
   {
    "id": "subspace:309-577",
@@ -2725,23 +2729,6 @@
    "cena": "1800 Kč"
   },
   {
-   "id": "dianavera:4176",
-   "zdroj": "dianavera",
-   "nazev": "Večerní sraz: Shibari – JEN ženy",
-   "od": "2027-02-08T18:30",
-   "do": "2027-02-08T22:00",
-   "mesto": "Praha",
-   "url": "https://dianavera.com/event/8-2-2027-vecerni-sraz-shibari-jen-zeny/",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "700 Kč",
-   "stitky": [
-    "Jen ženy"
-   ]
-  },
-  {
    "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2027-02-08",
    "zdroj": "akd",
    "nazev": "Alive Rope Jam - (Choze)",
@@ -2767,6 +2754,23 @@
    "typ": "workshop",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "dianavera:4243",
+   "zdroj": "dianavera",
+   "nazev": "Večerní ochutnávka shibari: Svázané tělo – svobodná mysl",
+   "od": "2027-02-11T18:30",
+   "do": "2027-02-11T21:30",
+   "mesto": "Praha",
+   "url": "https://dianavera.com/event/11-2-2027-vecerni-ochutnavka-shibari-svazane-telo-svobodna-mysl/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "800 Kč",
+   "stitky": [
+    "Začátečníci"
    ]
   },
   {
@@ -2813,6 +2817,24 @@
    ]
   },
   {
+   "id": "dianavera:4240",
+   "zdroj": "dianavera",
+   "nazev": "Pevné základy shibari – kurz pro začínající",
+   "od": "2027-02-13T10:00",
+   "do": "2027-02-13T18:00",
+   "mesto": "Praha",
+   "url": "https://dianavera.com/event/13-2-2027-pevne-zaklady-shibari-kurz-pro-zacinajici/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "1800 Kč",
+   "stitky": [
+    "Začátečníci"
+   ],
+   "misto": "Alive Kinbaku Dojo"
+  },
+  {
    "id": "subspace:88722-1810",
    "zdroj": "subspace",
    "nazev": "Workshop Tough Love",
@@ -2821,20 +2843,6 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-02-13-tough-love/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:71h38e9h6cp6cb9i6pgj2b9k6hj6abb16os30b9l70o34db664r38c9ncg@google.com-2027-02-13",
-   "zdroj": "akd",
-   "nazev": "Celodenní WS - Diana Vera",
-   "od": "2027-02-13T11:00",
-   "do": "2027-02-13T19:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
    "typ": "workshop",
    "temata": [
     "shibari"
