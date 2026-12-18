@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { Nav } from "@/components/Nav";
-import { AnnouncementBarIG } from "@/components/AnnouncementBarIG";
 import { Hero } from "@/components/Hero";
 import { YouTube } from "@/components/YouTube";
 import { Testimonials } from "@/components/Testimonials";
@@ -17,8 +16,7 @@ import { DarekSekce } from "@/components/DarekSekce";
 export default function Home() {
   return (
     <>
-      {/* Dočasně od 30. 11. 2026 místo AnnouncementBarB (Konzultace): Instagram a Facebook zablokované, vede na /ig */}
-      <AnnouncementBarIG />
+      {/* Horní lišta o výpadku Instagramu (AnnouncementBarIG) sundaná 18. 12. 2026, na /ig vede dál patička */}
       <Nav />
       <main>
         <Hero />

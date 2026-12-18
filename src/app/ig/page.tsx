@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { AnimatedSection } from "@/components/AnimatedSection";
 
 /* Dočasná stránka od 30. 11. 2026: Meta zablokovala profily @simrani_podcast na Instagramu, Facebooku a Threads.
-   Vede sem lišta na homepage (AnnouncementBarIG) a patička. Po obnovení účtů přepnout na krátké „Jsme zpět“, adresa už koluje. */
+   Vede sem patička (lišta na homepage AnnouncementBarIG je od 18. 12. 2026 pryč). Po obnovení účtů přepnout na krátké „Jsme zpět“, adresa už koluje. */
 
 const FORENDORS = "https://www.forendors.cz/simrani.cz";
 const TITLE = "Instagram a Facebook Šimrání jsou dočasně nedostupné";

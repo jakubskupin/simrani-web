@@ -1,3 +1,5 @@
+import { VanocniNalepka } from "./VanocniNalepka";
+
 const heroStats = [
   { num: "200+", label: "Epizod" },
   { num: "4.6★", label: "Apple Podcasts" },
@@ -61,6 +63,8 @@ export function Hero() {
             "linear-gradient(to bottom, transparent 60%, #1A0A1480 75%, #1A0A14CC 85%, #1A0A14 95%)",
         }}
       />
+
+      <VanocniNalepka />
 
       {/* Content — mobile: sits in the dark faded area below photo */}
       <div className="absolute z-[2] left-5 md:left-16 top-[410px] md:top-[200px] w-[350px] md:w-[640px] flex flex-col gap-3.5 md:gap-4">
