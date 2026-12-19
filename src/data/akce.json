@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-18T20:52",
+ "aktualizovano": "2026-12-19T10:27",
  "zdroje": [
   {
    "id": "subspace",
@@ -15,7 +15,7 @@
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 66
+   "pocet": 65
   },
   {
    "id": "dianavera",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 14
+   "pocet": 13
   },
   {
    "id": "tartaros",
@@ -1424,8 +1424,7 @@
    "typ": "sraz",
    "temata": [
     "bdsm"
-   ],
-   "cena": "100 Kč"
+   ]
   },
   {
    "id": "umenimilovani:2026-12-19-https://www.umenimilovani.cz/zimni-slunovrat/",
