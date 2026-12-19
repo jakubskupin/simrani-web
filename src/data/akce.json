@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-19T10:27",
+ "aktualizovano": "2026-12-19T20:11",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,14 +7,18 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "HTTP 403, server nginx/1.31.9 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200) { \"me",
+   "vypadekOd": "2026-12-19",
    "pocet": 77
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://alivedojo.cz/akce)",
+   "vypadekOd": "2026-12-19",
    "pocet": 65
   },
   {
@@ -22,7 +26,9 @@
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
+   "vypadekOd": "2026-12-19",
    "pocet": 9
   },
   {
@@ -77,7 +83,9 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "prazdno",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.kpsycho.cz/kalendar-akci/)",
+   "vypadekOd": "2026-12-19",
    "pocet": 0
   },
   {
