@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-19T20:11",
+ "aktualizovano": "2026-12-20T10:36",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,29 +7,23 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "chyba",
-   "chyba": "HTTP 403, server nginx/1.31.9 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200) { \"me",
-   "vypadekOd": "2026-12-19",
-   "pocet": 77
+   "stav": "ok",
+   "pocet": 75
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: ETIMEDOUT (https://alivedojo.cz/akce)",
-   "vypadekOd": "2026-12-19",
-   "pocet": 65
+   "stav": "ok",
+   "pocet": 62
   },
   {
    "id": "dianavera",
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
-   "vypadekOd": "2026-12-19",
-   "pocet": 9
+   "stav": "ok",
+   "pocet": 11
   },
   {
    "id": "ardent",
@@ -60,7 +54,7 @@
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
    "stav": "ok",
-   "pocet": 2
+   "pocet": 1
   },
   {
    "id": "hellevents",
@@ -83,9 +77,7 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.kpsycho.cz/kalendar-akci/)",
-   "vypadekOd": "2026-12-19",
+   "stav": "prazdno",
    "pocet": 0
   },
   {
@@ -3537,6 +3529,40 @@
    "temata": [
     "bdsm",
     "playparty"
+   ]
+  },
+  {
+   "id": "dianavera:4257",
+   "zdroj": "dianavera",
+   "nazev": "BRNOtour 2027 Jak se (s)váže srdce – prožitkový workshop shibari pro začátečníky",
+   "od": "2027-03-28T11:00",
+   "do": "2027-03-28T19:00",
+   "mesto": "Brno",
+   "url": "https://dianavera.com/event/brnotour2027_jak_se_svaze_srdce/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "1800 Kč",
+   "stitky": [
+    "Začátečníci"
+   ]
+  },
+  {
+   "id": "dianavera:4262",
+   "zdroj": "dianavera",
+   "nazev": "BRNOtour 2027 Shibari session aneb Softskills od Diany",
+   "od": "2027-03-29T10:00",
+   "do": "2027-03-29T18:00",
+   "mesto": "Brno",
+   "url": "https://dianavera.com/event/softskills_od_diany/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "cena": "1800 Kč",
+   "stitky": [
+    "Mírně pokročilí"
    ]
   },
   {
