@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-20T10:36",
+ "aktualizovano": "2026-12-20T20:26",
  "zdroje": [
   {
    "id": "subspace",
@@ -14,7 +14,9 @@
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://alivedojo.cz/akce)",
+   "vypadekOd": "2026-12-20",
    "pocet": 62
   },
   {
@@ -22,7 +24,9 @@
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
+   "vypadekOd": "2026-12-20",
    "pocet": 11
   },
   {
@@ -45,7 +49,9 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.bdsmklub.cz/)",
+   "vypadekOd": "2026-12-20",
    "pocet": 13
   },
   {
