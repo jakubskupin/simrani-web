@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-22T11:31",
+ "aktualizovano": "2026-12-22T21:54",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 73
+   "pocet": 72
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 61
+   "pocet": 62
   },
   {
    "id": "dianavera",
@@ -1769,6 +1769,21 @@
    "obsazeno": true
   },
   {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-01-02",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-01-02T19:00",
+   "do": "2027-01-02T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
+  },
+  {
    "id": "subspace:309-42",
    "zdroj": "subspace",
    "nazev": "Pondělní Rope jam",
@@ -2508,20 +2523,6 @@
    "cena": "1800 Kč"
   },
   {
-   "id": "subspace:86826-1651",
-   "zdroj": "subspace",
-   "nazev": "Workshop Hypnóza",
-   "od": "2027-01-30T11:00",
-   "do": "2027-01-31T18:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2027-01-30-workshop-hypnoza/",
-   "typ": "workshop",
-   "temata": [
-    "hypnoza"
-   ]
-  },
-  {
    "id": "spiritualkink:2027-01-30-Play & Pleasure Night",
    "zdroj": "spiritualkink",
    "nazev": "Play & Pleasure Night",
@@ -2802,17 +2803,18 @@
    ]
   },
   {
-   "id": "hellevents:2027-02-13-bit.ly-",
+   "id": "hellevents:2027-02-13-Alterno Valentine 2027-",
    "zdroj": "hellevents",
-   "nazev": "bit.ly",
+   "nazev": "Alterno Valentine 2027",
    "od": "2027-02-13T00:00",
    "cely": true,
    "misto": "Tresor Club",
    "mesto": "Praha",
-   "url": "https://bit.ly/AVAN26_CZ",
+   "url": "https://valentine.alterno.cz/",
    "typ": "party",
    "temata": [
-    "bdsm"
+    "bdsm",
+    "playparty"
    ]
   },
   {
