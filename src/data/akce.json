@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-22T21:54",
+ "aktualizovano": "2026-12-23T11:30",
  "zdroje": [
   {
    "id": "subspace",
@@ -45,7 +45,9 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.bdsmklub.cz/)",
+   "vypadekOd": "2026-12-23",
    "pocet": 13
   },
   {
@@ -2621,6 +2623,20 @@
    "typ": "sraz",
    "temata": [
     "bdsm"
+   ]
+  },
+  {
+   "id": "subspace:89945-1908",
+   "zdroj": "subspace",
+   "nazev": "Provazové poprvé",
+   "od": "2027-02-04T19:00",
+   "do": "2027-02-04T22:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2027-02-04-provazove-poprve/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
    ]
   },
   {
