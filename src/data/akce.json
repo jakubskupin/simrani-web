@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-23T11:30",
+ "aktualizovano": "2026-12-23T21:48",
  "zdroje": [
   {
    "id": "subspace",
@@ -45,9 +45,7 @@
    "id": "bdsmklub",
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.bdsmklub.cz/)",
-   "vypadekOd": "2026-12-23",
+   "stav": "ok",
    "pocet": 13
   },
   {
