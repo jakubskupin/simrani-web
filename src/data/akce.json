@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-23T21:48",
+ "aktualizovano": "2026-12-24T11:43",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 72
+   "pocet": 70
   },
   {
    "id": "akd",
@@ -2635,21 +2635,6 @@
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89870-1899",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro pokročilé: Experimentujeme s consentem",
-   "od": "2027-02-04T20:00",
-   "do": "2027-02-04T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2027-02-04-workshop-experimentujeme-consent/",
-   "typ": "workshop",
-   "temata": [
-    "shibari",
-    "konsent"
    ]
   },
   {
