@@ -9,10 +9,11 @@ import { PoslatTip } from "./PoslatTip";
    Neindexuje se, není v sitemapě a nikde na webu na ni nevede odkaz.
    Sleva z Forendors je tu dárek čtenáři (předplatné na vlastní účet, platí se měsíčně), dárkové předplatné
    s kódem zůstává na /poukaz za plnou cenu. Text prošla Markéta 14. 12. 2026 (Google dokument „textová korektura“).
-   Třetí dárek je partnerská reklama (Markéta má ze School Passu provizi), proto štítek a rel="sponsored". */
+   Třetí dárek je partnerská reklama (Markéta má ze School Passu provizi), proto štítek a rel="sponsored".
+   Sleva platila do 24. 12. 2026, od 25. 12. je místo karet s promo odkazy jen informace, že skončila (Jakub 25. 12. 2026). */
 
 const TITLE = "Tři dárky. Jeden je pro vás";
-const DESC = "Vánoční dopis Šimrání: předplatné až o třetinu levněji a dva tipy pod stromeček.";
+const DESC = "Vánoční dopis Šimrání: dva tipy pod stromeček.";
 
 // Náhled při sdílení 74-2 z pen.dev (Jakub 14. 12. 2026), zdroj navrhy-poukazy/74-og-vanoce/og-74-2.png.
 const OG = { url: "/og-vanoce.jpg", width: 1200, height: 630, alt: "Mám pro vás tři dárky. Markéta, podcast Šimrání" };
@@ -36,8 +37,7 @@ export const metadata: Metadata = {
 const marcellus = Marcellus({ weight: "400", subsets: ["latin", "latin-ext"], display: "swap" });
 
 const NB = " ";
-const PROMO_PULROK = "https://www.forendors.cz/simrani.cz/promo/PSMTFhP7";
-const PROMO_ROK = "https://www.forendors.cz/simrani.cz/promo/4DtFCGtW";
+const FORENDORS = "https://www.forendors.cz/simrani.cz";
 const SCHOOL_PASS = "https://schoolpass.dotknisejeho.cz/simrani";
 const INSTAGRAM = "https://ig.me/m/marketa_faberova";
 
@@ -46,64 +46,15 @@ const ODSAZENI = "px-6 sm:px-10";
 const KICKER = "m-0 text-[11px] tracking-[2px] uppercase";
 const H2 = "m-0 font-headline font-normal text-[32px] sm:text-[36px] leading-[1.1]";
 const TEXT = "m-0 text-[16px] leading-[1.6]";
-const DROBNE = "m-0 text-[13px] leading-[1.6] text-[var(--cream-60)]";
 const PILULKA = "block w-full rounded-full px-5 py-[15px] text-center text-[15px] font-semibold transition-colors";
 const ZLATA = `${PILULKA} bg-[var(--gold)] text-[var(--deep)] hover:bg-[var(--cream)]`;
 const OBRYS = `${PILULKA} border border-[var(--gold)] text-[var(--gold)] hover:bg-[var(--gold)] hover:text-[var(--deep)]`;
 const ODKAZ = "underline decoration-[var(--gold)] decoration-1 underline-offset-[5px] transition-colors hover:text-[var(--gold)]";
 const NOVA_ZALOZKA = <span className="sr-only"> (otevře se v{NB}nové záložce)</span>;
 
-function Karta({
-  delka,
-  puvodne,
-  nove,
-  splatky,
-  usetri,
-  sleva,
-  tlacitko,
-  href,
-  hlavni = false,
-}: {
-  delka: string;
-  puvodne: string;
-  nove: string;
-  splatky: string;
-  usetri: string;
-  sleva: string;
-  tlacitko: string;
-  href: string;
-  hlavni?: boolean;
-}) {
-  return (
-    <div className={`flex flex-col gap-4 rounded-[4px] bg-[#3D0F1F] p-[22px] ${hlavni ? "border-2 border-[var(--gold)]" : "border border-[var(--gold-25)]"}`}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="text-[14px] text-[var(--cream-60)]">{delka}</span>
-          <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
-            <s className="pb-[7px] font-headline text-[20px] leading-none text-[var(--cream-60)]">{puvodne}</s>
-            <span className="whitespace-nowrap font-headline text-[40px] leading-none text-[var(--gold)] sm:text-[46px]">{nove}</span>
-          </div>
-        </div>
-        {hlavni ? (
-          <span className="shrink-0 rounded-full bg-[var(--gold)] px-4 py-2 font-headline text-[24px] leading-none text-[var(--deep)] sm:text-[28px]">{sleva}</span>
-        ) : (
-          <span className="shrink-0 rounded-full border border-[var(--gold)] px-3 py-[5px] text-[13px] font-semibold text-[var(--gold)]">{sleva}</span>
-        )}
-      </div>
-      <p className="m-0 text-[15px] leading-[1.5] text-[var(--cream)]">
-        {splatky}. <span className="block text-[var(--gold)]">{usetri}</span>
-      </p>
-      <a href={href} target="_blank" rel="noopener noreferrer" className={ZLATA}>
-        {tlacitko}
-        {NOVA_ZALOZKA}
-      </a>
-    </div>
-  );
-}
-
 /* Rozcestník jako odrážky v Markétině úvodu (Jakub 14. 12. 2026): kdo přijde pro dárek, nemusí projít slevu pro sebe. */
 const ROZCESTNIK = [
-  { kam: "#pro-vas", komu: "Pro vás", co: `Šimrání až o${NB}třetinu levněji, jako${NB}poděkování` },
+  { kam: "#pro-vas", komu: "Pro vás", co: `sleva platila do${NB}Štědrého dne` },
   { kam: "#pro-ni", komu: "Pro ni", co: `předplatné s${NB}kartou` },
   { kam: "#pro-nej", komu: "Pro něj", co: "kurzy doteku" },
 ];
@@ -154,36 +105,19 @@ export default function Vanoce() {
         <section id="pro-vas" aria-labelledby="darek-prvni" className={`${ODSAZENI} flex flex-col gap-[22px] bg-[var(--wine-bg)] py-[52px]`}>
           <p className={`${KICKER} text-[var(--gold)]`}>Dárek první</p>
           <h2 id="darek-prvni" className={H2}>
-            Šimrání až o{NB}třetinu levněji
+            Sleva platila do{NB}Štědrého dne
           </h2>
           <p className={TEXT}>
-            Děkuju, že Šimrání posloucháte. Bez vás bych si povídala sama se sebou, a{NB}to sice umím, ale není to ono. Do Štědrého dne pro vás mám předplatné levněji.
+            Děkuju, že Šimrání posloucháte. Bez vás bych si povídala sama se sebou, a{NB}to sice umím, ale není to ono.
           </p>
-          <Karta
-            delka="Půl roku"
-            puvodne={`1${NB}488${NB}Kč`}
-            nove={`1${NB}188${NB}Kč`}
-            splatky={`Platíte měsíčně, 6${NB}×${NB}198${NB}Kč`}
-            usetri={`Ušetříte 300${NB}Kč.`}
-            sleva={`−20${NB}%`}
-            tlacitko="Půl roku se slevou"
-            href={PROMO_PULROK}
-          />
-          <Karta
-            delka="Rok"
-            puvodne={`2${NB}976${NB}Kč`}
-            nove={`1${NB}992${NB}Kč`}
-            splatky={`Platíte měsíčně, 12${NB}×${NB}166${NB}Kč`}
-            usetri={`Ušetříte 984${NB}Kč.`}
-            sleva={`−33${NB}%`}
-            tlacitko="Rok se slevou"
-            href={PROMO_ROK}
-            hlavni
-          />
-          <p className={DROBNE}>
-            Je to předplatné pro vás, na váš účet na Forendors. Platí se kartou a{NB}zrušit jde kdykoli. Po půl roce nebo roce běží dál za 248{NB}Kč měsíčně. Odkazy fungují do 24.{NB}12.
+          <p className={TEXT}>
+            Předplatné pro sebe najdete dál na{" "}
+            <a href={FORENDORS} target="_blank" rel="noopener noreferrer" className={ODKAZ}>
+              Forendors
+              {NOVA_ZALOZKA}
+            </a>{" "}
+            za 248{NB}Kč měsíčně.
           </p>
-          <p className={DROBNE}>Sleva platí jen na předplatné pro vás. Dárek s{NB}kódem a{NB}kartou je o{NB}kousek níž, za plnou cenu.</p>
         </section>
 
         <section id="pro-ni" aria-labelledby="darek-druhy">
