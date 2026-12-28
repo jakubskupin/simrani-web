@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-27T20:53",
+ "aktualizovano": "2026-12-28T12:56",
  "zdroje": [
   {
    "id": "subspace",
@@ -53,8 +53,8 @@
    "nazev": "Tartaros",
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
-   "stav": "ok",
-   "pocet": 1
+   "stav": "prazdno",
+   "pocet": 0
   },
   {
    "id": "hellevents",
