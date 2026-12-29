@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-29T12:22",
+ "aktualizovano": "2026-12-29T22:52",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,28 +7,22 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "chyba",
-   "chyba": "HTTP 403, server nginx/1.31.9 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200) { \"me",
-   "vypadekOd": "2026-12-29",
-   "pocet": 69
+   "stav": "ok",
+   "pocet": 68
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: ETIMEDOUT (https://alivedojo.cz/akce)",
-   "vypadekOd": "2026-12-29",
-   "pocet": 64
+   "stav": "ok",
+   "pocet": 72
   },
   {
    "id": "dianavera",
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
-   "vypadekOd": "2026-12-29",
+   "stav": "ok",
    "pocet": 11
   },
   {
@@ -83,9 +77,7 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "chyba",
-   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.kpsycho.cz/kalendar-akci/)",
-   "vypadekOd": "2026-12-29",
+   "stav": "prazdno",
    "pocet": 0
   },
   {
@@ -1641,20 +1633,6 @@
    ]
   },
   {
-   "id": "subspace:89081-1837",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro každého: Strappado pro méně flexibilní",
-   "od": "2026-12-29T20:00",
-   "do": "2026-12-29T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-12-29-workshop-strappado/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
    "id": "umenimilovani:2026-12-30-https://www.umenimilovani.cz/silvestr-s-programem/",
    "zdroj": "umenimilovani",
    "nazev": "Silvestr s programem – magická oslava splněných přání",
@@ -1961,6 +1939,21 @@
    "cena": "1800 Kč",
    "stitky": [
     "Začátečníci"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-01-09",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-01-09T19:00",
+   "do": "2027-01-09T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
@@ -2343,16 +2336,17 @@
    ]
   },
   {
-   "id": "hellevents:2027-01-22-Rope Spirit 2027-Přednáška",
+   "id": "hellevents:2027-01-22-tickets.ropespirit.cz-Přednáška",
    "zdroj": "hellevents",
-   "nazev": "Rope Spirit 2027",
+   "nazev": "tickets.ropespirit.cz",
    "podtitul": "Přednáška",
    "od": "2027-01-22T19:00",
    "misto": "Studio Hell.cz",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "festival",
+   "typ": "scena",
    "temata": [
+    "bdsm",
     "shibari"
    ]
   },
@@ -2371,17 +2365,33 @@
    ]
   },
   {
-   "id": "hellevents:2027-01-23-Rope Spirit 2027-Shows",
+   "id": "hellevents:2027-01-23-tickets.ropespirit.cz-Shows",
    "zdroj": "hellevents",
-   "nazev": "Rope Spirit 2027",
+   "nazev": "tickets.ropespirit.cz",
    "podtitul": "Shows",
    "od": "2027-01-23T18:00",
    "misto": "P.M. club & cocktail music bar",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "festival",
+   "typ": "scena",
    "temata": [
+    "bdsm",
     "shibari"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-01-23",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alive Ropes)",
+   "od": "2027-01-23T19:00",
+   "do": "2027-01-23T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
@@ -2558,6 +2568,21 @@
    ]
   },
   {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-01-30",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-01-30T19:00",
+   "do": "2027-01-30T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
+  },
+  {
    "id": "umenimilovani:2027-01-31-https://www.umenimilovani.cz/seznamka-stesti/",
    "zdroj": "umenimilovani",
    "nazev": "Seznamka trochu jinak",
@@ -2719,6 +2744,21 @@
    "cena": "1200 Kč"
   },
   {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-02-06",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alive Ropes)",
+   "od": "2027-02-06T19:00",
+   "do": "2027-02-06T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
+  },
+  {
    "id": "umenimilovani:2027-02-07-https://www.umenimilovani.cz/transformace/",
    "zdroj": "umenimilovani",
    "nazev": "Transformace osobního stínu do životní síly a osobní svobody – úvodní večer",
@@ -2823,9 +2863,9 @@
    ]
   },
   {
-   "id": "hellevents:2027-02-13-Alterno Valentine 2027-",
+   "id": "hellevents:2027-02-13-valentine.alterno.cz-",
    "zdroj": "hellevents",
-   "nazev": "Alterno Valentine 2027",
+   "nazev": "valentine.alterno.cz",
    "od": "2027-02-13T00:00",
    "cely": true,
    "misto": "Tresor Club",
@@ -2867,6 +2907,21 @@
    "typ": "workshop",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-02-13",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-02-13T19:00",
+   "do": "2027-02-13T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
@@ -3043,6 +3098,21 @@
    "typ": "workshop",
    "temata": [
     "bdsm"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-02-20",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-02-20T19:00",
+   "do": "2027-02-20T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
@@ -3239,6 +3309,21 @@
    ]
   },
   {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-03-06",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-03-06T19:00",
+   "do": "2027-03-06T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
+   ]
+  },
+  {
    "id": "akd:foceni-shibari-pro-riggery-brezen-2027",
    "zdroj": "akd",
    "nazev": "Focení Shibari pro riggery",
@@ -3350,6 +3435,21 @@
    "typ": "workshop",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-03-13",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-03-13T19:00",
+   "do": "2027-03-13T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
@@ -3540,20 +3640,6 @@
    "pozn": "vícedenní kurz"
   },
   {
-   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2027-03-26",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam",
-   "od": "2027-03-26T18:00",
-   "do": "2027-03-27T00:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
    "id": "subspace:87451-1724",
    "zdroj": "subspace",
    "nazev": "Workshop Vázání okolo krku",
@@ -3579,6 +3665,21 @@
    "temata": [
     "bdsm",
     "playparty"
+   ]
+  },
+  {
+   "id": "akd:61h36d9ocosjcb9lcdi38b9kccpjib9ockrm2bb675gjgd1p64p3ep1mc8@google.com-2027-03-27",
+   "zdroj": "akd",
+   "nazev": "Alive Rope & Spank Jam (Alchymistka)",
+   "od": "2027-03-27T19:00",
+   "do": "2027-03-27T23:55",
+   "misto": "Alive Kinbaku Dojo",
+   "mesto": "Praha",
+   "url": "https://alivedojo.cz/akce",
+   "typ": "sraz",
+   "temata": [
+    "shibari",
+    "spanking"
    ]
   },
   {
