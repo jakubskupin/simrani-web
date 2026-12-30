@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-29T22:52",
+ "aktualizovano": "2026-12-30T11:58",
  "zdroje": [
   {
    "id": "subspace",
@@ -7,14 +7,18 @@
    "web": "https://subspacestudio.cz/",
    "host": "joan-von-brook",
    "misto": "subspace",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "HTTP 403, server nginx/1.31.9 (https://subspacestudio.cz/wp-json/ee/v4.8.36/events?where[Datetime.DTT_EVT_end][]=>&where[Datetime.DTT_EVT_end][]=2026-12-01T00:00:00&include=Datetime.*&limit=200) { \"me",
+   "vypadekOd": "2026-12-30",
    "pocet": 68
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://alivedojo.cz/akce)",
+   "vypadekOd": "2026-12-30",
    "pocet": 72
   },
   {
@@ -22,7 +26,9 @@
    "nazev": "Diana Vera",
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://dianavera.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2026-12-01)",
+   "vypadekOd": "2026-12-30",
    "pocet": 11
   },
   {
@@ -38,7 +44,9 @@
    "nazev": "Umění milování",
    "web": "https://www.umenimilovani.cz/kalendar-akci/",
    "host": "jan-komeda",
-   "stav": "ok",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: ETIMEDOUT (https://www.umenimilovani.cz/kalendar-akci/)",
+   "vypadekOd": "2026-12-30",
    "pocet": 31
   },
   {
@@ -77,7 +85,9 @@
    "nazev": "K.PSYCHO",
    "web": "https://www.kpsycho.cz/kalendar-akci/",
    "host": "zdenka-pospisilova",
-   "stav": "prazdno",
+   "stav": "chyba",
+   "chyba": "spojení selhalo: UND_ERR_CONNECT_TIMEOUT (https://www.kpsycho.cz/kalendar-akci/)",
+   "vypadekOd": "2026-12-30",
    "pocet": 0
   },
   {
@@ -2336,17 +2346,16 @@
    ]
   },
   {
-   "id": "hellevents:2027-01-22-tickets.ropespirit.cz-Přednáška",
+   "id": "hellevents:2027-01-22-Rope Spirit 2027-Přednáška",
    "zdroj": "hellevents",
-   "nazev": "tickets.ropespirit.cz",
+   "nazev": "Rope Spirit 2027",
    "podtitul": "Přednáška",
    "od": "2027-01-22T19:00",
    "misto": "Studio Hell.cz",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "scena",
+   "typ": "festival",
    "temata": [
-    "bdsm",
     "shibari"
    ]
   },
@@ -2365,17 +2374,16 @@
    ]
   },
   {
-   "id": "hellevents:2027-01-23-tickets.ropespirit.cz-Shows",
+   "id": "hellevents:2027-01-23-Rope Spirit 2027-Shows",
    "zdroj": "hellevents",
-   "nazev": "tickets.ropespirit.cz",
+   "nazev": "Rope Spirit 2027",
    "podtitul": "Shows",
    "od": "2027-01-23T18:00",
    "misto": "P.M. club & cocktail music bar",
    "mesto": "Praha",
    "url": "https://tickets.ropespirit.cz/",
-   "typ": "scena",
+   "typ": "festival",
    "temata": [
-    "bdsm",
     "shibari"
    ]
   },
@@ -2863,9 +2871,9 @@
    ]
   },
   {
-   "id": "hellevents:2027-02-13-valentine.alterno.cz-",
+   "id": "hellevents:2027-02-13-Alterno Valentine 2027-",
    "zdroj": "hellevents",
-   "nazev": "valentine.alterno.cz",
+   "nazev": "Alterno Valentine 2027",
    "od": "2027-02-13T00:00",
    "cely": true,
    "misto": "Tresor Club",
