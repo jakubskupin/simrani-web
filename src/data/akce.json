@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-30T22:29",
+ "aktualizovano": "2026-12-31T12:18",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 68
+   "pocet": 67
   },
   {
    "id": "akd",
