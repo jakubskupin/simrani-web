@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-31T22:27",
+ "aktualizovano": "2027-01-01T12:30",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,14 +8,14 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 67
+   "pocet": 69
   },
   {
    "id": "akd",
    "nazev": "Alive Kinbaku Dojo",
    "web": "https://alivedojo.cz/akce",
    "stav": "ok",
-   "pocet": 72
+   "pocet": 70
   },
   {
    "id": "dianavera",
@@ -23,7 +23,7 @@
    "web": "https://dianavera.com/workshopy/",
    "host": "diana-vera",
    "stav": "ok",
-   "pocet": 11
+   "pocet": 10
   },
   {
    "id": "ardent",
@@ -46,7 +46,7 @@
    "nazev": "BDSM klub",
    "web": "https://www.bdsmklub.cz/",
    "stav": "ok",
-   "pocet": 13
+   "pocet": 12
   },
   {
    "id": "tartaros",
@@ -92,566 +92,6 @@
  ],
  "akce": [
   {
-   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-02",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - (Choze)",
-   "od": "2026-11-02T20:00",
-   "do": "2026-11-02T23:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "pisklata:https://pisklata.cz/kecy-praha-2026-11/",
-   "zdroj": "pisklata",
-   "nazev": "Kecy v kleci: Plácneme si na to!",
-   "od": "2026-11-03T00:00",
-   "cely": true,
-   "mesto": "Praha",
-   "url": "https://pisklata.cz/kecy-praha-2026-11/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ]
-  },
-  {
-   "id": "subspace:89018-1825",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro každého: Nimráme se v uzlech",
-   "od": "2026-11-03T20:00",
-   "do": "2026-11-03T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-03-workshop-uzly/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:88367-1777",
-   "zdroj": "subspace",
-   "nazev": "Nicolas ryu mini-ws & studijní skupina: Nezávislé provazy",
-   "podtitul": "Gyaku ashi 1 a 2",
-   "od": "2026-11-05T20:00",
-   "do": "2026-11-05T22:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-09-24-nicolas-ryu/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89095-1838",
-   "zdroj": "subspace",
-   "nazev": "Subspace mini-festival",
-   "od": "2026-11-06T18:00",
-   "do": "2026-11-06T22:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-06-mini-festival/",
-   "typ": "festival",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-06",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam",
-   "od": "2026-11-06T18:00",
-   "do": "2026-11-07T00:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:ckqjio9jc8r6ab9kchi62b9kcgo64bb1corjeb9o74ojccpj6lgj0dj46k@google.com-2026-11-07",
-   "zdroj": "akd",
-   "nazev": "Celodenní WS - Jak (ne)dostat na zadek, Mike dom",
-   "od": "2026-11-07T10:30",
-   "do": "2026-11-07T18:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:88234-1771",
-   "zdroj": "subspace",
-   "nazev": "Workshop Predikamenty v částečných závěsech (Martin & Katka)",
-   "od": "2026-11-07T11:00",
-   "do": "2026-11-07T18:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-07-workshop-predikamenty/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:88187-1767",
-   "zdroj": "subspace",
-   "nazev": "Provazové poprvé",
-   "od": "2026-11-07T19:00",
-   "do": "2026-11-07T22:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-07-provazove-poprve/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-09",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - (Alive Ropes)",
-   "od": "2026-11-09T20:00",
-   "do": "2026-11-09T23:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89019-1826",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro každého: Jeden provaz, prožitek bez techniky (ichinawa)",
-   "od": "2026-11-10T20:00",
-   "do": "2026-11-10T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-10-workshop-ichinawa/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89023-1830",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro pokročilé: Monoblok do částečných závěsů",
-   "od": "2026-11-12T20:00",
-   "do": "2026-11-12T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-12-workshop-monoblok/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:4afqhmjhu6iippmsifo31s2ueq@google.com-2026-11-12",
-   "zdroj": "akd",
-   "nazev": "Večerní WS - Tenshi (Chicken Wings)",
-   "od": "2026-11-12T20:00",
-   "do": "2026-11-12T22:30",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-13",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - Diana Vera",
-   "od": "2026-11-13T18:00",
-   "do": "2026-11-14T00:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "dianavera:3581",
-   "zdroj": "dianavera",
-   "nazev": "Pevné základy shibari – kurz pro začínající",
-   "od": "2026-11-14T09:00",
-   "do": "2026-11-14T17:00",
-   "mesto": "Praha",
-   "url": "https://dianavera.com/event/pevne-zaklady-shibari-kurz-pro-zacinajici-13/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "1800 Kč",
-   "stitky": [
-    "Začátečníci"
-   ],
-   "misto": "Alive Kinbaku Dojo"
-  },
-  {
-   "id": "subspace:86289-1589",
-   "zdroj": "subspace",
-   "nazev": "Workshop Pohodlné závěsy (Nëya & Kameko)",
-   "od": "2026-11-14T11:00",
-   "do": "2026-11-15T18:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-14-workshop-pohodlne-zavesy/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:60pjaeb270s66bb274q32b9kcph6abb2c9gjib9i6dh3gohic8rmapb5cc@google.com-2026-11-14",
-   "zdroj": "akd",
-   "nazev": "Alive Rope & Spank Jam",
-   "od": "2026-11-14T19:00",
-   "do": "2026-11-14T23:55",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari",
-    "spanking"
-   ]
-  },
-  {
-   "id": "dianavera:3583",
-   "zdroj": "dianavera",
-   "nazev": "Dialog a Gote",
-   "od": "2026-11-15T11:00",
-   "do": "2026-11-15T19:00",
-   "mesto": "Praha",
-   "url": "https://dianavera.com/event/tantric-ropes-dialog-a-gote/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "1800 Kč",
-   "misto": "Alive Kinbaku Dojo"
-  },
-  {
-   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-16",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - (Choze)",
-   "od": "2026-11-16T20:00",
-   "do": "2026-11-16T23:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89080-1836",
-   "zdroj": "subspace",
-   "nazev": "Tying for everyone: Futomomo (ENG)",
-   "od": "2026-11-17T20:00",
-   "do": "2026-11-17T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-17-workshop-futomomo/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "pisklata:https://pisklata.cz/kecy-brno-2026-11/",
-   "zdroj": "pisklata",
-   "nazev": "Kecy v kleci: Máme se rádi – jinak",
-   "od": "2026-11-19T00:00",
-   "cely": true,
-   "mesto": "Brno",
-   "url": "https://pisklata.cz/kecy-brno-2026-11/",
-   "typ": "sraz",
-   "temata": [
-    "bdsm"
-   ]
-  },
-  {
-   "id": "subspace:89024-1831",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro pokročilé: Gunslinger, boční úvaz do závěsu",
-   "od": "2026-11-19T20:00",
-   "do": "2026-11-19T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-19-workshop-gunslinger/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-20",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam",
-   "od": "2026-11-20T18:00",
-   "do": "2026-11-21T00:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "pisklata:https://pisklata.cz/pribehy-neresti-2026-post/",
-   "zdroj": "pisklata",
-   "nazev": "Příběhy neřesti: Vlastním perem",
-   "od": "2026-11-21T00:00",
-   "cely": true,
-   "mesto": "Praha",
-   "url": "https://pisklata.cz/pribehy-neresti-2026-post/",
-   "typ": "scena",
-   "temata": [
-    "bdsm"
-   ]
-  },
-  {
-   "id": "subspace:87118-1674",
-   "zdroj": "subspace",
-   "nazev": "Workshop Spicy by Kurogami and Shiawase",
-   "od": "2026-11-21T10:00",
-   "do": "2026-11-22T18:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-21-workshop-spicy/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "obsazeno": true
-  },
-  {
-   "id": "subspace:86899-1663",
-   "zdroj": "subspace",
-   "nazev": "Shibari Night Spicy edition – Kurogami & Shiawase, Lukáš & Kačka",
-   "od": "2026-11-21T20:00",
-   "do": "2026-11-21T23:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-21-shibari-night/",
-   "typ": "scena",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-23",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - (Choze)",
-   "od": "2026-11-23T20:00",
-   "do": "2026-11-23T23:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:89078-1834",
-   "zdroj": "subspace",
-   "nazev": "Vázání pro každého: Postelové vázání",
-   "od": "2026-11-24T20:00",
-   "do": "2026-11-24T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-24-workshop-postelove-vazani/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:88367-1778",
-   "zdroj": "subspace",
-   "nazev": "Nicolas ryu mini-ws & studijní skupina: Nezávislé provazy",
-   "podtitul": "Ma'ai",
-   "od": "2026-11-26T20:00",
-   "do": "2026-11-26T22:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-09-24-nicolas-ryu/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:69i3ecj2c8o68b9p6gom2b9k61gjgbb16co3ab9oc8pjep336sq38c9l6s@google.com-2026-11-26",
-   "zdroj": "akd",
-   "nazev": "Večerní WS - Technické základy pro single riggery",
-   "od": "2026-11-26T20:00",
-   "do": "2026-11-26T22:30",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "umenimilovani:2026-11-27-https://www.umenimilovani.cz/transformace-2/",
-   "zdroj": "umenimilovani",
-   "nazev": "Transformace stínu do životní síly a osobní svobody",
-   "od": "2026-11-27T00:00",
-   "do": "2026-11-30T23:59",
-   "cely": true,
-   "misto": "Petřiny",
-   "mesto": "Praha",
-   "url": "https://www.umenimilovani.cz/transformace-2/",
-   "typ": "workshop",
-   "temata": [
-    "bdsm"
-   ],
-   "pozn": "vícedenní kurz"
-  },
-  {
-   "id": "akd:0fejh7jeho03iq7maheppvcpco@google.com-2026-11-27",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam",
-   "od": "2026-11-27T18:00",
-   "do": "2026-11-28T00:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "subspace:88119-1749",
-   "zdroj": "subspace",
-   "nazev": "Série přednášek Konsent a jeho překročení",
-   "podtitul": "Přednáška 2: Když se to stane: první okamžiky po incidentu",
-   "od": "2026-11-27T19:00",
-   "do": "2026-11-27T22:00",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-10-23-prednaska-konsent/",
-   "typ": "scena",
-   "temata": [
-    "konsent"
-   ]
-  },
-  {
-   "id": "ardent:2026-11-28-OnTheEdge Vídeň",
-   "zdroj": "ardent",
-   "nazev": "OnTheEdge Vídeň",
-   "podtitul": "vystoupení, přednáška, workshopy",
-   "od": "2026-11-28T00:00",
-   "cely": true,
-   "misto": "Palais Auersperg",
-   "mesto": "Vídeň",
-   "url": "https://www.ontheedge.club/",
-   "typ": "scena",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
-   "id": "akd:bound-bodies-architect-c3-listopad-2026",
-   "zdroj": "akd",
-   "nazev": "Bound Bodies Architect C3",
-   "od": "2026-11-28T10:30",
-   "do": "2026-11-28T18:30",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/bound-bodies-architect-c3-listopad-2026",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "1600 Kč"
-  },
-  {
-   "id": "subspace:86823-1641",
-   "zdroj": "subspace",
-   "nazev": "Workshop Kinbaku I",
-   "od": "2026-11-28T11:00",
-   "do": "2026-11-29T19:30",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-28-workshop-kinbaku/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "obsazeno": true
-  },
-  {
-   "id": "bdsmklub:2345",
-   "zdroj": "bdsmklub",
-   "nazev": "Letem světem: LIMITY A HRANICE",
-   "od": "2026-11-28T17:00",
-   "do": "2026-11-29T01:00",
-   "misto": "Ateliér BDSM klubu",
-   "mesto": "Praha",
-   "url": "https://www.bdsmklub.cz/?event=2345",
-   "typ": "sraz",
-   "temata": [
-    "bdsm",
-    "konsent"
-   ]
-  },
-  {
-   "id": "akd:bound-bodies-architect-c4-listopad-2026",
-   "zdroj": "akd",
-   "nazev": "Bound Bodies Architect C4",
-   "od": "2026-11-29T10:30",
-   "do": "2026-11-29T18:30",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/bound-bodies-architect-c4-listopad-2026",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "1600 Kč"
-  },
-  {
-   "id": "akd:6j8559u1q7tqui2hg4ahs881mv@google.com-2026-11-30",
-   "zdroj": "akd",
-   "nazev": "Alive Rope Jam - (Choze)",
-   "od": "2026-11-30T20:00",
-   "do": "2026-11-30T23:00",
-   "misto": "Alive Kinbaku Dojo",
-   "mesto": "Praha",
-   "url": "https://alivedojo.cz/akce",
-   "typ": "sraz",
-   "temata": [
-    "shibari"
-   ]
-  },
-  {
    "id": "pisklata:https://pisklata.cz/kecy-praha-2026-12/",
    "zdroj": "pisklata",
    "nazev": "Kecy v kleci: Písklonoce V.",
@@ -678,21 +118,6 @@
     "shibari"
    ],
    "obsazeno": true
-  },
-  {
-   "id": "subspace:87452",
-   "zdroj": "subspace",
-   "nazev": "Série workshopů Základy kinbaku II",
-   "od": "2026-12-02T18:00",
-   "do": "2026-12-02T19:50",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-25-zaklady-kinbaku/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "pozn": "série, 7 setkání"
   },
   {
    "id": "bdsmklub:2459",
@@ -968,21 +393,6 @@
     "terapie"
    ],
    "pozn": "webinář pro veřejnost"
-  },
-  {
-   "id": "subspace:88513",
-   "zdroj": "subspace",
-   "nazev": "Série workshopů Základy kinbaku I",
-   "od": "2026-12-07T18:00",
-   "do": "2026-12-07T19:50",
-   "misto": "Subspace studio",
-   "mesto": "Praha",
-   "url": "https://subspacestudio.cz/akce/2026-11-23-zaklady-kinbaku/",
-   "typ": "workshop",
-   "temata": [
-    "shibari"
-   ],
-   "pozn": "série, 6 setkání"
   },
   {
    "id": "dianavera:4135",
@@ -1706,24 +1116,6 @@
    "cena": "300 Kč"
   },
   {
-   "id": "dianavera:4165",
-   "zdroj": "dianavera",
-   "nazev": "Silvestr s Janou Goetzovou a Dianou Verou",
-   "od": "2026-12-31T14:00",
-   "do": "2027-01-01T02:00",
-   "mesto": "Praha",
-   "url": "https://dianavera.com/event/31-12-2026-silvestr-s-janou-goetzovou-a-dianou-verou/",
-   "typ": "party",
-   "temata": [
-    "shibari"
-   ],
-   "cena": "1900 Kč",
-   "stitky": [
-    "Mírně pokročilí",
-    "Začátečníci"
-   ]
-  },
-  {
    "id": "bdsmklub:2557",
    "zdroj": "bdsmklub",
    "nazev": "Silvestr 2026",
@@ -1783,6 +1175,21 @@
    ]
   },
   {
+   "id": "subspace:88513",
+   "zdroj": "subspace",
+   "nazev": "Série workshopů Základy kinbaku I",
+   "od": "2027-01-04T18:00",
+   "do": "2027-01-04T19:50",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2026-11-23-zaklady-kinbaku/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "pozn": "série, 3 setkání"
+  },
+  {
    "id": "subspace:309-42",
    "zdroj": "subspace",
    "nazev": "Pondělní Rope jam",
@@ -1838,6 +1245,21 @@
    "temata": [
     "shibari"
    ]
+  },
+  {
+   "id": "subspace:87452",
+   "zdroj": "subspace",
+   "nazev": "Série workshopů Základy kinbaku II",
+   "od": "2027-01-06T18:00",
+   "do": "2027-01-06T19:50",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/2026-11-25-zaklady-kinbaku/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ],
+   "pozn": "série, 4 setkání"
   },
   {
    "id": "subspace:29588-617",
