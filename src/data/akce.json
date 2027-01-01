@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2027-01-01T12:30",
+ "aktualizovano": "2027-01-01T22:44",
  "zdroje": [
   {
    "id": "subspace",
@@ -8,7 +8,7 @@
    "host": "joan-von-brook",
    "misto": "subspace",
    "stav": "ok",
-   "pocet": 69
+   "pocet": 71
   },
   {
    "id": "akd",
@@ -53,8 +53,8 @@
    "nazev": "Tartaros",
    "web": "https://tartarosclub.cz/akce/",
    "misto": "tartaros",
-   "stav": "prazdno",
-   "pocet": 0
+   "stav": "ok",
+   "pocet": 8
   },
   {
    "id": "hellevents",
@@ -1244,7 +1244,8 @@
    "typ": "workshop",
    "temata": [
     "shibari"
-   ]
+   ],
+   "obsazeno": true
   },
   {
    "id": "subspace:87452",
@@ -1273,6 +1274,20 @@
    "typ": "sraz",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-3/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-06T20:00",
+   "do": "2027-01-06T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-3/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
    ]
   },
   {
@@ -1344,6 +1359,20 @@
    "typ": "sraz",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-08T20:00",
+   "do": "2027-01-08T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
    ]
   },
   {
@@ -1466,6 +1495,20 @@
    ]
   },
   {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-4/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-13T20:00",
+   "do": "2027-01-13T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-4/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
    "id": "bdsmklub:2537",
    "zdroj": "bdsmklub",
    "nazev": "Kecací čtvrtek",
@@ -1535,6 +1578,20 @@
    "typ": "sraz",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-2/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-15T20:00",
+   "do": "2027-01-15T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-2/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
    ]
   },
   {
@@ -1673,6 +1730,20 @@
    ]
   },
   {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-5/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-20T20:00",
+   "do": "2027-01-20T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-5/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
    "id": "bdsmklub:2538",
    "zdroj": "bdsmklub",
    "nazev": "Kecací čtvrtek",
@@ -1769,6 +1840,20 @@
    "typ": "festival",
    "temata": [
     "shibari"
+   ]
+  },
+  {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-6/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-22T20:00",
+   "do": "2027-01-22T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-6/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
    ]
   },
   {
@@ -1871,6 +1956,20 @@
    ]
   },
   {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-7/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-27T20:00",
+   "do": "2027-01-27T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-7/",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
    "id": "bdsmklub:2534",
    "zdroj": "bdsmklub",
    "nazev": "Kecací čtvrtek",
@@ -1936,6 +2035,20 @@
    "misto": "Ateliér BDSM klubu",
    "mesto": "Praha",
    "url": "https://www.bdsmklub.cz/?event=2611",
+   "typ": "sraz",
+   "temata": [
+    "bdsm"
+   ]
+  },
+  {
+   "id": "tartaros:https://tartarosclub.cz/akce/munch-in-tartaros-8/",
+   "zdroj": "tartaros",
+   "nazev": "Munch in Tartaros",
+   "od": "2027-01-29T20:00",
+   "do": "2027-01-29T23:55",
+   "misto": "Tartaros Club",
+   "mesto": "Praha",
+   "url": "https://tartarosclub.cz/akce/munch-in-tartaros-8/",
    "typ": "sraz",
    "temata": [
     "bdsm"
@@ -2592,6 +2705,21 @@
     "shibari"
    ],
    "obsazeno": true
+  },
+  {
+   "id": "subspace:87439-1849",
+   "zdroj": "subspace",
+   "nazev": "Subspace Akademie Shibari",
+   "podtitul": "27.2.2027",
+   "od": "2027-02-27T11:00",
+   "do": "2027-02-28T18:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/subspace-akademie-shibari/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
   },
   {
    "id": "akd:4-roky-akd",
@@ -3468,6 +3596,21 @@
    "misto": "Subspace studio",
    "mesto": "Praha",
    "url": "https://subspacestudio.cz/akce/2027-05-08-workshop-seznameni-provazy/",
+   "typ": "workshop",
+   "temata": [
+    "shibari"
+   ]
+  },
+  {
+   "id": "subspace:87439-1851",
+   "zdroj": "subspace",
+   "nazev": "Subspace Akademie Shibari",
+   "podtitul": "8.5.2027",
+   "od": "2027-05-08T11:00",
+   "do": "2027-05-09T18:30",
+   "misto": "Subspace studio",
+   "mesto": "Praha",
+   "url": "https://subspacestudio.cz/akce/subspace-akademie-shibari/",
    "typ": "workshop",
    "temata": [
     "shibari"
